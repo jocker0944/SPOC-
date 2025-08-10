@@ -1,0 +1,737 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  RoleCreateUpdate</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/core/services/user.service.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#description" 
+>
+                                            description
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#nom" 
+>
+                                            nom
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#permissionsIds" 
+>
+                                            permissionsIds
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="description"></a>
+                                        <span class="name "><b>description</b>
+                                            <a href="#description">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>description:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="nom"></a>
+                                        <span class="name "><b>nom</b>
+                                            <a href="#nom">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>nom:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="permissionsIds"></a>
+                                        <span class="name "><b>permissionsIds</b>
+                                            <a href="#permissionsIds">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>permissionsIds:     <code>number[]</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>number[]</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, signal } from &#x27;@angular/core&#x27;;
+import { Observable, of, delay, throwError, Subject } from &#x27;rxjs&#x27;;
+import { Role, Permission, User } from &#x27;../models/user.model&#x27;;
+
+// Interface pour la création/modification d&#x27;un rôle
+export interface RoleCreateUpdate {
+  nom: string;
+  description?: string;
+  permissionsIds: number[];
+}
+
+// Interface pour la création/modification d&#x27;un utilisateur
+export interface UserCreateUpdate {
+  username: string;
+  email: string;
+  roleId?: number;
+  nom: string;
+  prenom: string;
+  departementId?: number | null;
+  telephone?: string;
+}
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class UserService {
+  // Subject pour notifier les modifications d&#x27;utilisateurs
+  private _userUpdated &#x3D; new Subject&lt;void&gt;();
+  
+  // Observable exposé publiquement pour les mises à jour
+  readonly userUpdated$ &#x3D; this._userUpdated.asObservable();
+  
+  private mockRoles: Role[] &#x3D; [
+    {
+      id: 1,
+      nom: &#x27;Administrateur&#x27;,
+      description: &#x27;Accès complet au système&#x27;,
+      permissions: [
+        { id: 1, nom: &#x27;view_all_tickets&#x27;, libelle: &#x27;Voir tous les tickets&#x27;, description: &#x27;Permet de voir tous les tickets&#x27;, code: &#x27;VIEW_ALL_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+        { id: 2, nom: &#x27;manage_users&#x27;, libelle: &#x27;Gérer les utilisateurs&#x27;, description: &#x27;Permet de gérer tous les utilisateurs&#x27;, code: &#x27;MANAGE_USERS&#x27;, groupe: &#x27;Administration&#x27; },
+        { id: 3, nom: &#x27;manage_settings&#x27;, libelle: &#x27;Gérer les paramètres&#x27;, description: &#x27;Permet de gérer les paramètres système&#x27;, code: &#x27;MANAGE_SETTINGS&#x27;, groupe: &#x27;Administration&#x27; }
+      ],
+      nombreUtilisateurs: 2,
+      isSystem: true
+    },
+    {
+      id: 2,
+      nom: &#x27;Agent&#x27;,
+      description: &#x27;Accès pour traiter les tickets&#x27;,
+      permissions: [
+        { id: 1, nom: &#x27;view_all_tickets&#x27;, libelle: &#x27;Voir tous les tickets&#x27;, description: &#x27;Permet de voir tous les tickets&#x27;, code: &#x27;VIEW_ALL_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+        { id: 4, nom: &#x27;edit_tickets&#x27;, libelle: &#x27;Modifier tickets&#x27;, description: &#x27;Permet de modifier les tickets assignés&#x27;, code: &#x27;EDIT_ASSIGNED_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; }
+      ],
+      nombreUtilisateurs: 5,
+      isSystem: true
+    },
+    {
+      id: 4,
+      nom: &#x27;Ancien responsable (désactivé)&#x27;,
+      description: &#x27;Accès pour superviser les agents et les tickets&#x27;,
+      permissions: [
+        { id: 1, nom: &#x27;view_all_tickets&#x27;, libelle: &#x27;Voir tous les tickets&#x27;, description: &#x27;Permet de voir tous les tickets&#x27;, code: &#x27;VIEW_ALL_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+        { id: 4, nom: &#x27;edit_tickets&#x27;, libelle: &#x27;Modifier tickets&#x27;, description: &#x27;Permet de modifier les tickets assignés&#x27;, code: &#x27;EDIT_ASSIGNED_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+        { id: 8, nom: &#x27;assign_tickets&#x27;, libelle: &#x27;Assigner tickets&#x27;, description: &#x27;Permet d\&#x27;assigner des tickets à des agents&#x27;, code: &#x27;ASSIGN_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+        { id: 10, nom: &#x27;view_statistics&#x27;, libelle: &#x27;Voir statistiques&#x27;, description: &#x27;Permet de voir les statistiques du système&#x27;, code: &#x27;VIEW_STATISTICS&#x27;, groupe: &#x27;Rapports&#x27; }
+      ],
+      nombreUtilisateurs: 3,
+      isSystem: true
+    },
+    {
+      id: 3,
+      nom: &#x27;Client&#x27;,
+      description: &#x27;Accès limité pour soumission et suivi des tickets&#x27;,
+      permissions: [
+        { id: 13, nom: &#x27;submit_ticket&#x27;, libelle: &#x27;Soumettre tickets&#x27;, description: &#x27;Permet de soumettre des tickets&#x27;, code: &#x27;SUBMIT_TICKET&#x27;, groupe: &#x27;Tickets&#x27; },
+        { id: 14, nom: &#x27;view_own_tickets&#x27;, libelle: &#x27;Voir ses tickets&#x27;, description: &#x27;Permet de voir ses propres tickets&#x27;, code: &#x27;VIEW_OWN_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; }
+      ],
+      nombreUtilisateurs: 20,
+      isSystem: true
+    }
+  ];
+
+  private mockPermissions: Permission[] &#x3D; [
+    // Tableau de bord
+    { id: 1, nom: &#x27;manage_dashboard_stats&#x27;, libelle: &#x27;Gérer les chiffres et statistiques du tableau de bord&#x27;, description: &#x27;Permet d\&#x27;accéder et gérer les statistiques du tableau de bord&#x27;, code: &#x27;MANAGE_DASHBOARD_STATS&#x27;, groupe: &#x27;Tableau de bord&#x27; },
+    { id: 2, nom: &#x27;manage_dashboard_tickets&#x27;, libelle: &#x27;Gérer les demandes (tickets) dans le tableau de bord&#x27;, description: &#x27;Permet de gérer les tickets depuis le tableau de bord&#x27;, code: &#x27;MANAGE_DASHBOARD_TICKETS&#x27;, groupe: &#x27;Tableau de bord&#x27; },
+    
+    // Gestion de contenu
+    { id: 3, nom: &#x27;manage_quick_responses&#x27;, libelle: &#x27;Gérer les réponses rapides enregistrées&#x27;, description: &#x27;Permet de créer et modifier les réponses rapides&#x27;, code: &#x27;MANAGE_QUICK_RESPONSES&#x27;, groupe: &#x27;Contenu&#x27; },
+    
+    // Administration
+    { id: 4, nom: &#x27;manage_departments&#x27;, libelle: &#x27;Gérer les services ou départements côté administration&#x27;, description: &#x27;Permet de créer, modifier et supprimer des départements&#x27;, code: &#x27;MANAGE_DEPARTMENTS&#x27;, groupe: &#x27;Administration&#x27; },
+    { id: 5, nom: &#x27;manage_labels&#x27;, libelle: &#x27;Gérer les libellés dans l\&#x27;administration&#x27;, description: &#x27;Permet de gérer les étiquettes et catégories&#x27;, code: &#x27;MANAGE_LABELS&#x27;, groupe: &#x27;Administration&#x27; },
+    { id: 6, nom: &#x27;manage_ticket_status&#x27;, libelle: &#x27;Gérer les statuts des demandes&#x27;, description: &#x27;Permet de gérer les différents statuts de tickets&#x27;, code: &#x27;MANAGE_TICKET_STATUS&#x27;, groupe: &#x27;Administration&#x27; },
+    { id: 7, nom: &#x27;manage_priorities&#x27;, libelle: &#x27;Gérer les niveaux de priorité&#x27;, description: &#x27;Permet de définir et modifier les priorités des tickets&#x27;, code: &#x27;MANAGE_PRIORITIES&#x27;, groupe: &#x27;Administration&#x27; },
+    { id: 8, nom: &#x27;manage_user_roles&#x27;, libelle: &#x27;Gérer les rôles attribués aux utilisateurs&#x27;, description: &#x27;Permet d\&#x27;assigner des rôles aux utilisateurs&#x27;, code: &#x27;MANAGE_USER_ROLES&#x27;, groupe: &#x27;Administration&#x27; },
+    { id: 9, nom: &#x27;manage_roles&#x27;, libelle: &#x27;Gérer les rôles des utilisateurs&#x27;, description: &#x27;Permet de créer et modifier les rôles d\&#x27;utilisateurs&#x27;, code: &#x27;MANAGE_ROLES&#x27;, groupe: &#x27;Administration&#x27; },
+    { id: 10, nom: &#x27;manage_settings&#x27;, libelle: &#x27;Gérer les paramètres généraux de l\&#x27;administration&#x27;, description: &#x27;Permet d\&#x27;accéder et modifier les paramètres système&#x27;, code: &#x27;MANAGE_SETTINGS&#x27;, groupe: &#x27;Administration&#x27; },
+    
+    // Tickets
+    { id: 11, nom: &#x27;view_all_tickets&#x27;, libelle: &#x27;Voir tous les tickets&#x27;, description: &#x27;Permet de voir tous les tickets&#x27;, code: &#x27;VIEW_ALL_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+    { id: 12, nom: &#x27;edit_tickets&#x27;, libelle: &#x27;Modifier tickets&#x27;, description: &#x27;Permet de modifier les tickets assignés&#x27;, code: &#x27;EDIT_ASSIGNED_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+    { id: 13, nom: &#x27;submit_ticket&#x27;, libelle: &#x27;Soumettre tickets&#x27;, description: &#x27;Permet de soumettre des tickets&#x27;, code: &#x27;SUBMIT_TICKET&#x27;, groupe: &#x27;Tickets&#x27; },
+    { id: 14, nom: &#x27;view_own_tickets&#x27;, libelle: &#x27;Voir ses tickets&#x27;, description: &#x27;Permet de voir ses propres tickets&#x27;, code: &#x27;VIEW_OWN_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; },
+    { id: 15, nom: &#x27;assign_tickets&#x27;, libelle: &#x27;Assigner tickets&#x27;, description: &#x27;Permet d\&#x27;assigner des tickets à des agents&#x27;, code: &#x27;ASSIGN_TICKETS&#x27;, groupe: &#x27;Tickets&#x27; }
+  ];
+
+  private mockUsers: User[] &#x3D; [
+    {
+      id: 1,
+      username: &#x27;admin&#x27;,
+      email: &#x27;admin@helpdesk.com&#x27;,
+      role: &#x27;administrateur&#x27;,
+      nom: &#x27;Admin&#x27;,
+      prenom: &#x27;System&#x27;,
+      departementId: null,
+      dateCreation: new Date(&#x27;2023-01-01&#x27;)
+    },
+    {
+      id: 2,
+      username: &#x27;agent1&#x27;,
+      email: &#x27;agent1@helpdesk.com&#x27;,
+      role: &#x27;agent&#x27;,
+      nom: &#x27;Dupont&#x27;,
+      prenom: &#x27;Jean&#x27;,
+      departementId: 1,
+      dateCreation: new Date(&#x27;2023-01-02&#x27;)
+    },
+    {
+      id: 3,
+      username: &#x27;client1&#x27;,
+      email: &#x27;client1@company.com&#x27;,
+      role: &#x27;client&#x27;,
+      nom: &#x27;Martin&#x27;,
+      prenom: &#x27;Sophie&#x27;,
+      departementId: 2,
+      dateCreation: new Date(&#x27;2023-01-03&#x27;)
+    }
+  ];
+
+  constructor() { }
+
+
+  /**
+   * Récupère la liste de tous les rôles
+   */
+  getRoles(): Observable&lt;Role[]&gt; {
+    return of(this.mockRoles).pipe(delay(500));
+  }
+
+  /**
+   * Récupère un rôle par son ID
+   * @param id Identifiant du rôle
+   */
+  getRole(id: number): Observable&lt;Role | null&gt; {
+    const role &#x3D; this.mockRoles.find(role &#x3D;&gt; role.id &#x3D;&#x3D;&#x3D; id);
+    return of(role || null).pipe(delay(300));
+  }
+
+  /**
+   * Récupère toutes les permissions disponibles dans le système
+   */
+  getPermissions(): Observable&lt;Permission[]&gt; {
+    return of(this.mockPermissions).pipe(delay(300));
+  }
+
+  /**
+   * Récupère tous les utilisateurs
+   */
+  getUsers(): Observable&lt;User[]&gt; {
+    return of(this.mockUsers).pipe(delay(500));
+  }
+
+  /**
+   * Crée un nouveau rôle
+   * @param roleData Données du nouveau rôle
+   */
+  createRole(roleData: RoleCreateUpdate): Observable&lt;Role&gt; {
+    // Vérifier si le nom est déjà utilisé
+    const existingRole &#x3D; this.mockRoles.find(role &#x3D;&gt; 
+      role.nom.toLowerCase() &#x3D;&#x3D;&#x3D; roleData.nom.toLowerCase());
+      
+    if (existingRole) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Un rôle avec ce nom existe déjà&#x27;));
+    }
+    
+    // Créer le nouveau rôle
+    const newRole: Role &#x3D; {
+      id: Math.max(...this.mockRoles.map(role &#x3D;&gt; role.id)) + 1,
+      nom: roleData.nom,
+      description: roleData.description || &#x27;&#x27;,
+      permissions: this.mockPermissions.filter(p &#x3D;&gt; 
+        roleData.permissionsIds.includes(p.id)
+      ),
+      nombreUtilisateurs: 0,
+      isSystem: false
+    };
+    
+    this.mockRoles.push(newRole);
+    return of(newRole).pipe(delay(500));
+  }
+
+  /**
+   * Met à jour un rôle existant
+   * @param id Identifiant du rôle à mettre à jour
+   * @param roleData Nouvelles données du rôle
+   */
+  updateRole(id: number, roleData: RoleCreateUpdate): Observable&lt;Role&gt; {
+    const roleIndex &#x3D; this.mockRoles.findIndex(role &#x3D;&gt; role.id &#x3D;&#x3D;&#x3D; id);
+    
+    // Vérifier si le rôle existe
+    if (roleIndex &#x3D;&#x3D;&#x3D; -1) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Rôle non trouvé&#x27;));
+    }
+    
+    const role &#x3D; this.mockRoles[roleIndex];
+    
+    // Vérifier si c&#x27;est un rôle système (restrictions spéciales)
+    if (role.isSystem &amp;&amp; roleData.nom !&#x3D;&#x3D; role.nom) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Impossible de modifier le nom d\&#x27;un rôle système&#x27;));
+    }
+    
+    // Vérifier si le nouveau nom n&#x27;est pas déjà utilisé par un autre rôle
+    const nameExists &#x3D; this.mockRoles.some(r &#x3D;&gt; 
+      r.id !&#x3D;&#x3D; id &amp;&amp; 
+      r.nom.toLowerCase() &#x3D;&#x3D;&#x3D; roleData.nom.toLowerCase()
+    );
+    
+    if (nameExists) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Un rôle avec ce nom existe déjà&#x27;));
+    }
+    
+    // Mettre à jour le rôle
+    const updatedRole: Role &#x3D; {
+      ...role,
+      nom: roleData.nom,
+      description: roleData.description || role.description,
+      permissions: this.mockPermissions.filter(p &#x3D;&gt; 
+        roleData.permissionsIds.includes(p.id)
+      )
+    };
+    
+    this.mockRoles[roleIndex] &#x3D; updatedRole;
+    return of(updatedRole).pipe(delay(500));
+  }
+
+  /**
+   * Supprime un rôle par son ID
+   * @param id Identifiant du rôle à supprimer
+   */
+  deleteRole(id: number): Observable&lt;boolean&gt; {
+    const roleIndex &#x3D; this.mockRoles.findIndex(role &#x3D;&gt; role.id &#x3D;&#x3D;&#x3D; id);
+    
+    // Vérifier si le rôle existe
+    if (roleIndex &#x3D;&#x3D;&#x3D; -1) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Rôle non trouvé&#x27;));
+    }
+    
+    // Vérifier si c&#x27;est un rôle système
+    if (this.mockRoles[roleIndex].isSystem) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Impossible de supprimer un rôle système&#x27;));
+    }
+
+    // Vérifier si le rôle est utilisé par des utilisateurs
+    if (this.mockRoles[roleIndex].nombreUtilisateurs &gt; 0) {
+      return throwError(() &#x3D;&gt; new Error(&#x60;Impossible de supprimer un rôle utilisé par ${this.mockRoles[roleIndex].nombreUtilisateurs} utilisateur(s)&#x60;));
+    }
+    
+    this.mockRoles &#x3D; this.mockRoles.filter(role &#x3D;&gt; role.id !&#x3D;&#x3D; id);
+    this.mockUsers &#x3D; this.mockUsers.filter(user &#x3D;&gt; user.id !&#x3D;&#x3D; id);
+    
+    // Notifier que les utilisateurs ont été modifiés
+    this._userUpdated.next();
+    
+    return of(true).pipe(delay(500));
+  }
+
+  getUserById(id: number): Observable&lt;User | undefined&gt; {
+    const user &#x3D; this.mockUsers.find(user &#x3D;&gt; user.id &#x3D;&#x3D;&#x3D; id);
+    return of(user).pipe(delay(500));
+  }
+
+  /**
+   * Crée un nouvel utilisateur
+   * @param userData Données de l&#x27;utilisateur
+   */
+  createUser(userData: UserCreateUpdate): Observable&lt;User&gt; {
+    // Mapper roleId vers le bon type de rôle
+    let roleValue: &#x27;administrateur&#x27; | &#x27;client&#x27; | &#x27;agent&#x27; &#x3D; &#x27;client&#x27;; // Par défaut
+    
+    if (userData.roleId) {
+      switch (userData.roleId) {
+        case 1:
+          roleValue &#x3D; &#x27;administrateur&#x27;;
+          break;
+        case 2:
+          roleValue &#x3D; &#x27;agent&#x27;;
+          break;
+        case 3:
+          roleValue &#x3D; &#x27;client&#x27;;
+          break;
+        // case 4 (responsable) supprimé
+      }
+    }
+
+    // Création de l&#x27;utilisateur avec le bon type de rôle
+    const newUser: User &#x3D; {
+      id: Math.max(...this.mockUsers.map(u &#x3D;&gt; u.id)) + 1,
+      username: userData.username,
+      email: userData.email,
+      nom: userData.nom,
+      prenom: userData.prenom,
+      departementId: userData.departementId &#x3D;&#x3D;&#x3D; undefined ? null : userData.departementId,
+      telephone: userData.telephone,
+      dateCreation: new Date(),
+      role: roleValue
+    };
+    
+    this.mockUsers.push(newUser);
+    // Notifier que les utilisateurs ont été modifiés
+    this._userUpdated.next();
+    return of(newUser).pipe(delay(800));
+  }
+
+  /**
+   * Met à jour un utilisateur existant
+   * @param id Identifiant de l&#x27;utilisateur à mettre à jour
+   * @param userData Nouvelles données de l&#x27;utilisateur
+   */
+  updateUser(id: number, userData: Partial&lt;UserCreateUpdate&gt;): Observable&lt;User | undefined&gt; {
+    const index &#x3D; this.mockUsers.findIndex(u &#x3D;&gt; u.id &#x3D;&#x3D;&#x3D; id);
+    if (index !&#x3D;&#x3D; -1) {
+      // Mapper roleId vers le bon type de rôle si présent
+      if (userData.roleId) {
+        let roleValue: &#x27;administrateur&#x27; | &#x27;client&#x27; | &#x27;agent&#x27; &#x3D; &#x27;client&#x27;;
+        
+        switch (userData.roleId) {
+          case 1:
+            roleValue &#x3D; &#x27;administrateur&#x27;;
+            break;
+          case 2:
+            roleValue &#x3D; &#x27;agent&#x27;;
+            break;
+          case 3:
+            roleValue &#x3D; &#x27;client&#x27;;
+            break;
+          case 4:
+            // rôle responsable supprimé
+            break;
+        }
+        
+        // Remplacer roleId par la valeur du rôle
+        const userDataWithRole &#x3D; { ...userData, role: roleValue };
+        delete (userDataWithRole as any).roleId;
+        
+        this.mockUsers[index] &#x3D; { ...this.mockUsers[index], ...userDataWithRole };
+      } else {
+        this.mockUsers[index] &#x3D; { ...this.mockUsers[index], ...userData };
+      }
+      
+      return of(this.mockUsers[index]).pipe(delay(800));
+    }
+    return of(undefined).pipe(delay(800));
+  }
+
+  /**
+   * Récupère la liste des agents disponibles
+   * @returns Observable contenant la liste des utilisateurs avec le rôle &#x27;agent&#x27;
+   */
+  getAgents(): Observable&lt;User[]&gt; {
+    const agents &#x3D; this.mockUsers.filter(user &#x3D;&gt; user.role &#x3D;&#x3D;&#x3D; &#x27;agent&#x27;);
+    return of(agents).pipe(delay(500));
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'RoleCreateUpdate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,1842 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >RoleService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/core/services/role.service.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#initialPermissions" >initialPermissions</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#initialRoles" >initialRoles</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#lastPermissionId" >lastPermissionId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#lastRoleId" >lastRoleId</a>
+                            </li>
+                            <li>
+                                <a href="#permissions" >permissions</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#permissionsSubject" >permissionsSubject</a>
+                            </li>
+                            <li>
+                                <a href="#roles" >roles</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#rolesSubject" >rolesSubject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#STORAGE_KEY" >STORAGE_KEY</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#createRole" >createRole</a>
+                            </li>
+                            <li>
+                                <a href="#deleteRole" >deleteRole</a>
+                            </li>
+                            <li>
+                                <a href="#getPermissions" >getPermissions</a>
+                            </li>
+                            <li>
+                                <a href="#getRoleById" >getRoleById</a>
+                            </li>
+                            <li>
+                                <a href="#getRolePermissions" >getRolePermissions</a>
+                            </li>
+                            <li>
+                                <a href="#getRoles" >getRoles</a>
+                            </li>
+                            <li>
+                                <a href="#hasPermission" >hasPermission</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadFromStorage" >loadFromStorage</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadInitialData" >loadInitialData</a>
+                            </li>
+                            <li>
+                                <a href="#refreshRoles" >refreshRoles</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#saveToStorage" >saveToStorage</a>
+                            </li>
+                            <li>
+                                <a href="#toggleRoleStatus" >toggleRoleStatus</a>
+                            </li>
+                            <li>
+                                <a href="#updateRole" >updateRole</a>
+                            </li>
+                            <li>
+                                <a href="#updateRolePermissions" >updateRolePermissions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/core/services/role.service.ts:68</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createRole"></a>
+                    <span class="name">
+                        <span ><b>createRole</b></span>
+                        <a href="#createRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createRole(roleData: Omit<Role | "id" | "dateCreation" | "dateModification">)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="168"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:168</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée un nouveau rôle</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>roleData</td>
+                                            <td>
+                                                        <code>Omit&lt;Role | &quot;id&quot; | &quot;dateCreation&quot; | &quot;dateModification&quot;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Role&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteRole"></a>
+                    <span class="name">
+                        <span ><b>deleteRole</b></span>
+                        <a href="#deleteRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteRole(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="220"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:220</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime un rôle</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;boolean&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPermissions"></a>
+                    <span class="name">
+                        <span ><b>getPermissions</b></span>
+                        <a href="#getPermissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getPermissions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère toutes les permissions</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Permission[]&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRoleById"></a>
+                    <span class="name">
+                        <span ><b>getRoleById</b></span>
+                        <a href="#getRoleById"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getRoleById(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="158"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:158</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère un rôle par son ID</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Role | null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRolePermissions"></a>
+                    <span class="name">
+                        <span ><b>getRolePermissions</b></span>
+                        <a href="#getRolePermissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getRolePermissions(roleCode: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="283"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:283</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les permissions d&#39;un rôle spécifique</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>roleCode</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Permission[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRoles"></a>
+                    <span class="name">
+                        <span ><b>getRoles</b></span>
+                        <a href="#getRoles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getRoles()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:130</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère tous les rôles</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Role[]&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasPermission"></a>
+                    <span class="name">
+                        <span ><b>hasPermission</b></span>
+                        <a href="#hasPermission"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>hasPermission(userRole: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, permissionCode: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="269"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:269</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si un utilisateur a une permission spécifique</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userRole</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>permissionCode</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadFromStorage"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadFromStorage</b></span>
+                        <a href="#loadFromStorage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadFromStorage()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="94"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:94</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les rôles depuis le localStorage</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Role[]</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadInitialData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadInitialData</b></span>
+                        <a href="#loadInitialData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadInitialData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="76"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshRoles"></a>
+                    <span class="name">
+                        <span ><b>refreshRoles</b></span>
+                        <a href="#refreshRoles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>refreshRoles()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="144"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:144</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Force l&#39;actualisation de la liste des rôles</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveToStorage"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>saveToStorage</b></span>
+                        <a href="#saveToStorage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>saveToStorage(roles: Role[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sauvegarde les rôles dans le localStorage</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>roles</td>
+                                            <td>
+                                                        <code>Role[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleRoleStatus"></a>
+                    <span class="name">
+                        <span ><b>toggleRoleStatus</b></span>
+                        <a href="#toggleRoleStatus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleRoleStatus(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="293"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:293</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Active ou désactive un rôle</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Role&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateRole"></a>
+                    <span class="name">
+                        <span ><b>updateRole</b></span>
+                        <a href="#updateRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateRole(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, roleData: Partial<Role>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour un rôle existant</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>roleData</td>
+                                            <td>
+                                                        <code>Partial&lt;Role&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Role&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateRolePermissions"></a>
+                    <span class="name">
+                        <span ><b>updateRolePermissions</b></span>
+                        <a href="#updateRolePermissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateRolePermissions(roleId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, permissionIds: number[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="235"
+                                    class="link-to-prism">src/app/core/services/role.service.ts:235</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour les permissions d&#39;un rôle</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>roleId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>permissionIds</td>
+                                            <td>
+                                                        <code>number[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Role&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initialPermissions"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initialPermissions</b></span>
+                        <a href="#initialPermissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Permission[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>DEFAULT_PERMISSIONS.map((perm, index) &#x3D;&gt; ({
+    id: index + 1,
+    ...perm
+  }))</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/services/role.service.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initialRoles"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initialRoles</b></span>
+                        <a href="#initialRoles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Role[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    {
+      id: 1,
+      nom: &#x27;Administrateur&#x27;,
+      description: &#x27;Accès complet à toutes les fonctionnalités du système&#x27;,
+      code: &#x27;admin&#x27;,
+      actif: true,
+      permissions: this.initialPermissions, // Admin a toutes les permissions
+      dateCreation: new Date(&#x27;2024-01-01&#x27;),
+      creePar: 1
+    },
+    // Rôle responsable supprimé
+    {
+      id: 3,
+      nom: &#x27;Agent&#x27;,
+      description: &#x27;Accès limité aux tickets et fonctionnalités de base&#x27;,
+      code: &#x27;agent&#x27;,
+      actif: true,
+      permissions: [
+        this.initialPermissions[0], // dashboard.stats
+        this.initialPermissions[1], // dashboard.tickets
+        this.initialPermissions[2]  // quick.responses
+      ],
+      dateCreation: new Date(&#x27;2024-01-01&#x27;),
+      creePar: 1
+    },
+    {
+      id: 4,
+      nom: &#x27;Client&#x27;,
+      description: &#x27;Accès aux fonctionnalités client uniquement&#x27;,
+      code: &#x27;client&#x27;,
+      actif: true,
+      permissions: [
+        this.initialPermissions[1] // dashboard.tickets seulement
+      ],
+      dateCreation: new Date(&#x27;2024-01-01&#x27;),
+      creePar: 1
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/core/services/role.service.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lastPermissionId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>lastPermissionId</b></span>
+                        <a href="#lastPermissionId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>10</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/core/services/role.service.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lastRoleId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>lastRoleId</b></span>
+                        <a href="#lastRoleId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>4</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/core/services/role.service.ts:18</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="permissions"></a>
+                    <span class="name">
+                        <span ><b>permissions</b></span>
+                        <a href="#permissions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Permission[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/core/services/role.service.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="permissionsSubject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>permissionsSubject</b></span>
+                        <a href="#permissionsSubject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new BehaviorSubject&lt;Permission[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/core/services/role.service.ts:11</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="roles"></a>
+                    <span class="name">
+                        <span ><b>roles</b></span>
+                        <a href="#roles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Role[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/services/role.service.ts:14</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rolesSubject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>rolesSubject</b></span>
+                        <a href="#rolesSubject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new BehaviorSubject&lt;Role[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/core/services/role.service.ts:10</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="STORAGE_KEY"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>STORAGE_KEY</b></span>
+                        <a href="#STORAGE_KEY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;spoc_roles_data&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/core/services/role.service.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, signal } from &#x27;@angular/core&#x27;;
+import { Observable, of, BehaviorSubject } from &#x27;rxjs&#x27;;
+import { delay, map } from &#x27;rxjs/operators&#x27;;
+import { Role, Permission, DEFAULT_PERMISSIONS, PermissionCode } from &#x27;../models/role.model&#x27;;
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class RoleService {
+  private rolesSubject &#x3D; new BehaviorSubject&lt;Role[]&gt;([]);
+  private permissionsSubject &#x3D; new BehaviorSubject&lt;Permission[]&gt;([]);
+  
+  // Signals pour une utilisation réactive
+  roles &#x3D; signal&lt;Role[]&gt;([]);
+  permissions &#x3D; signal&lt;Permission[]&gt;([]);
+  
+  // ID auto-incrémenté pour les nouveaux rôles
+  private lastRoleId &#x3D; 4;
+  private lastPermissionId &#x3D; 10;
+
+  // Données initiales pour simuler une API
+  private initialPermissions: Permission[] &#x3D; DEFAULT_PERMISSIONS.map((perm, index) &#x3D;&gt; ({
+    id: index + 1,
+    ...perm
+  }));
+
+  // Clé pour le localStorage
+  private readonly STORAGE_KEY &#x3D; &#x27;spoc_roles_data&#x27;;
+
+  private initialRoles: Role[] &#x3D; [
+    {
+      id: 1,
+      nom: &#x27;Administrateur&#x27;,
+      description: &#x27;Accès complet à toutes les fonctionnalités du système&#x27;,
+      code: &#x27;admin&#x27;,
+      actif: true,
+      permissions: this.initialPermissions, // Admin a toutes les permissions
+      dateCreation: new Date(&#x27;2024-01-01&#x27;),
+      creePar: 1
+    },
+    // Rôle responsable supprimé
+    {
+      id: 3,
+      nom: &#x27;Agent&#x27;,
+      description: &#x27;Accès limité aux tickets et fonctionnalités de base&#x27;,
+      code: &#x27;agent&#x27;,
+      actif: true,
+      permissions: [
+        this.initialPermissions[0], // dashboard.stats
+        this.initialPermissions[1], // dashboard.tickets
+        this.initialPermissions[2]  // quick.responses
+      ],
+      dateCreation: new Date(&#x27;2024-01-01&#x27;),
+      creePar: 1
+    },
+    {
+      id: 4,
+      nom: &#x27;Client&#x27;,
+      description: &#x27;Accès aux fonctionnalités client uniquement&#x27;,
+      code: &#x27;client&#x27;,
+      actif: true,
+      permissions: [
+        this.initialPermissions[1] // dashboard.tickets seulement
+      ],
+      dateCreation: new Date(&#x27;2024-01-01&#x27;),
+      creePar: 1
+    }
+  ];
+
+  constructor() {
+    console.log(&#x27;🚀 RoleService initialisé - NOUVEAU SYSTÈME&#x27;);
+    console.log(&#x27;📍 Vérification localStorage...&#x27;);
+    this.loadInitialData();
+  }
+
+  private loadInitialData(): void {
+    // Charger depuis localStorage ou utiliser les données initiales
+    const savedRoles &#x3D; this.loadFromStorage();
+    const rolesToUse &#x3D; savedRoles.length &gt; 0 ? savedRoles : this.initialRoles;
+    
+    this.permissionsSubject.next(this.initialPermissions);
+    this.permissions.set(this.initialPermissions);
+    
+    this.rolesSubject.next(rolesToUse);
+    this.roles.set(rolesToUse);
+    
+    console.log(&#x27;📋 Rôles chargés:&#x27;, rolesToUse);
+    console.log(&#x27;💾 Données localStorage disponibles:&#x27;, savedRoles.length &gt; 0);
+  }
+
+  /**
+   * Charge les rôles depuis le localStorage
+   */
+  private loadFromStorage(): Role[] {
+    try {
+      const savedData &#x3D; localStorage.getItem(this.STORAGE_KEY);
+      if (savedData) {
+        const roles &#x3D; JSON.parse(savedData) as Role[];
+        // Convertir les dates string en objets Date
+        roles.forEach(role &#x3D;&gt; {
+          role.dateCreation &#x3D; new Date(role.dateCreation);
+          if (role.dateModification) {
+            role.dateModification &#x3D; new Date(role.dateModification);
+          }
+        });
+        console.log(&#x27;Rôles chargés depuis localStorage:&#x27;, roles);
+        return roles;
+      }
+    } catch (error) {
+      console.error(&#x27;Erreur lors du chargement depuis localStorage:&#x27;, error);
+    }
+    return [];
+  }
+
+  /**
+   * Sauvegarde les rôles dans le localStorage
+   */
+  private saveToStorage(roles: Role[]): void {
+    try {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(roles));
+      console.log(&#x27;Rôles sauvegardés dans localStorage:&#x27;, roles);
+    } catch (error) {
+      console.error(&#x27;Erreur lors de la sauvegarde dans localStorage:&#x27;, error);
+    }
+  }
+
+  /**
+   * Récupère tous les rôles
+   */
+  getRoles(): Observable&lt;Role[]&gt; {
+    return this.rolesSubject.asObservable().pipe(delay(500));
+  }
+
+  /**
+   * Récupère toutes les permissions
+   */
+  getPermissions(): Observable&lt;Permission[]&gt; {
+    return this.permissionsSubject.asObservable().pipe(delay(300));
+  }
+
+  /**
+   * Force l&#x27;actualisation de la liste des rôles
+   */
+  refreshRoles(): void {
+    console.log(&#x27;🔄 Actualisation forcée de la liste des rôles&#x27;);
+    const currentRoles &#x3D; this.loadFromStorage();
+    const rolesToUse &#x3D; currentRoles.length &gt; 0 ? currentRoles : this.initialRoles;
+    
+    this.rolesSubject.next(rolesToUse);
+    this.roles.set(rolesToUse);
+    
+    console.log(&#x27;✅ Liste des rôles actualisée:&#x27;, rolesToUse.length, &#x27;rôles&#x27;);
+  }
+
+  /**
+   * Récupère un rôle par son ID
+   */
+  getRoleById(id: number): Observable&lt;Role | null&gt; {
+    return this.rolesSubject.asObservable().pipe(
+      map(roles &#x3D;&gt; roles.find(role &#x3D;&gt; role.id &#x3D;&#x3D;&#x3D; id) || null),
+      delay(300)
+    );
+  }
+
+  /**
+   * Crée un nouveau rôle
+   */
+  createRole(roleData: Omit&lt;Role, &#x27;id&#x27; | &#x27;dateCreation&#x27; | &#x27;dateModification&#x27;&gt;): Observable&lt;Role&gt; {
+    const newRole: Role &#x3D; {
+      ...roleData,
+      id: ++this.lastRoleId,
+      dateCreation: new Date(),
+      creePar: 1 // TODO: Récupérer l&#x27;ID de l&#x27;utilisateur connecté
+    };
+
+    const currentRoles &#x3D; this.rolesSubject.getValue();
+    const updatedRoles &#x3D; [...currentRoles, newRole];
+    
+    this.rolesSubject.next(updatedRoles);
+    this.roles.set(updatedRoles);
+    
+    this.saveToStorage(updatedRoles);
+
+    return of(newRole).pipe(delay(800));
+  }
+
+  /**
+   * Met à jour un rôle existant
+   */
+  updateRole(id: number, roleData: Partial&lt;Role&gt;): Observable&lt;Role&gt; {
+    const currentRoles &#x3D; this.rolesSubject.getValue();
+    const roleIndex &#x3D; currentRoles.findIndex(role &#x3D;&gt; role.id &#x3D;&#x3D;&#x3D; id);
+    
+    if (roleIndex &#x3D;&#x3D;&#x3D; -1) {
+      throw new Error(&#x60;Rôle avec l&#x27;ID ${id} non trouvé&#x60;);
+    }
+
+    const updatedRole: Role &#x3D; {
+      ...currentRoles[roleIndex],
+      ...roleData,
+      id, // S&#x27;assurer que l&#x27;ID ne change pas
+      dateModification: new Date(),
+      modifiePar: 1 // TODO: Récupérer l&#x27;ID de l&#x27;utilisateur connecté
+    };
+
+    const updatedRoles &#x3D; [...currentRoles];
+    updatedRoles[roleIndex] &#x3D; updatedRole;
+    
+    this.rolesSubject.next(updatedRoles);
+    this.roles.set(updatedRoles);
+    
+    this.saveToStorage(updatedRoles);
+
+    return of(updatedRole).pipe(delay(800));
+  }
+
+  /**
+   * Supprime un rôle
+   */
+  deleteRole(id: number): Observable&lt;boolean&gt; {
+    const currentRoles &#x3D; this.rolesSubject.getValue();
+    const updatedRoles &#x3D; currentRoles.filter(role &#x3D;&gt; role.id !&#x3D;&#x3D; id);
+    
+    this.rolesSubject.next(updatedRoles);
+    this.roles.set(updatedRoles);
+    
+    this.saveToStorage(updatedRoles);
+
+    return of(true).pipe(delay(500));
+  }
+
+  /**
+   * Met à jour les permissions d&#x27;un rôle
+   */
+  updateRolePermissions(roleId: number, permissionIds: number[]): Observable&lt;Role&gt; {
+    const currentRoles &#x3D; this.rolesSubject.getValue();
+    const currentPermissions &#x3D; this.permissionsSubject.getValue();
+    const roleIndex &#x3D; currentRoles.findIndex(role &#x3D;&gt; role.id &#x3D;&#x3D;&#x3D; roleId);
+    
+    if (roleIndex &#x3D;&#x3D;&#x3D; -1) {
+      throw new Error(&#x60;Rôle avec l&#x27;ID ${roleId} non trouvé&#x60;);
+    }
+
+    const selectedPermissions &#x3D; currentPermissions.filter(perm &#x3D;&gt; 
+      permissionIds.includes(perm.id)
+    );
+
+    const updatedRole: Role &#x3D; {
+      ...currentRoles[roleIndex],
+      permissions: selectedPermissions,
+      dateModification: new Date(),
+      modifiePar: 1 // TODO: Récupérer l&#x27;ID de l&#x27;utilisateur connecté
+    };
+
+    const updatedRoles &#x3D; [...currentRoles];
+    updatedRoles[roleIndex] &#x3D; updatedRole;
+    
+    this.rolesSubject.next(updatedRoles);
+    this.roles.set(updatedRoles);
+    
+    this.saveToStorage(updatedRoles);
+
+    return of(updatedRole).pipe(delay(800));
+  }
+
+  /**
+   * Vérifie si un utilisateur a une permission spécifique
+   */
+  hasPermission(userRole: string, permissionCode: string): boolean {
+    const currentRoles &#x3D; this.rolesSubject.getValue();
+    const role &#x3D; currentRoles.find(r &#x3D;&gt; r.code &#x3D;&#x3D;&#x3D; userRole &amp;&amp; r.actif);
+    
+    if (!role) return false;
+    
+    return role.permissions.some(perm &#x3D;&gt; 
+      perm.code &#x3D;&#x3D;&#x3D; permissionCode &amp;&amp; perm.actif
+    );
+  }
+
+  /**
+   * Récupère les permissions d&#x27;un rôle spécifique
+   */
+  getRolePermissions(roleCode: string): Permission[] {
+    const currentRoles &#x3D; this.rolesSubject.getValue();
+    const role &#x3D; currentRoles.find(r &#x3D;&gt; r.code &#x3D;&#x3D;&#x3D; roleCode &amp;&amp; r.actif);
+    
+    return role ? role.permissions.filter(perm &#x3D;&gt; perm.actif) : [];
+  }
+
+  /**
+   * Active ou désactive un rôle
+   */
+  toggleRoleStatus(id: number): Observable&lt;Role&gt; {
+    const currentRoles &#x3D; this.rolesSubject.getValue();
+    const roleIndex &#x3D; currentRoles.findIndex(role &#x3D;&gt; role.id &#x3D;&#x3D;&#x3D; id);
+    
+    if (roleIndex &#x3D;&#x3D;&#x3D; -1) {
+      throw new Error(&#x60;Rôle avec l&#x27;ID ${id} non trouvé&#x60;);
+    }
+
+    const updatedRole: Role &#x3D; {
+      ...currentRoles[roleIndex],
+      actif: !currentRoles[roleIndex].actif,
+      dateModification: new Date(),
+      modifiePar: 1
+    };
+
+    const updatedRoles &#x3D; [...currentRoles];
+    updatedRoles[roleIndex] &#x3D; updatedRole;
+    
+    this.rolesSubject.next(updatedRoles);
+    this.roles.set(updatedRoles);
+    
+    this.saveToStorage(updatedRoles);
+
+    return of(updatedRole).pipe(delay(500));
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'RoleService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

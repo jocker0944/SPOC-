@@ -1,0 +1,1439 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  SyncManagerComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/core/components/sync-manager/sync-manager.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+                <code>OnDestroy</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-sync-manager</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+    .sync-status {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      font-size: 12px;
+    }
+    .sync-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .connected {
+      background-color: #28a745;
+    }
+    .disconnected {
+      background-color: #dc3545;
+    }
+    .sync-text {
+      color: #333;
+    }
+  </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;!-- Composant invisible qui gère la synchronisation --&gt;
+&lt;div *ngIf&#x3D;&quot;connected&quot; class&#x3D;&quot;sync-status&quot;&gt;
+  &lt;div class&#x3D;&quot;sync-indicator connected&quot;&gt;&lt;/div&gt;
+  &lt;span class&#x3D;&quot;sync-text&quot;&gt;Synchronisé&lt;/span&gt;
+&lt;/div&gt;
+&lt;div *ngIf&#x3D;&quot;!connected&quot; class&#x3D;&quot;sync-status&quot;&gt;
+  &lt;div class&#x3D;&quot;sync-indicator disconnected&quot;&gt;&lt;/div&gt;
+  &lt;span class&#x3D;&quot;sync-text&quot;&gt;Hors ligne&lt;/span&gt;
+&lt;/div&gt;
+</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#commentService" >commentService</a>
+                            </li>
+                            <li>
+                                <a href="#connected" >connected</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#destroy$" >destroy$</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#prioriteService" >prioriteService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#realTimeService" >realTimeService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#statutService" >statutService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#ticketService" >ticketService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#areStatutsDifferent" >areStatutsDifferent</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#emitPrioritesSync" >emitPrioritesSync</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#emitStatutsSync" >emitStatutsSync</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#handlePrioriteEvent" >handlePrioriteEvent</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#handleStatutEvent" >handleStatutEvent</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:69</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="areStatutsDifferent"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>areStatutsDifferent</b></span>
+                        <a href="#areStatutsDifferent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>areStatutsDifferent(list1: Statut[], list2: Statut[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="184"
+                                    class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:184</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Compare deux listes de statuts pour détecter des différences</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>list1</td>
+                                            <td>
+                                                        <code>Statut[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>list2</td>
+                                            <td>
+                                                        <code>Statut[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="emitPrioritesSync"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>emitPrioritesSync</b></span>
+                        <a href="#emitPrioritesSync"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>emitPrioritesSync(priorites: Priorite[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="237"
+                                    class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:237</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Émet un événement pour synchroniser les priorités</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>priorites</td>
+                                            <td>
+                                                        <code>Priorite[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Liste des priorités à synchroniser</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="emitStatutsSync"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>emitStatutsSync</b></span>
+                        <a href="#emitStatutsSync"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>emitStatutsSync(statuts: Statut[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="226"
+                                    class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:226</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Émet un événement pour synchroniser les statuts</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>statuts</td>
+                                            <td>
+                                                        <code>Statut[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Liste des statuts à synchroniser</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handlePrioriteEvent"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>handlePrioriteEvent</b></span>
+                        <a href="#handlePrioriteEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>handlePrioriteEvent(event: <a href="../interfaces/RealtimeEvent.html" target="_self">RealtimeEvent&lt;any&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="201"
+                                    class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:201</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère les événements de priorités reçus du backend</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/RealtimeEvent.html" target="_self" >RealtimeEvent&lt;any&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Événement temps réel concernant les priorités</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleStatutEvent"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>handleStatutEvent</b></span>
+                        <a href="#handleStatutEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>handleStatutEvent(event: <a href="../interfaces/RealtimeEvent.html" target="_self">RealtimeEvent&lt;any&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="145"
+                                    class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:145</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère les événements de statuts reçus du backend</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/RealtimeEvent.html" target="_self" >RealtimeEvent&lt;any&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Événement temps réel concernant les statuts</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="244"
+                                    class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:244</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="86"
+                                    class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="commentService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>commentService</b></span>
+                        <a href="#commentService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(CommentService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="connected"></a>
+                    <span class="name">
+                        <span ><b>connected</b></span>
+                        <a href="#connected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="destroy$"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>destroy$</b></span>
+                        <a href="#destroy$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subject&lt;void&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="prioriteService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>prioriteService</b></span>
+                        <a href="#prioriteService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(PrioriteService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="realTimeService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>realTimeService</b></span>
+                        <a href="#realTimeService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(RealTimeService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statutService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>statutService</b></span>
+                        <a href="#statutService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(StatutService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ticketService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>ticketService</b></span>
+                        <a href="#ticketService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(TicketService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/core/components/sync-manager/sync-manager.component.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, OnDestroy, inject, effect } from &#x27;@angular/core&#x27;;
+import { Subject } from &#x27;rxjs&#x27;;
+import { takeUntil } from &#x27;rxjs/operators&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RealTimeService, RealtimeEvent } from &#x27;../../services/real-time.service&#x27;;
+import { AuthService } from &#x27;../../services/auth.service&#x27;;
+import { TicketService } from &#x27;../../services/ticket.service&#x27;;
+import { CommentService } from &#x27;../../services/comment.service&#x27;;
+import { StatutService } from &#x27;../../services/statut.service&#x27;;
+import { PrioriteService } from &#x27;../../services/priorite.service&#x27;;
+import { Statut } from &#x27;../../models/ticket.model&#x27;;
+import { Priorite } from &#x27;../../models/priorite.model&#x27;;
+
+@Component({
+  selector: &#x27;app-sync-manager&#x27;,
+  standalone: true,
+  imports: [CommonModule],
+  template: &#x60;
+    &lt;!-- Composant invisible qui gère la synchronisation --&gt;
+    &lt;div *ngIf&#x3D;&quot;connected&quot; class&#x3D;&quot;sync-status&quot;&gt;
+      &lt;div class&#x3D;&quot;sync-indicator connected&quot;&gt;&lt;/div&gt;
+      &lt;span class&#x3D;&quot;sync-text&quot;&gt;Synchronisé&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div *ngIf&#x3D;&quot;!connected&quot; class&#x3D;&quot;sync-status&quot;&gt;
+      &lt;div class&#x3D;&quot;sync-indicator disconnected&quot;&gt;&lt;/div&gt;
+      &lt;span class&#x3D;&quot;sync-text&quot;&gt;Hors ligne&lt;/span&gt;
+    &lt;/div&gt;
+  &#x60;,
+  styles: [&#x60;
+    .sync-status {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      font-size: 12px;
+    }
+    .sync-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .connected {
+      background-color: #28a745;
+    }
+    .disconnected {
+      background-color: #dc3545;
+    }
+    .sync-text {
+      color: #333;
+    }
+  &#x60;]
+})
+export class SyncManagerComponent implements OnInit, OnDestroy {
+  private destroy$ &#x3D; new Subject&lt;void&gt;();
+  private realTimeService &#x3D; inject(RealTimeService);
+  private authService &#x3D; inject(AuthService);
+  private ticketService &#x3D; inject(TicketService);
+  private commentService &#x3D; inject(CommentService);
+  private statutService &#x3D; inject(StatutService);
+  private prioriteService &#x3D; inject(PrioriteService);
+
+  connected &#x3D; false;
+
+  constructor() {
+    // Utiliser un effect pour réagir aux changements d&#x27;état d&#x27;authentification
+    effect(() &#x3D;&gt; {
+      const isAuthenticated &#x3D; this.authService.isAuthenticated();
+      
+      if (isAuthenticated) {
+        console.log(&#x27;Utilisateur authentifié, connexion au service de synchronisation&#x27;);
+        this.realTimeService.connect();
+      } else {
+        console.log(&#x27;Utilisateur non authentifié, déconnexion du service de synchronisation&#x27;);
+        this.realTimeService.disconnect();
+      }
+    });
+  }
+  
+  ngOnInit(): void {
+    // Observer l&#x27;état de connexion
+    this.realTimeService.connected$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(connected &#x3D;&gt; {
+        this.connected &#x3D; connected;
+        console.log(&#x27;Statut de connexion:&#x27;, connected ? &#x27;Connecté&#x27; : &#x27;Déconnecté&#x27;);
+        
+        if (connected) {
+          // Une fois connecté, s&#x27;abonner aux salles spécifiques pour statuts et priorités
+          this.realTimeService.joinRoom(&#x27;statut-sync&#x27;);
+          this.realTimeService.joinRoom(&#x27;priorite-sync&#x27;);
+        }
+      });
+      
+    // Écouter les événements de statuts provenant du backend
+    this.realTimeService.customEvents$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(event &#x3D;&gt; {
+        if (!event) return;
+        
+        // Traiter les événements liés aux statuts
+        if (event.type &#x3D;&#x3D;&#x3D; &#x27;statut&#x27;) {
+          console.log(&#x27;SyncManager: Événement statut reçu&#x27;, event);
+          this.handleStatutEvent(event);
+        }
+        
+        // Traiter les événements liés aux priorités
+        if (event.type &#x3D;&#x3D;&#x3D; &#x27;priorite&#x27;) {
+          console.log(&#x27;SyncManager: Événement priorité reçu&#x27;, event);
+          this.handlePrioriteEvent(event);
+        }
+      });
+      
+    // Synchroniser les modifications locales des statuts vers le backend
+    this.statutService.statuts$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(statuts &#x3D;&gt; {
+        if (statuts &amp;&amp; statuts.length &gt; 0 &amp;&amp; this.connected) {
+          // Émettre un événement pour synchroniser les statuts
+          this.emitStatutsSync(statuts);
+        }
+      });
+      
+    // Synchroniser les modifications locales des priorités vers le backend
+    this.prioriteService.priorites$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(priorites &#x3D;&gt; {
+        if (priorites &amp;&amp; priorites.length &gt; 0 &amp;&amp; this.connected) {
+          // Émettre un événement pour synchroniser les priorités
+          this.emitPrioritesSync(priorites);
+        }
+      });
+  }
+  
+  /**
+   * Gère les événements de statuts reçus du backend
+   * @param event Événement temps réel concernant les statuts
+   */
+  private handleStatutEvent(event: RealtimeEvent&lt;any&gt;): void {
+    if (event.action &#x3D;&#x3D;&#x3D; &#x27;sync&#x27;) {
+      const statuts &#x3D; event.data as Statut[];
+      if (statuts &amp;&amp; Array.isArray(statuts)) {
+        console.log(&#x27;SyncManager: Synchronisation des statuts depuis le backend&#x27;, statuts);
+        // Mettre à jour les statuts locaux avec ceux reçus du backend
+        // En utilisant un délai pour éviter les boucles de synchronisation
+        setTimeout(() &#x3D;&gt; {
+          // Vérifier si les statuts sont différents avant de mettre à jour
+          const currentStatuts &#x3D; this.statutService.statuts();
+          if (this.areStatutsDifferent(currentStatuts, statuts)) {
+            // Mettre à jour chaque statut individuellement pour conserver l&#x27;historique des changements
+            statuts.forEach(statut &#x3D;&gt; {
+              const existingStatut &#x3D; currentStatuts.find(s &#x3D;&gt; s.id &#x3D;&#x3D;&#x3D; statut.id);
+              if (!existingStatut) {
+                // Nouveau statut
+                this.statutService.createStatut(statut).subscribe();
+              } else if (JSON.stringify(existingStatut) !&#x3D;&#x3D; JSON.stringify(statut)) {
+                // Statut modifié
+                this.statutService.updateStatut(statut).subscribe();
+              }
+            });
+            
+            // Gérer les suppressions de statuts
+            currentStatuts.forEach(current &#x3D;&gt; {
+              if (!statuts.some(s &#x3D;&gt; s.id &#x3D;&#x3D;&#x3D; current.id)) {
+                // Statut supprimé du backend
+                this.statutService.deleteStatut(current.id).subscribe();
+              }
+            });
+          }
+        }, 500);
+      }
+    }
+  }
+  
+  /**
+   * Compare deux listes de statuts pour détecter des différences
+   */
+  private areStatutsDifferent(list1: Statut[], list2: Statut[]): boolean {
+    if (list1.length !&#x3D;&#x3D; list2.length) return true;
+    
+    for (const statut1 of list1) {
+      const statut2 &#x3D; list2.find(s &#x3D;&gt; s.id &#x3D;&#x3D;&#x3D; statut1.id);
+      if (!statut2 || JSON.stringify(statut1) !&#x3D;&#x3D; JSON.stringify(statut2)) {
+        return true;
+      }
+    }
+    
+    return false;
+  }
+  
+  /**
+   * Gère les événements de priorités reçus du backend
+   * @param event Événement temps réel concernant les priorités
+   */
+  private handlePrioriteEvent(event: RealtimeEvent&lt;any&gt;): void {
+    if (event.action &#x3D;&#x3D;&#x3D; &#x27;sync&#x27;) {
+      const priorites &#x3D; event.data as Priorite[];
+      if (priorites &amp;&amp; Array.isArray(priorites)) {
+        console.log(&#x27;SyncManager: Synchronisation des priorités depuis le backend&#x27;, priorites);
+        
+        // Mettre à jour les priorités locales avec celles reçues du backend
+        // En utilisant un délai pour éviter les boucles de synchronisation
+        setTimeout(() &#x3D;&gt; {
+          priorites.forEach(priorite &#x3D;&gt; {
+            if (priorite.id) {
+              this.prioriteService.updatePriorite(priorite.id, priorite).subscribe();
+            } else {
+              this.prioriteService.createPriorite(priorite).subscribe();
+            }
+          });
+        }, 500);
+      }
+    }
+  }
+  
+  /**
+   * Émet un événement pour synchroniser les statuts
+   * @param statuts Liste des statuts à synchroniser
+   */
+  private emitStatutsSync(statuts: Statut[]): void {
+    if (!this.connected) return;
+    
+    console.log(&#x27;SyncManager: Émission des statuts pour synchronisation&#x27;, statuts);
+    this.realTimeService.emitCustomEvent(&#x27;statut&#x27;, &#x27;sync&#x27;, statuts);
+  }
+  
+  /**
+   * Émet un événement pour synchroniser les priorités
+   * @param priorites Liste des priorités à synchroniser
+   */
+  private emitPrioritesSync(priorites: Priorite[]): void {
+    if (!this.connected) return;
+    
+    console.log(&#x27;SyncManager: Émission des priorités pour synchronisation&#x27;, priorites);
+    this.realTimeService.emitCustomEvent(&#x27;priorite&#x27;, &#x27;sync&#x27;, priorites);
+  }
+
+  ngOnDestroy(): void {
+    // Quitter les salles de synchronisation
+    if (this.connected) {
+      this.realTimeService.leaveRoom(&#x27;statut-sync&#x27;);
+      this.realTimeService.leaveRoom(&#x27;priorite-sync&#x27;);
+    }
+    
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+}
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+    .sync-status {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      font-size: 12px;
+    }
+    .sync-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .connected {
+      background-color: #28a745;
+    }
+    .disconnected {
+      background-color: #dc3545;
+    }
+    .sync-text {
+      color: #333;
+    }
+  
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Composant invisible qui gère la synchronisation --><div *ngIf="connected" class="sync-status">  <div class="sync-indicator connected"></div>  <span class="sync-text">Synchronisé</span></div><div *ngIf="!connected" class="sync-status">  <div class="sync-indicator disconnected"></div>  <span class="sync-text">Hors ligne</span></div></div>'
+    var COMPONENTS = [{'name': 'AdminLayoutComponent', 'selector': 'app-admin-layout'},{'name': 'AgentAccountSettingsComponent', 'selector': 'app-agent-account-settings'},{'name': 'AgentDashboardComponent', 'selector': 'app-agent-dashboard'},{'name': 'AgentLayoutComponent', 'selector': 'app-agent-layout'},{'name': 'AgentTicketsComponent', 'selector': 'app-agent-tickets'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AutoHideSpinnerComponent', 'selector': 'app-auto-hide-spinner'},{'name': 'BaseLayoutComponent', 'selector': 'app-base-layout'},{'name': 'ClientAccountSettingsComponent', 'selector': 'app-client-account-settings'},{'name': 'ClientDashboardComponent', 'selector': 'app-client-dashboard'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientTicketsComponent', 'selector': 'app-client-tickets'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'CreateTicketComponent', 'selector': 'app-create-ticket'},{'name': 'CreateTicketDialogComponent', 'selector': 'app-create-ticket-dialog'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartementFormComponent', 'selector': 'app-departement-form'},{'name': 'DepartementsComponent', 'selector': 'app-departements'},{'name': 'EditTicketComponent', 'selector': 'app-edit-ticket'},{'name': 'EtiquetteFormComponent', 'selector': 'app-etiquette-form'},{'name': 'EtiquettesComponent', 'selector': 'app-etiquettes'},{'name': 'LoaderComponent', 'selector': 'app-loader'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PrioriteEditComponent', 'selector': 'app-priorite-edit'},{'name': 'PrioritesComponent', 'selector': 'app-priorites'},{'name': 'PriorityBadgeComponent', 'selector': 'app-priority-badge'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ReglagesComponent', 'selector': 'app-reglages'},{'name': 'RoleEditComponent', 'selector': 'app-role-edit'},{'name': 'RolesComponent', 'selector': 'app-roles'},{'name': 'StatusBadgeComponent', 'selector': 'app-status-badge'},{'name': 'StatutFormComponent', 'selector': 'app-statut-form'},{'name': 'StatutListComponent', 'selector': 'app-statut-list'},{'name': 'StatutsComponent', 'selector': 'app-statuts'},{'name': 'SyncManagerComponent', 'selector': 'app-sync-manager'},{'name': 'TicketDetailComponent', 'selector': 'app-ticket-detail'},{'name': 'TicketDetailsComponent', 'selector': 'app-ticket-details'},{'name': 'TicketFormComponent', 'selector': 'app-ticket-form'},{'name': 'TicketsComponent', 'selector': 'app-tickets'},{'name': 'UtilisateurFormComponent', 'selector': 'app-utilisateur-form'},{'name': 'UtilisateursComponent', 'selector': 'app-utilisateurs'}];
+    var DIRECTIVES = [{'name': 'QuillEditorDirective', 'selector': '[appQuillEditor]'},{'name': 'TrackByPropertyDirective', 'selector': '[ngFor][trackByProperty]'}];
+    var ACTUAL_COMPONENT = {'name': 'SyncManagerComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'SyncManagerComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

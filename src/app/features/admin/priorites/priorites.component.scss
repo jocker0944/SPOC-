@@ -1,0 +1,301 @@
+// Variables
+$primary-color: #3f51b5;
+$accent-color: #ff4081;
+$error-color: #f44336;
+$success-color: #4caf50;
+$text-dark: #333333;
+$text-light: #757575;
+$bg-light: #f5f5f5;
+$border-color: #e0e0e0;
+$border-radius: 4px;
+$shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.12);
+$transition-fast: all 0.2s ease;
+
+.priorites-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.priorites-preview-card {
+  margin-bottom: 20px;
+  
+  mat-card-header {
+    margin-bottom: 16px;
+  }
+  
+  .priorites-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    
+    .priorite-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-right: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      
+      .priorite-icon {
+        font-size: 18px;
+        height: 18px;
+        width: 18px;
+        margin-right: 8px;
+      }
+      
+      &:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transform: translateY(-3px);
+      }
+      
+      &:active {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        transform: translateY(-1px);
+      }
+      
+      // Effet d'ondulation au clic
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1) translate(-50%, -50%);
+        transform-origin: 50% 50%;
+      }
+      
+      &:focus::after {
+        animation: ripple 0.6s ease-out;
+      }
+      
+      @keyframes ripple {
+        0% {
+          transform: scale(0) translate(-50%, -50%);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(20) translate(-50%, -50%);
+          opacity: 0;
+        }
+      }
+    }
+  }
+}
+
+.priorites-list-card {
+  margin-bottom: 20px;
+  
+  .table-container {
+    overflow-x: auto;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  
+  .priorites-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    
+    /* Style des lignes alternées pour effet zebra */
+    tr.mat-row:nth-child(even) {
+      background-color: rgba(26, 43, 71, 0.03);
+    }
+    
+    /* Style au survol des lignes */
+    tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.06);
+    }
+    
+    th.mat-header-cell {
+      background-color: #f5f7fa;
+      color: #495057;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+    
+    td.mat-cell {
+      padding: 16px;
+      color: #495057;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      vertical-align: middle;
+    }
+    
+    .niveau-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      width: 40px;
+      border-radius: 4px;
+      color: white;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+    
+    .description {
+      margin: 4px 0 0 0;
+      font-size: 0.85rem;
+      color: #6c757d;
+    }
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .create-button {
+    display: flex;
+    align-items: center;
+    background-color: #25cdb0;
+    color: white;
+    border-radius: 4px;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    .plus-icon {
+      font-size: 18px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    &:hover {
+      background-color: darken(#25cdb0, 8%);
+    }
+  }
+
+  .header-title {
+    h1 {
+      margin: 0;
+      margin-bottom: 4px;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #1a2b47;
+    }
+
+    .sub-title {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .title-underline {
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47 0%, #25cdb0 100%);
+      border-radius: 0;
+      margin-bottom: 30px;
+      display: block;
+    }
+  }
+}
+
+.loading-message, .error-container, .empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+  background-color: white;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+  
+  mat-icon {
+    font-size: 48px;
+    height: 48px;
+    width: 48px;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #555;
+  }
+}
+
+.loading-message {
+  .loading-icon {
+    color: #25cdb0;
+    animation: rotate 2s linear infinite;
+  }
+  
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+.error-container {
+  mat-icon {
+    color: #f44336;
+  }
+}
+
+.empty-container {
+  mat-icon {
+    color: #999;
+  }
+}
+
+// Animation pour le spinner
+@keyframes sk-bouncedelay {
+  0%, 80%, 100% { 
+    transform: scale(0);
+  } 40% { 
+    transform: scale(1.0);
+  }
+}
+
+// Styles pour le responsive
+@media (max-width: 768px) {
+  .priorites-container {
+    padding: 16px;
+
+    .header {
+      flex-direction: column;
+
+      .header-content {
+        margin-bottom: 16px;
+      }
+    }
+
+    .priorites-preview {
+      grid-template-columns: 1fr;
+    }
+  }
+}

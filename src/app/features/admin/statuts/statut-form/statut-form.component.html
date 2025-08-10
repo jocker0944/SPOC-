@@ -1,0 +1,115 @@
+<div class="statut-form-page">
+  <div class="page-header">
+    <button mat-icon-button (click)="onCancel()" aria-label="Retour à la liste">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>{{ pageTitle }}</h1>
+  </div>
+
+  <mat-card class="main-card">
+    <form [formGroup]="statutForm" (ngSubmit)="onSubmit()" class="statut-form">
+      <!-- Nom du statut -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Nom du statut</mat-label>
+        <input matInput formControlName="nom" placeholder="Ex: En cours" required>
+        <mat-error *ngIf="statutForm.get('nom')?.hasError('required')">
+          Le nom du statut est requis
+        </mat-error>
+        <mat-error *ngIf="statutForm.get('nom')?.hasError('maxlength')">
+          Le nom ne doit pas dépasser 50 caractères
+        </mat-error>
+      </mat-form-field>
+      
+      <!-- Description du statut -->
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" placeholder="Description du statut" rows="3"></textarea>
+        <mat-error *ngIf="statutForm.get('description')?.hasError('maxlength')">
+          La description ne doit pas dépasser 200 caractères
+        </mat-error>
+      </mat-form-field>
+      
+      <!-- Sélection de couleur -->
+      <div class="color-selection">
+        <h3>Couleur du statut</h3>
+        
+        <!-- Couleurs prédéfinies -->
+        <div class="color-options">
+          <h4>Couleurs suggérées</h4>
+          <div class="color-palette">
+            <div 
+              *ngFor="let color of availableColors" 
+              class="color-swatch"
+              [style.background-color]="color.value"
+              [matTooltip]="color.name"
+              [class.selected]="statutForm.get('couleur')?.value === color.value"
+              (click)="statutForm.get('couleur')?.setValue(color.value)">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Sélecteur de couleur personnalisé -->
+        <div class="custom-color-picker">
+          <h4>Couleur personnalisée</h4>
+          <div class="color-picker-container">
+            <input 
+              type="color" 
+              [value]="statutForm.get('couleur')?.value" 
+              (change)="onColorChange($event)"
+              class="color-input"
+              id="colorPicker">
+            <div class="color-input-text">
+              <mat-form-field appearance="outline">
+                <mat-label>Code couleur</mat-label>
+                <input matInput formControlName="couleur" placeholder="#RRGGBB">
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Prévisualisation du statut -->
+        <div class="color-preview">
+          <h4>Prévisualisation</h4>
+          <div class="preview-container">
+            <div class="statut-preview" 
+                 [style.background-color]="statutForm.get('couleur')?.value"
+                 [style.color]="getTextColor(statutForm.get('couleur')?.value)">
+              {{ statutForm.get('nom')?.value || 'Nom du statut' }}
+              <span *ngIf="statutForm.get('final')?.value" class="final-badge">FINAL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Statut final -->
+      <div class="final-status-option">
+        <mat-checkbox formControlName="final" color="primary">
+          Ce statut est un statut final
+        </mat-checkbox>
+        <div class="final-status-hint">
+          <small>Les statuts finaux indiquent la fin du cycle de vie d'un ticket</small>
+        </div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="form-actions">
+        <button 
+          type="button" 
+          mat-stroked-button 
+          (click)="onCancel()" 
+          [disabled]="loading">
+          Annuler
+        </button>
+        <button 
+          type="submit" 
+          mat-raised-button 
+          color="primary" 
+          [disabled]="statutForm.invalid || loading">
+          <mat-icon *ngIf="loading" class="loading-spinner">sync</mat-icon>
+          <span *ngIf="!loading">{{ isEditMode ? 'Mettre à jour' : 'Créer' }}</span>
+          <span *ngIf="loading">En cours...</span>
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</div>

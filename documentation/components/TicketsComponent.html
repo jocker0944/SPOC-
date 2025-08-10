@@ -1,0 +1,4029 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  TicketsComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/tickets/tickets.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+                <code>OnDestroy</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-tickets</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                            <code>RouterModule</code>
+                            <code>MatTableModule</code>
+                            <code>MatSortModule</code>
+                            <code>MatPaginatorModule</code>
+                            <code>MatButtonModule</code>
+                            <code>MatIconModule</code>
+                            <code>MatChipsModule</code>
+                            <code>MatMenuModule</code>
+                            <code>MatTooltipModule</code>
+                            <code>MatFormFieldModule</code>
+                            <code>MatInputModule</code>
+                            <code>MatSelectModule</code>
+                            <code>FormsModule</code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+    .tickets-container {
+      padding: 24px;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(26, 43, 71, 0.1);
+    }
+    
+    .title-container {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .page-title {
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #1a2b47;
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
+    }
+    
+    .title-underline {
+      display: block;
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47, #25cdb0); /* Dégradé SPOC */
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+    
+    .title-underline .progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #1a2b47;
+      animation: progress 2s infinite;
+    }
+    
+    @keyframes progress {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+    
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a2b47;
+    }
+    
+    .filters-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 20px;
+      align-items: flex-start;
+      border-radius: 12px;
+    }
+    
+    .filter-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .search-field {
+      width: 280px;
+    }
+    
+    .search-icon {
+      color: #1a2b47;
+    }
+    
+    mat-form-field {
+      width: 200px;
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .select-option {
+      display: flex;
+      align-items: center;
+    }
+    
+    .status-badge-dot, .priority-badge-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .tickets-table-section {
+      margin-top: 20px;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      border-radius: 10px;
+      background-color: white;
+      box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+      overflow: hidden;
+      margin: 24px 0;
+      max-height: calc(100vh - 300px);
+    }
+    
+    .tickets-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    /* Style des lignes alternées pour effet zebra */
+    .tickets-table tr.mat-row:nth-child(even) {
+      background-color: rgba(26, 43, 71, 0.03);
+    }
+    
+    /* Style au survol des lignes */
+    .tickets-table tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.06);
+    }
+    
+    /* Styles pour les en-têtes de colonne */
+    .tickets-table th.mat-header-cell {
+      background-color: #f5f7fa;
+      color: #1a2942;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 16px 12px;
+      border-bottom: 2px solid rgba(26, 43, 71, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    
+    /* Styles pour les cellules */
+    .tickets-table td.mat-cell {
+      padding: 14px 12px;
+      font-size: 14px;
+      color: #495057;
+      border-bottom: 1px solid #f0f0f5;
+      vertical-align: middle;
+    }
+    
+    /* Effet hover sur les lignes */
+    .tickets-table tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.03);
+      transition: background-color 0.2s ease;
+    }
+
+    .ticket-row {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ticket-row:hover {
+      background-color: rgba(37, 205, 176, 0.05);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .even-row {
+      background-color: #f9fbfd;
+    }
+
+    .status-badge, .priority-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1;
+      min-width: 90px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .status-badge:hover, .priority-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-open {
+      background-color: #17a2b8; /* Bleu (Nouveau) */
+    }
+    
+    .status-in-progress {
+      background-color: #FF9800; /* Orange (En cours) */
+    }
+    
+    .status-pending {
+      background-color: #ffc107; /* Jaune (En attente) */
+      color: #333; /* Texte foncé pour meilleure lisibilité sur fond jaune */
+    }
+    
+    .status-resolved {
+      background-color: #28a745; /* Vert (Résolu) */
+    }
+    
+    .status-closed {
+      background-color: #555; /* Gris foncé (Fermé) */
+    }
+    
+    .priority-low {
+      background-color: #4bc27a;
+    }
+    
+    .priority-medium {
+      background-color: #ff9800;
+    }
+    
+    .priority-high {
+      background-color: #dc3545;
+    }
+    
+    .priority-urgent {
+      background-color: #9c27b0;
+    }
+    
+    .ticket-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    
+    .action-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(26, 43, 71, 0.05);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      margin: 0;
+      line-height: 1;
+      border: none;
+      min-width: 36px;
+      padding: 0;
+    }
+    
+    .action-button:hover {
+      background-color: rgba(26, 43, 71, 0.07);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(26, 43, 71, 0.15);
+    }
+    
+    .actions-cell {
+      white-space: nowrap;
+      text-align: center;
+    }
+    
+    .action-icon {
+      display: inline-block;
+      margin: 0 8px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #495057;
+    }
+    
+    .action-icon mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+    
+    .action-icon:hover {
+      color: #0056b3;
+    }
+    
+    .ticket-link {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    
+    .ticket-link:hover {
+      text-decoration: underline;
+    }
+    
+    .titre-cell {
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .non-assigne {
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+    
+    .no-data-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 16px;
+      background-color: #f9f9fc;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(26, 43, 71, 0.05);
+      margin: 24px 0;
+      text-align: center;
+      min-height: 200px;
+    }
+    
+    .no-data-message mat-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 20px;
+      color: #1a2b47;
+      opacity: 0.5;
+    }
+    
+    /* Styles pour l&#x27;indicateur de chargement */
+    .loading-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .loading-indicator mat-icon {
+      font-size: 48px;
+      height: 48px;
+      width: 48px;
+      color: #1a2b47;
+      opacity: 0.7;
+      margin-bottom: 16px;
+      animation: spin 2s infinite linear;
+    }
+    .title-underline {
+      display: block;
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47, #25cdb0);
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+    
+    .loading-indicator p {
+      color: #6c757d;
+      font-size: 16px;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Styles élégants pour le message vide */
+    .empty-message-container.elegant {
+      background-color: #f9f9fc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 32px;
+      max-width: 500px;
+      margin: 32px auto;
+      transition: all 0.3s ease;
+    }
+    
+    .empty-message-container.elegant:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+    
+    .icon-container {
+      background: linear-gradient(45deg, #e6eef8, #f5f7fa);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .icon-container mat-icon {
+      font-size: 36px;
+      height: 36px;
+      width: 36px;
+      color: #1a2b47;
+    }
+    
+    .empty-message-container.elegant h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #1a2b47;
+      font-weight: 500;
+    }
+    
+    .empty-message-container.elegant .empty-message-subtitle {
+      color: #6c757d;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    
+    .empty-message-container.elegant .reset-filters-button {
+      border: 1px solid #1a2b47;
+      color: #1a2b47;
+      padding: 6px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      transition: all 0.2s ease;
+    }
+    
+    .empty-message-container.elegant .reset-filters-button:hover {
+      background-color: rgba(26, 43, 71, 0.05);
+    }
+    
+    .empty-message-container.elegant .reset-filters-button mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+    }
+    
+    .no-data-message h3 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #1a2942;
+      margin: 0 0 8px 0;
+    }
+    
+    .no-data-message p {
+      color: #637381;
+      margin: 0 0 24px 0;
+      max-width: 400px;
+      line-height: 1.5;
+    }
+    
+    .no-data-message button {
+      min-width: 180px;
+    }
+    
+    /* Styles responsifs */
+    @media (max-width: 768px) {
+      .filters-container {
+        flex-direction: column;
+      }
+      
+      mat-form-field {
+        width: 100%;
+      }
+      
+      .filters-container button {
+        width: 100%;
+      }
+      
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      
+      .header button {
+        width: 100%;
+      }
+    }
+  </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;tickets-container&quot;&gt;
+  &lt;div class&#x3D;&quot;header&quot;&gt;
+    &lt;div class&#x3D;&quot;title-container&quot;&gt;
+      &lt;h1 class&#x3D;&quot;page-title&quot;&gt;Gestion des tickets&lt;/h1&gt;
+      &lt;div class&#x3D;&quot;title-underline&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;a class&#x3D;&quot;action-btn action-btn-icon&quot; routerLink&#x3D;&quot;/admin/tickets/new&quot;&gt;
+      &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+      Nouveau ticket
+    &lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Filtres --&gt;
+  &lt;div class&#x3D;&quot;filters-container admin-card&quot;&gt;
+    &lt;div class&#x3D;&quot;filter-group&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;search-field&quot;&gt;
+        &lt;mat-label&gt;Recherche&lt;/mat-label&gt;
+        &lt;input matInput [(ngModel)]&#x3D;&quot;searchTerm&quot; placeholder&#x3D;&quot;Rechercher un ticket...&quot; (keyup)&#x3D;&quot;applyFilters()&quot;&gt;
+        &lt;button *ngIf&#x3D;&quot;searchTerm&quot; matSuffix mat-icon-button aria-label&#x3D;&quot;Effacer&quot; (click)&#x3D;&quot;searchTerm&#x3D;&#x27;&#x27;; applyFilters()&quot;&gt;
+          &lt;mat-icon&gt;close&lt;/mat-icon&gt;
+        &lt;/button&gt;
+        &lt;mat-icon *ngIf&#x3D;&quot;!searchTerm&quot; matSuffix class&#x3D;&quot;search-icon&quot;&gt;search&lt;/mat-icon&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;filter-group&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+        &lt;mat-label&gt;Statut&lt;/mat-label&gt;
+        &lt;mat-select [(ngModel)]&#x3D;&quot;selectedStatus&quot; class&#x3D;&quot;filter-select&quot; (selectionChange)&#x3D;&quot;applyFilters()&quot;&gt;
+          &lt;mat-option [value]&#x3D;&quot;null&quot;&gt;Tous&lt;/mat-option&gt;
+          &lt;mat-option *ngFor&#x3D;&quot;let statut of statuts()&quot; [value]&#x3D;&quot;statut.id&quot;&gt;
+            &lt;div class&#x3D;&quot;select-option&quot;&gt;
+              &lt;span class&#x3D;&quot;status-badge-dot&quot; [style.background-color]&#x3D;&quot;statut.couleur&quot;&gt;&lt;/span&gt;
+              {{ statut.nom }}
+            &lt;/div&gt;
+          &lt;/mat-option&gt;
+        &lt;/mat-select&gt;
+      &lt;/mat-form-field&gt;
+
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+        &lt;mat-label&gt;Priorité&lt;/mat-label&gt;
+        &lt;mat-select [(ngModel)]&#x3D;&quot;selectedPriority&quot; class&#x3D;&quot;filter-select&quot; (selectionChange)&#x3D;&quot;applyFilters()&quot;&gt;
+          &lt;mat-option [value]&#x3D;&quot;null&quot;&gt;Toutes&lt;/mat-option&gt;
+          &lt;mat-option *ngFor&#x3D;&quot;let priorite of priorites()&quot; [value]&#x3D;&quot;priorite.id&quot;&gt;
+            &lt;div class&#x3D;&quot;select-option&quot;&gt;
+              &lt;span class&#x3D;&quot;priority-badge-dot&quot; [style.background-color]&#x3D;&quot;priorite.couleur&quot;&gt;&lt;/span&gt;
+              {{ priorite.nom }}
+            &lt;/div&gt;
+          &lt;/mat-option&gt;
+        &lt;/mat-select&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Tableau des tickets --&gt;
+  &lt;div class&#x3D;&quot;table-container&quot;&gt;
+    &lt;!-- Indicateur de chargement --&gt;
+    &lt;div *ngIf&#x3D;&quot;loading()&quot; class&#x3D;&quot;loading-indicator&quot;&gt;
+      &lt;mat-icon&gt;hourglass_top&lt;/mat-icon&gt;
+      &lt;p&gt;Chargement des tickets en cours...&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;table mat-table [dataSource]&#x3D;&quot;tickets()&quot; class&#x3D;&quot;tickets-table recent-tickets-table mat-elevation-z1&quot; *ngIf&#x3D;&quot;!loading()&quot;&gt;
+
+      &lt;!-- ID Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;id&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;ID&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot; class&#x3D;&quot;ticket-id&quot;&gt;&lt;strong&gt;#{{ ticket.id }}&lt;/strong&gt;&lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Titre Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;titre&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;TITRE&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot; class&#x3D;&quot;ticket-title&quot;&gt;{{ ticket.titre }}&lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Statut Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;statut&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;STATUT&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;
+          &lt;span class&#x3D;&quot;status-badge&quot;
+                [ngClass]&#x3D;&quot;{
+                  &#x27;status-open&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 1,
+                  &#x27;status-pending&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 2,
+                  &#x27;status-in-progress&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 3,
+                  &#x27;status-resolved&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 4,
+                  &#x27;status-closed&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 5
+                }&quot;
+                [style.background-color]&#x3D;&quot;getStatusColor(ticket.statutId)&quot;
+                [style.color]&#x3D;&quot;getContrastColor(getStatusColor(ticket.statutId))&quot;&gt;
+            {{ getStatusName(ticket.statutId) }}
+          &lt;/span&gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Priorité Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;priorite&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;PRIORITÉ&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;
+          &lt;span class&#x3D;&quot;priority-badge&quot;
+                [ngClass]&#x3D;&quot;{
+                  &#x27;priority-low&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 1,
+                  &#x27;priority-medium&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 2,
+                  &#x27;priority-high&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 3,
+                  &#x27;priority-urgent&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 4
+                }&quot;
+                [style.background-color]&#x3D;&quot;getPriorityColor(ticket.prioriteId)&quot;
+                [style.color]&#x3D;&quot;getContrastColor(getPriorityColor(ticket.prioriteId))&quot;&gt;
+            {{ getPriorityName(ticket.prioriteId) }}
+          &lt;/span&gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Date Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;date&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;CRÉÉ LE&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;{{ ticket.dateCreation | date:&#x27;dd/MM/yyyy&#x27; }}&lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Département Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;departement&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;DÉPARTEMENT&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;{{ getDepartementName(ticket.departementId) }}&lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Assigné à Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;assigneA&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;ASSIGNÉ À&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;
+          &lt;span *ngIf&#x3D;&quot;ticket.agentId&quot;&gt;{{ getAgentName(ticket.agentId) }}&lt;/span&gt;
+          &lt;span *ngIf&#x3D;&quot;!ticket.agentId&quot; class&#x3D;&quot;non-assigne&quot;&gt;Non assigné&lt;/span&gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;!-- Actions Column --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;actions&quot;&gt;
+        &lt;th mat-header-cell *matHeaderCellDef&gt;ACTIONS&lt;/th&gt;
+        &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot; class&#x3D;&quot;actions-cell&quot;&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/admin/tickets&#x27;, ticket.id]&quot; class&#x3D;&quot;action-icon&quot; matTooltip&#x3D;&quot;Voir détails&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+            &lt;mat-icon&gt;visibility&lt;/mat-icon&gt;
+          &lt;/a&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/admin/tickets&#x27;, ticket.id, &#x27;edit&#x27;]&quot; class&#x3D;&quot;action-icon&quot; matTooltip&#x3D;&quot;Modifier&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+            &lt;mat-icon&gt;edit&lt;/mat-icon&gt;
+          &lt;/a&gt;
+        &lt;/td&gt;
+      &lt;/ng-container&gt;
+
+      &lt;tr mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns&quot;&gt;&lt;/tr&gt;
+      &lt;tr mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns; let even &#x3D; even&quot; [ngClass]&#x3D;&quot;{&#x27;even-row&#x27;: even}&quot; class&#x3D;&quot;ticket-row&quot; [routerLink]&#x3D;&quot;[&#x27;/admin/tickets&#x27;, row.id]&quot;&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+
+    &lt;!-- Message quand aucun ticket (après chargement) --&gt;
+    &lt;div *ngIf&#x3D;&quot;tickets().length &#x3D;&#x3D;&#x3D; 0 &amp;&amp; !loading()&quot; class&#x3D;&quot;no-results-message&quot;&gt;
+      &lt;div class&#x3D;&quot;empty-message-container elegant&quot;&gt;
+        &lt;div class&#x3D;&quot;icon-container&quot;&gt;
+          &lt;mat-icon&gt;search_off&lt;/mat-icon&gt;
+        &lt;/div&gt;
+        &lt;h3&gt;Aucun ticket trouvé&lt;/h3&gt;
+        &lt;p class&#x3D;&quot;empty-message-subtitle&quot;&gt;Aucun ticket ne correspond à vos critères de recherche actuels.&lt;/p&gt;
+        &lt;button mat-stroked-button class&#x3D;&quot;reset-filters-button&quot; (click)&#x3D;&quot;resetFilters()&quot;&gt;
+          &lt;mat-icon&gt;filter_alt_off&lt;/mat-icon&gt;
+          Réinitialiser les filtres
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#departements" >departements</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#destroy$" >destroy$</a>
+                            </li>
+                            <li>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <a href="#etiquettes" >etiquettes</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#priorites" >priorites</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                            <li>
+                                <a href="#selectedPriority" >selectedPriority</a>
+                            </li>
+                            <li>
+                                <a href="#selectedStatus" >selectedStatus</a>
+                            </li>
+                            <li>
+                                <a href="#statuts" >statuts</a>
+                            </li>
+                            <li>
+                                <a href="#tickets" >tickets</a>
+                            </li>
+                            <li>
+                                <a href="#totalItems" >totalItems</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#applyFilters" >applyFilters</a>
+                            </li>
+                            <li>
+                                <a href="#deleteTicket" >deleteTicket</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatUserRole" >formatUserRole</a>
+                            </li>
+                            <li>
+                                <a href="#getAgentName" >getAgentName</a>
+                            </li>
+                            <li>
+                                <a href="#getContrastColor" >getContrastColor</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getCurrentFilters" >getCurrentFilters</a>
+                            </li>
+                            <li>
+                                <a href="#getDepartementName" >getDepartementName</a>
+                            </li>
+                            <li>
+                                <a href="#getPriorityColor" >getPriorityColor</a>
+                            </li>
+                            <li>
+                                <a href="#getPriorityName" >getPriorityName</a>
+                            </li>
+                            <li>
+                                <a href="#getStatusColor" >getStatusColor</a>
+                            </li>
+                            <li>
+                                <a href="#getStatusName" >getStatusName</a>
+                            </li>
+                            <li>
+                                <a href="#loadFilters" >loadFilters</a>
+                            </li>
+                            <li>
+                                <a href="#loadTickets" >loadTickets</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#resetFilters" >resetFilters</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(ticketService: <a href="../injectables/TicketService.html" target="_self">TicketService</a>, loadingService: <a href="../injectables/LoadingService.html" target="_self">LoadingService</a>, notificationService: <a href="../injectables/NotificationService.html" target="_self">NotificationService</a>, route: ActivatedRoute, realTimeService: <a href="../injectables/RealTimeService.html" target="_self">RealTimeService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="719" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:719</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>ticketService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TicketService.html" target="_self" >TicketService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>loadingService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/LoadingService.html" target="_self" >LoadingService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>notificationService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/NotificationService.html" target="_self" >NotificationService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                    <code>ActivatedRoute</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>realTimeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/RealTimeService.html" target="_self" >RealTimeService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyFilters"></a>
+                    <span class="name">
+                        <span ><b>applyFilters</b></span>
+                        <a href="#applyFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>applyFilters()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="893"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:893</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Applique les filtres sélectionnés</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteTicket"></a>
+                    <span class="name">
+                        <span ><b>deleteTicket</b></span>
+                        <a href="#deleteTicket"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteTicket(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1039"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:1039</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime un ticket</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatUserRole"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatUserRole</b></span>
+                        <a href="#formatUserRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatUserRole(role: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="958"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:958</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate le rôle utilisateur pour l&#39;affichage</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>role</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAgentName"></a>
+                    <span class="name">
+                        <span ><b>getAgentName</b></span>
+                        <a href="#getAgentName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getAgentName(id?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1031"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:1031</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtient le nom de l&#39;agent à partir de son ID</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getContrastColor"></a>
+                    <span class="name">
+                        <span ><b>getContrastColor</b></span>
+                        <a href="#getContrastColor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getContrastColor(hexColor: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="996"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:996</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule la couleur de texte optimale (noir ou blanc) pour un fond donné
+pour garantir une bonne lisibilité (contraste)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>hexColor</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentFilters"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getCurrentFilters</b></span>
+                        <a href="#getCurrentFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getCurrentFilters()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="941"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:941</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les filtres actuellement appliqués</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getDepartementName"></a>
+                    <span class="name">
+                        <span ><b>getDepartementName</b></span>
+                        <a href="#getDepartementName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getDepartementName(id?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1023"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:1023</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtient le nom du département à partir de son ID</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPriorityColor"></a>
+                    <span class="name">
+                        <span ><b>getPriorityColor</b></span>
+                        <a href="#getPriorityColor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getPriorityColor(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="987"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:987</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtient la couleur de la priorité à partir de son ID</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getPriorityName"></a>
+                    <span class="name">
+                        <span ><b>getPriorityName</b></span>
+                        <a href="#getPriorityName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getPriorityName(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1015"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:1015</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtient le nom de la priorité à partir de son ID</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getStatusColor"></a>
+                    <span class="name">
+                        <span ><b>getStatusColor</b></span>
+                        <a href="#getStatusColor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getStatusColor(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="979"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:979</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtient la couleur du statut à partir de son ID</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getStatusName"></a>
+                    <span class="name">
+                        <span ><b>getStatusName</b></span>
+                        <a href="#getStatusName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getStatusName(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="971"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:971</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtient le nom du statut à partir de son ID</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadFilters"></a>
+                    <span class="name">
+                        <span ><b>loadFilters</b></span>
+                        <a href="#loadFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadFilters()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="860"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:860</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les données pour les filtres</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadTickets"></a>
+                    <span class="name">
+                        <span ><b>loadTickets</b></span>
+                        <a href="#loadTickets"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadTickets(filters?: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="821"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:821</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste des tickets</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>filters</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="929"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:929</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Nettoie les souscriptions à la destruction du composant</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="731"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:731</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resetFilters"></a>
+                    <span class="name">
+                        <span ><b>resetFilters</b></span>
+                        <a href="#resetFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>resetFilters()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="918"
+                                    class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:918</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Réinitialise tous les filtres</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="departements"></a>
+                    <span class="name">
+                        <span ><b>departements</b></span>
+                        <a href="#departements"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Departement[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="711" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:711</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="destroy$"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>destroy$</b></span>
+                        <a href="#destroy$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subject&lt;void&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="705" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:705</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;id&#x27;, &#x27;titre&#x27;, &#x27;statut&#x27;, &#x27;priorite&#x27;, &#x27;departement&#x27;, &#x27;assigneA&#x27;, &#x27;date&#x27;, &#x27;actions&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="714" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:714</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="etiquettes"></a>
+                    <span class="name">
+                        <span ><b>etiquettes</b></span>
+                        <a href="#etiquettes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Etiquette[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="710" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:710</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;boolean&gt;(true)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="712" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:712</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="priorites"></a>
+                    <span class="name">
+                        <span ><b>priorites</b></span>
+                        <a href="#priorites"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Priorite[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="709" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:709</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="717" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:717</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedPriority"></a>
+                    <span class="name">
+                        <span ><b>selectedPriority</b></span>
+                        <a href="#selectedPriority"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="719" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:719</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedStatus"></a>
+                    <span class="name">
+                        <span ><b>selectedStatus</b></span>
+                        <a href="#selectedStatus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="718" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:718</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statuts"></a>
+                    <span class="name">
+                        <span ><b>statuts</b></span>
+                        <a href="#statuts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Statut[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="708" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:708</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tickets"></a>
+                    <span class="name">
+                        <span ><b>tickets</b></span>
+                        <a href="#tickets"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Ticket[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="707" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:707</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalItems"></a>
+                    <span class="name">
+                        <span ><b>totalItems</b></span>
+                        <a href="#totalItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;number&gt;(0)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="713" class="link-to-prism">src/app/features/admin/tickets/tickets.component.ts:713</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, inject, signal, OnDestroy } from &#x27;@angular/core&#x27;;
+import { CommonModule, DatePipe } from &#x27;@angular/common&#x27;;
+import { RouterModule, ActivatedRoute, Params } from &#x27;@angular/router&#x27;;
+import { MatTableModule } from &#x27;@angular/material/table&#x27;;
+import { MatSortModule } from &#x27;@angular/material/sort&#x27;;
+import { MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatChipsModule } from &#x27;@angular/material/chips&#x27;;
+import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatSelectModule } from &#x27;@angular/material/select&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Subject } from &#x27;rxjs&#x27;;
+import { takeUntil } from &#x27;rxjs/operators&#x27;;
+import { NotificationService } from &#x27;../../../core/services/notification.service&#x27;;
+import { TicketService } from &#x27;../../../core/services/ticket.service&#x27;;
+import { RealTimeService } from &#x27;../../../core/services/real-time.service&#x27;;
+import { Ticket, Statut, Priorite, Etiquette, Departement } from &#x27;../../../core/models/ticket.model&#x27;;
+import { LoadingService } from &#x27;../../../core/services/loading.service&#x27;;
+
+@Component({
+  selector: &#x27;app-tickets&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatTableModule,
+    MatSortModule,
+    MatPaginatorModule,
+    MatButtonModule,
+    MatIconModule,
+    MatChipsModule,
+    MatMenuModule,
+    MatTooltipModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    FormsModule
+  ],
+  template: &#x60;
+    &lt;div class&#x3D;&quot;tickets-container&quot;&gt;
+      &lt;div class&#x3D;&quot;header&quot;&gt;
+        &lt;div class&#x3D;&quot;title-container&quot;&gt;
+          &lt;h1 class&#x3D;&quot;page-title&quot;&gt;Gestion des tickets&lt;/h1&gt;
+          &lt;div class&#x3D;&quot;title-underline&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;a class&#x3D;&quot;action-btn action-btn-icon&quot; routerLink&#x3D;&quot;/admin/tickets/new&quot;&gt;
+          &lt;mat-icon&gt;add&lt;/mat-icon&gt;
+          Nouveau ticket
+        &lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Filtres --&gt;
+      &lt;div class&#x3D;&quot;filters-container admin-card&quot;&gt;
+        &lt;div class&#x3D;&quot;filter-group&quot;&gt;
+          &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;search-field&quot;&gt;
+            &lt;mat-label&gt;Recherche&lt;/mat-label&gt;
+            &lt;input matInput [(ngModel)]&#x3D;&quot;searchTerm&quot; placeholder&#x3D;&quot;Rechercher un ticket...&quot; (keyup)&#x3D;&quot;applyFilters()&quot;&gt;
+            &lt;button *ngIf&#x3D;&quot;searchTerm&quot; matSuffix mat-icon-button aria-label&#x3D;&quot;Effacer&quot; (click)&#x3D;&quot;searchTerm&#x3D;&#x27;&#x27;; applyFilters()&quot;&gt;
+              &lt;mat-icon&gt;close&lt;/mat-icon&gt;
+            &lt;/button&gt;
+            &lt;mat-icon *ngIf&#x3D;&quot;!searchTerm&quot; matSuffix class&#x3D;&quot;search-icon&quot;&gt;search&lt;/mat-icon&gt;
+          &lt;/mat-form-field&gt;
+        &lt;/div&gt;
+        
+        &lt;div class&#x3D;&quot;filter-group&quot;&gt;
+          &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+            &lt;mat-label&gt;Statut&lt;/mat-label&gt;
+            &lt;mat-select [(ngModel)]&#x3D;&quot;selectedStatus&quot; class&#x3D;&quot;filter-select&quot; (selectionChange)&#x3D;&quot;applyFilters()&quot;&gt;
+              &lt;mat-option [value]&#x3D;&quot;null&quot;&gt;Tous&lt;/mat-option&gt;
+              &lt;mat-option *ngFor&#x3D;&quot;let statut of statuts()&quot; [value]&#x3D;&quot;statut.id&quot;&gt;
+                &lt;div class&#x3D;&quot;select-option&quot;&gt;
+                  &lt;span class&#x3D;&quot;status-badge-dot&quot; [style.background-color]&#x3D;&quot;statut.couleur&quot;&gt;&lt;/span&gt;
+                  {{ statut.nom }}
+                &lt;/div&gt;
+              &lt;/mat-option&gt;
+            &lt;/mat-select&gt;
+          &lt;/mat-form-field&gt;
+
+          &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+            &lt;mat-label&gt;Priorité&lt;/mat-label&gt;
+            &lt;mat-select [(ngModel)]&#x3D;&quot;selectedPriority&quot; class&#x3D;&quot;filter-select&quot; (selectionChange)&#x3D;&quot;applyFilters()&quot;&gt;
+              &lt;mat-option [value]&#x3D;&quot;null&quot;&gt;Toutes&lt;/mat-option&gt;
+              &lt;mat-option *ngFor&#x3D;&quot;let priorite of priorites()&quot; [value]&#x3D;&quot;priorite.id&quot;&gt;
+                &lt;div class&#x3D;&quot;select-option&quot;&gt;
+                  &lt;span class&#x3D;&quot;priority-badge-dot&quot; [style.background-color]&#x3D;&quot;priorite.couleur&quot;&gt;&lt;/span&gt;
+                  {{ priorite.nom }}
+                &lt;/div&gt;
+              &lt;/mat-option&gt;
+            &lt;/mat-select&gt;
+          &lt;/mat-form-field&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Tableau des tickets --&gt;
+      &lt;div class&#x3D;&quot;table-container&quot;&gt;
+        &lt;!-- Indicateur de chargement --&gt;
+        &lt;div *ngIf&#x3D;&quot;loading()&quot; class&#x3D;&quot;loading-indicator&quot;&gt;
+          &lt;mat-icon&gt;hourglass_top&lt;/mat-icon&gt;
+          &lt;p&gt;Chargement des tickets en cours...&lt;/p&gt;
+        &lt;/div&gt;
+        
+        &lt;table mat-table [dataSource]&#x3D;&quot;tickets()&quot; class&#x3D;&quot;tickets-table recent-tickets-table mat-elevation-z1&quot; *ngIf&#x3D;&quot;!loading()&quot;&gt;
+          
+          &lt;!-- ID Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;id&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;ID&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot; class&#x3D;&quot;ticket-id&quot;&gt;&lt;strong&gt;#{{ ticket.id }}&lt;/strong&gt;&lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;!-- Titre Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;titre&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;TITRE&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot; class&#x3D;&quot;ticket-title&quot;&gt;{{ ticket.titre }}&lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;!-- Statut Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;statut&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;STATUT&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;
+              &lt;span class&#x3D;&quot;status-badge&quot; 
+                    [ngClass]&#x3D;&quot;{
+                      &#x27;status-open&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 1,
+                      &#x27;status-pending&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 2,
+                      &#x27;status-in-progress&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 3,
+                      &#x27;status-resolved&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 4,
+                      &#x27;status-closed&#x27;: ticket.statutId &#x3D;&#x3D;&#x3D; 5
+                    }&quot;
+                    [style.background-color]&#x3D;&quot;getStatusColor(ticket.statutId)&quot;
+                    [style.color]&#x3D;&quot;getContrastColor(getStatusColor(ticket.statutId))&quot;&gt;
+                {{ getStatusName(ticket.statutId) }}
+              &lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;!-- Priorité Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;priorite&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;PRIORITÉ&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;
+              &lt;span class&#x3D;&quot;priority-badge&quot;
+                    [ngClass]&#x3D;&quot;{
+                      &#x27;priority-low&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 1,
+                      &#x27;priority-medium&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 2,
+                      &#x27;priority-high&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 3,
+                      &#x27;priority-urgent&#x27;: ticket.prioriteId &#x3D;&#x3D;&#x3D; 4
+                    }&quot;
+                    [style.background-color]&#x3D;&quot;getPriorityColor(ticket.prioriteId)&quot;
+                    [style.color]&#x3D;&quot;getContrastColor(getPriorityColor(ticket.prioriteId))&quot;&gt;
+                {{ getPriorityName(ticket.prioriteId) }}
+              &lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;!-- Date Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;date&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;CRÉÉ LE&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;{{ ticket.dateCreation | date:&#x27;dd/MM/yyyy&#x27; }}&lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;!-- Département Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;departement&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;DÉPARTEMENT&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;{{ getDepartementName(ticket.departementId) }}&lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;!-- Assigné à Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;assigneA&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;ASSIGNÉ À&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot;&gt;
+              &lt;span *ngIf&#x3D;&quot;ticket.agentId&quot;&gt;{{ getAgentName(ticket.agentId) }}&lt;/span&gt;
+              &lt;span *ngIf&#x3D;&quot;!ticket.agentId&quot; class&#x3D;&quot;non-assigne&quot;&gt;Non assigné&lt;/span&gt;
+            &lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;!-- Actions Column --&gt;
+          &lt;ng-container matColumnDef&#x3D;&quot;actions&quot;&gt;
+            &lt;th mat-header-cell *matHeaderCellDef&gt;ACTIONS&lt;/th&gt;
+            &lt;td mat-cell *matCellDef&#x3D;&quot;let ticket&quot; class&#x3D;&quot;actions-cell&quot;&gt;
+              &lt;a [routerLink]&#x3D;&quot;[&#x27;/admin/tickets&#x27;, ticket.id]&quot; class&#x3D;&quot;action-icon&quot; matTooltip&#x3D;&quot;Voir détails&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+                &lt;mat-icon&gt;visibility&lt;/mat-icon&gt;
+              &lt;/a&gt;
+              &lt;a [routerLink]&#x3D;&quot;[&#x27;/admin/tickets&#x27;, ticket.id, &#x27;edit&#x27;]&quot; class&#x3D;&quot;action-icon&quot; matTooltip&#x3D;&quot;Modifier&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+                &lt;mat-icon&gt;edit&lt;/mat-icon&gt;
+              &lt;/a&gt;
+            &lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;tr mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns&quot;&gt;&lt;/tr&gt;
+          &lt;tr mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns; let even &#x3D; even&quot; [ngClass]&#x3D;&quot;{&#x27;even-row&#x27;: even}&quot; class&#x3D;&quot;ticket-row&quot; [routerLink]&#x3D;&quot;[&#x27;/admin/tickets&#x27;, row.id]&quot;&gt;&lt;/tr&gt;
+        &lt;/table&gt;
+        
+        &lt;!-- Message quand aucun ticket (après chargement) --&gt;
+        &lt;div *ngIf&#x3D;&quot;tickets().length &#x3D;&#x3D;&#x3D; 0 &amp;&amp; !loading()&quot; class&#x3D;&quot;no-results-message&quot;&gt;
+          &lt;div class&#x3D;&quot;empty-message-container elegant&quot;&gt;
+            &lt;div class&#x3D;&quot;icon-container&quot;&gt;
+              &lt;mat-icon&gt;search_off&lt;/mat-icon&gt;
+            &lt;/div&gt;
+            &lt;h3&gt;Aucun ticket trouvé&lt;/h3&gt;
+            &lt;p class&#x3D;&quot;empty-message-subtitle&quot;&gt;Aucun ticket ne correspond à vos critères de recherche actuels.&lt;/p&gt;
+            &lt;button mat-stroked-button class&#x3D;&quot;reset-filters-button&quot; (click)&#x3D;&quot;resetFilters()&quot;&gt;
+              &lt;mat-icon&gt;filter_alt_off&lt;/mat-icon&gt;
+              Réinitialiser les filtres
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &#x60;,
+  styles: [&#x60;
+    .tickets-container {
+      padding: 24px;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(26, 43, 71, 0.1);
+    }
+    
+    .title-container {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .page-title {
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #1a2b47;
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
+    }
+    
+    .title-underline {
+      display: block;
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47, #25cdb0); /* Dégradé SPOC */
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+    
+    .title-underline .progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #1a2b47;
+      animation: progress 2s infinite;
+    }
+    
+    @keyframes progress {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+    
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a2b47;
+    }
+    
+    .filters-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 20px;
+      align-items: flex-start;
+      border-radius: 12px;
+    }
+    
+    .filter-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .search-field {
+      width: 280px;
+    }
+    
+    .search-icon {
+      color: #1a2b47;
+    }
+    
+    mat-form-field {
+      width: 200px;
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .select-option {
+      display: flex;
+      align-items: center;
+    }
+    
+    .status-badge-dot, .priority-badge-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .tickets-table-section {
+      margin-top: 20px;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      border-radius: 10px;
+      background-color: white;
+      box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+      overflow: hidden;
+      margin: 24px 0;
+      max-height: calc(100vh - 300px);
+    }
+    
+    .tickets-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    /* Style des lignes alternées pour effet zebra */
+    .tickets-table tr.mat-row:nth-child(even) {
+      background-color: rgba(26, 43, 71, 0.03);
+    }
+    
+    /* Style au survol des lignes */
+    .tickets-table tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.06);
+    }
+    
+    /* Styles pour les en-têtes de colonne */
+    .tickets-table th.mat-header-cell {
+      background-color: #f5f7fa;
+      color: #1a2942;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 16px 12px;
+      border-bottom: 2px solid rgba(26, 43, 71, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    
+    /* Styles pour les cellules */
+    .tickets-table td.mat-cell {
+      padding: 14px 12px;
+      font-size: 14px;
+      color: #495057;
+      border-bottom: 1px solid #f0f0f5;
+      vertical-align: middle;
+    }
+    
+    /* Effet hover sur les lignes */
+    .tickets-table tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.03);
+      transition: background-color 0.2s ease;
+    }
+
+    .ticket-row {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ticket-row:hover {
+      background-color: rgba(37, 205, 176, 0.05);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .even-row {
+      background-color: #f9fbfd;
+    }
+
+    .status-badge, .priority-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1;
+      min-width: 90px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .status-badge:hover, .priority-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-open {
+      background-color: #17a2b8; /* Bleu (Nouveau) */
+    }
+    
+    .status-in-progress {
+      background-color: #FF9800; /* Orange (En cours) */
+    }
+    
+    .status-pending {
+      background-color: #ffc107; /* Jaune (En attente) */
+      color: #333; /* Texte foncé pour meilleure lisibilité sur fond jaune */
+    }
+    
+    .status-resolved {
+      background-color: #28a745; /* Vert (Résolu) */
+    }
+    
+    .status-closed {
+      background-color: #555; /* Gris foncé (Fermé) */
+    }
+    
+    .priority-low {
+      background-color: #4bc27a;
+    }
+    
+    .priority-medium {
+      background-color: #ff9800;
+    }
+    
+    .priority-high {
+      background-color: #dc3545;
+    }
+    
+    .priority-urgent {
+      background-color: #9c27b0;
+    }
+    
+    .ticket-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    
+    .action-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(26, 43, 71, 0.05);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      margin: 0;
+      line-height: 1;
+      border: none;
+      min-width: 36px;
+      padding: 0;
+    }
+    
+    .action-button:hover {
+      background-color: rgba(26, 43, 71, 0.07);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(26, 43, 71, 0.15);
+    }
+    
+    .actions-cell {
+      white-space: nowrap;
+      text-align: center;
+    }
+    
+    .action-icon {
+      display: inline-block;
+      margin: 0 8px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #495057;
+    }
+    
+    .action-icon mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+    
+    .action-icon:hover {
+      color: #0056b3;
+    }
+    
+    .ticket-link {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    
+    .ticket-link:hover {
+      text-decoration: underline;
+    }
+    
+    .titre-cell {
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .non-assigne {
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+    
+    .no-data-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 16px;
+      background-color: #f9f9fc;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(26, 43, 71, 0.05);
+      margin: 24px 0;
+      text-align: center;
+      min-height: 200px;
+    }
+    
+    .no-data-message mat-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 20px;
+      color: #1a2b47;
+      opacity: 0.5;
+    }
+    
+    /* Styles pour l&#x27;indicateur de chargement */
+    .loading-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .loading-indicator mat-icon {
+      font-size: 48px;
+      height: 48px;
+      width: 48px;
+      color: #1a2b47;
+      opacity: 0.7;
+      margin-bottom: 16px;
+      animation: spin 2s infinite linear;
+    }
+    .title-underline {
+      display: block;
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47, #25cdb0);
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+    
+    .loading-indicator p {
+      color: #6c757d;
+      font-size: 16px;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Styles élégants pour le message vide */
+    .empty-message-container.elegant {
+      background-color: #f9f9fc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 32px;
+      max-width: 500px;
+      margin: 32px auto;
+      transition: all 0.3s ease;
+    }
+    
+    .empty-message-container.elegant:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+    
+    .icon-container {
+      background: linear-gradient(45deg, #e6eef8, #f5f7fa);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .icon-container mat-icon {
+      font-size: 36px;
+      height: 36px;
+      width: 36px;
+      color: #1a2b47;
+    }
+    
+    .empty-message-container.elegant h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #1a2b47;
+      font-weight: 500;
+    }
+    
+    .empty-message-container.elegant .empty-message-subtitle {
+      color: #6c757d;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    
+    .empty-message-container.elegant .reset-filters-button {
+      border: 1px solid #1a2b47;
+      color: #1a2b47;
+      padding: 6px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      transition: all 0.2s ease;
+    }
+    
+    .empty-message-container.elegant .reset-filters-button:hover {
+      background-color: rgba(26, 43, 71, 0.05);
+    }
+    
+    .empty-message-container.elegant .reset-filters-button mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+    }
+    
+    .no-data-message h3 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #1a2942;
+      margin: 0 0 8px 0;
+    }
+    
+    .no-data-message p {
+      color: #637381;
+      margin: 0 0 24px 0;
+      max-width: 400px;
+      line-height: 1.5;
+    }
+    
+    .no-data-message button {
+      min-width: 180px;
+    }
+    
+    /* Styles responsifs */
+    @media (max-width: 768px) {
+      .filters-container {
+        flex-direction: column;
+      }
+      
+      mat-form-field {
+        width: 100%;
+      }
+      
+      .filters-container button {
+        width: 100%;
+      }
+      
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      
+      .header button {
+        width: 100%;
+      }
+    }
+  &#x60;]
+})
+export class TicketsComponent implements OnInit, OnDestroy {
+  // Subject pour gérer la destruction des souscriptions
+  private destroy$ &#x3D; new Subject&lt;void&gt;();
+  // Signals pour stocker les données réactives
+  tickets &#x3D; signal&lt;Ticket[]&gt;([]);
+  statuts &#x3D; signal&lt;Statut[]&gt;([]);
+  priorites &#x3D; signal&lt;Priorite[]&gt;([]);
+  etiquettes &#x3D; signal&lt;Etiquette[]&gt;([]);
+  departements &#x3D; signal&lt;Departement[]&gt;([]);
+  loading &#x3D; signal&lt;boolean&gt;(true); // Signal pour l&#x27;état de chargement du tableau
+  totalItems &#x3D; signal&lt;number&gt;(0); // Signal pour le nombre total d&#x27;éléments
+  displayedColumns &#x3D; [&#x27;id&#x27;, &#x27;titre&#x27;, &#x27;statut&#x27;, &#x27;priorite&#x27;, &#x27;departement&#x27;, &#x27;assigneA&#x27;, &#x27;date&#x27;, &#x27;actions&#x27;];
+  
+  // Filtres
+  searchTerm: string &#x3D; &#x27;&#x27;;
+  selectedStatus: number | null &#x3D; null;
+  selectedPriority: number | null &#x3D; null;
+  
+  constructor(
+    private ticketService: TicketService,
+    private loadingService: LoadingService,
+    private notificationService: NotificationService,
+    private route: ActivatedRoute,
+    private realTimeService: RealTimeService
+  ) {}
+  
+
+  
+  ngOnInit(): void {
+    this.loadFilters();
+    
+    // Surveiller les changements de paramètres d&#x27;URL pour recharger les tickets
+    this.route.queryParams.subscribe((params: Params) &#x3D;&gt; {
+      const statusParam &#x3D; params[&#x27;status&#x27;];
+      const priorityParam &#x3D; params[&#x27;priority&#x27;];
+      const assignedParam &#x3D; params[&#x27;assigned&#x27;];
+      const refreshParam &#x3D; params[&#x27;refresh&#x27;];
+      
+      // Construire l&#x27;objet de filtres
+      const filters: any &#x3D; {};
+      
+      if (statusParam !&#x3D;&#x3D; undefined) {
+        filters.status &#x3D; +statusParam; // Conversion en nombre
+      }
+      
+      if (priorityParam !&#x3D;&#x3D; undefined) {
+        filters.priority &#x3D; +priorityParam; // Conversion en nombre
+      }
+      
+      if (assignedParam !&#x3D;&#x3D; undefined) {
+        // Conversion de la chaîne en booléen
+        filters.assigned &#x3D; assignedParam &#x3D;&#x3D;&#x3D; &#x27;true&#x27;;
+      }
+      
+      // Charger les tickets avec les filtres
+      this.loadTickets(filters);
+    });
+    
+    // S&#x27;abonner à la room des tickets pour recevoir les notifications globales
+    this.realTimeService.joinRoom(&#x27;tickets&#x27;);
+    
+    // S&#x27;abonner aux événements de tickets en temps réel
+    this.realTimeService.ticketEvents$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(event &#x3D;&gt; {
+        if (!event) return;
+        
+        console.log(&#x27;Événement ticket reçu dans la liste:&#x27;, event);
+        
+        const currentFilters &#x3D; this.getCurrentFilters();
+        
+        // Gestion des différents types d&#x27;événements
+        if (event.action &#x3D;&#x3D;&#x3D; &#x27;create&#x27;) {
+          // Si un nouveau ticket est créé, on recharge la liste complète
+          // pour s&#x27;assurer d&#x27;avoir toutes les informations associées
+          this.loadTickets(currentFilters);
+          
+          // Afficher une notification
+          const role &#x3D; this.formatUserRole(event.userRole);
+          this.notificationService.info(&#x60;${role} a créé un nouveau ticket&#x60;);
+          
+        } else if (event.action &#x3D;&#x3D;&#x3D; &#x27;update&#x27;) {
+          // Si un ticket existant est mis à jour, on met à jour uniquement ce ticket dans la liste
+          const updatedTicket &#x3D; event.data;
+          const currentTickets &#x3D; this.tickets();
+          const index &#x3D; currentTickets.findIndex(t &#x3D;&gt; t.id &#x3D;&#x3D;&#x3D; updatedTicket.id);
+          
+          if (index !&#x3D;&#x3D; -1) {
+            // Mettre à jour le ticket dans la liste
+            const newTickets &#x3D; [...currentTickets];
+            newTickets[index] &#x3D; updatedTicket;
+            this.tickets.set(newTickets);
+            
+            // Afficher une notification
+            const role &#x3D; this.formatUserRole(event.userRole);
+            this.notificationService.info(&#x60;${role} a mis à jour un ticket&#x60;);
+          }
+          
+        } else if (event.action &#x3D;&#x3D;&#x3D; &#x27;delete&#x27;) {
+          // Si un ticket est supprimé, on le retire de la liste
+          const deletedTicketId &#x3D; event.data.id;
+          const currentTickets &#x3D; this.tickets();
+          const newTickets &#x3D; currentTickets.filter(t &#x3D;&gt; t.id !&#x3D;&#x3D; deletedTicketId);
+          
+          if (newTickets.length !&#x3D;&#x3D; currentTickets.length) {
+            this.tickets.set(newTickets);
+            
+            // Afficher une notification
+            const role &#x3D; this.formatUserRole(event.userRole);
+            this.notificationService.info(&#x60;${role} a supprimé un ticket&#x60;);
+          }
+        }
+      });
+  }
+  
+  /**
+   * Charge la liste des tickets
+   */
+  loadTickets(filters?: {status?: number; priority?: number; search?: string}): void {
+    this.loadingService.startLoading();
+    this.loading.set(true); // Mettre le signal loading à true
+    
+    // Extraire le terme de recherche des filtres s&#x27;il existe
+    const searchTerm &#x3D; filters?.search || undefined;
+    
+    // Supprimer search des filtres car ce n&#x27;est pas un filtre standard pour le service
+    if (filters &amp;&amp; &#x27;search&#x27; in filters) {
+      const { search, ...restFilters } &#x3D; filters;
+      filters &#x3D; restFilters;
+    }
+    
+    // Appeler getTickets avec les paramètres appropriés pour la pagination et le tri
+    this.ticketService.getTickets(
+      0,  // page
+      1000, // pageSize (grand nombre pour obtenir tous les tickets)
+      searchTerm, // searchTerm
+      &#x27;id&#x27;, // sortField
+      &#x27;asc&#x27;, // sortDirection
+      filters // filtres optionnels
+    ).subscribe({
+      next: (response) &#x3D;&gt; {
+        this.tickets.set(response.tickets);
+        this.totalItems.set(response.totalItems);
+        this.loadingService.stopLoading();
+        this.loading.set(false); // Mettre le signal loading à false une fois les données reçues
+      },
+      error: (error) &#x3D;&gt; {
+        this.notificationService.error(&#x27;Erreur lors du chargement des tickets&#x27;);
+        this.loadingService.stopLoading();
+        this.loading.set(false); // Mettre le signal loading à false en cas d&#x27;erreur
+      }
+    });
+  }
+  
+  /**
+   * Charge les données pour les filtres
+   */
+  loadFilters(): void {
+    // Abonnement continu aux statuts pour toujours avoir les données à jour
+    this.ticketService.statuts$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: Statut[]) &#x3D;&gt; {
+          console.log(&#x27;TicketsComponent - Statuts mis à jour:&#x27;, data);
+          this.statuts.set(data);
+        },
+        error: () &#x3D;&gt; this.notificationService.error(&#x27;Erreur lors du chargement des statuts&#x27;)
+      });
+    
+    // Abonnement continu aux priorités pour toujours avoir les données à jour
+    this.ticketService.priorites$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: Priorite[]) &#x3D;&gt; {
+          console.log(&#x27;TicketsComponent - Priorités mises à jour:&#x27;, data);
+          this.priorites.set(data);
+        },
+        error: () &#x3D;&gt; this.notificationService.error(&#x27;Erreur lors du chargement des priorités&#x27;)
+      });
+    
+    // Charger les étiquettes
+    this.ticketService.getEtiquettes().subscribe({
+      next: (data) &#x3D;&gt; this.etiquettes.set(data),
+      error: () &#x3D;&gt; this.notificationService.error(&#x27;Erreur lors du chargement des étiquettes&#x27;)
+    });
+  }
+  
+  /**
+   * Applique les filtres sélectionnés
+   */
+  applyFilters(): void {
+    const filters: {status?: number; priority?: number; search?: string} &#x3D; {};
+    
+    // Ajouter le terme de recherche s&#x27;il existe
+    if (this.searchTerm &amp;&amp; this.searchTerm.trim() !&#x3D;&#x3D; &#x27;&#x27;) {
+      filters[&#x27;search&#x27;] &#x3D; this.searchTerm.trim();
+    }
+    
+    if (this.selectedStatus !&#x3D;&#x3D; null) {
+      filters.status &#x3D; this.selectedStatus;
+    }
+    
+    if (this.selectedPriority !&#x3D;&#x3D; null) {
+      filters.priority &#x3D; this.selectedPriority;
+    }
+    
+    console.log(&#x27;Filtres appliqués:&#x27;, filters);
+    
+    // Utilisation de loadTickets avec les filtres spécifiés
+    this.loadTickets(filters);
+  }
+  
+  /**
+   * Réinitialise tous les filtres
+   */
+  resetFilters(): void {
+    this.searchTerm &#x3D; &#x27;&#x27;;
+    this.selectedStatus &#x3D; null;
+    this.selectedPriority &#x3D; null;
+    this.loadFilters();
+    this.loadTickets();
+  }
+  
+  /**
+   * Nettoie les souscriptions à la destruction du composant
+   */
+  ngOnDestroy(): void {
+    // Quitter la room des tickets
+    this.realTimeService.leaveRoom(&#x27;tickets&#x27;);
+    
+    // Se désabonner de toutes les souscriptions
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+  
+  /**
+   * Récupère les filtres actuellement appliqués
+   */
+  private getCurrentFilters(): {status?: number; priority?: number} {
+    const filters: {status?: number; priority?: number} &#x3D; {};
+    
+    if (this.selectedStatus !&#x3D;&#x3D; null) {
+      filters.status &#x3D; this.selectedStatus;
+    }
+    
+    if (this.selectedPriority !&#x3D;&#x3D; null) {
+      filters.priority &#x3D; this.selectedPriority;
+    }
+    
+    return filters;
+  }
+  
+  /**
+   * Formate le rôle utilisateur pour l&#x27;affichage
+   */
+  private formatUserRole(role: string): string {
+    switch (role) {
+      case &#x27;administrateur&#x27;: return &#x27;Un administrateur&#x27;;
+      case &#x27;agent&#x27;: return &#x27;Un agent&#x27;;
+      // cas responsable supprimé
+      case &#x27;client&#x27;: return &#x27;Un client&#x27;;
+      default: return &#x27;Un utilisateur&#x27;;
+    }
+  }
+  
+  /**
+   * Obtient le nom du statut à partir de son ID
+   */
+  getStatusName(id: number): string {
+    const status &#x3D; this.statuts().find(s &#x3D;&gt; s.id &#x3D;&#x3D;&#x3D; id);
+    return status ? status.nom : &#x27;Inconnu&#x27;;
+  }
+  
+  /**
+   * Obtient la couleur du statut à partir de son ID
+   */
+  getStatusColor(id: number): string {
+    const status &#x3D; this.statuts().find(s &#x3D;&gt; s.id &#x3D;&#x3D;&#x3D; id);
+    return status ? status.couleur : &#x27;#cccccc&#x27;;
+  }
+
+  /**
+   * Obtient la couleur de la priorité à partir de son ID
+   */
+  getPriorityColor(id: number): string {
+    const priority &#x3D; this.priorites().find(p &#x3D;&gt; p.id &#x3D;&#x3D;&#x3D; id);
+    return priority ? priority.couleur : &#x27;#cccccc&#x27;;
+  }
+
+  /**
+   * Calcule la couleur de texte optimale (noir ou blanc) pour un fond donné
+   * pour garantir une bonne lisibilité (contraste)
+   */
+  getContrastColor(hexColor: string): string {
+    // Retire le # si présent
+    hexColor &#x3D; hexColor.replace(&#x27;#&#x27;, &#x27;&#x27;);
+    
+    // Convertit le code hexadécimal en RGB
+    const r &#x3D; parseInt(hexColor.substr(0, 2), 16);
+    const g &#x3D; parseInt(hexColor.substr(2, 2), 16);
+    const b &#x3D; parseInt(hexColor.substr(4, 2), 16);
+    
+    // Calcule la luminosité perçue (formule standard)
+    const luminance &#x3D; (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    
+    // Retourne du blanc pour les couleurs sombres et du noir pour les claires
+    return luminance &gt; 0.5 ? &#x27;#000000&#x27; : &#x27;#ffffff&#x27;;
+  }
+  
+  /**
+   * Obtient le nom de la priorité à partir de son ID
+   */
+  getPriorityName(id: number): string {
+    const priority &#x3D; this.priorites().find(p &#x3D;&gt; p.id &#x3D;&#x3D;&#x3D; id);
+    return priority ? priority.nom : &#x27;Inconnue&#x27;;
+  }
+
+  /**
+   * Obtient le nom du département à partir de son ID
+   */
+  getDepartementName(id?: number): string {
+    if (!id) return &#x27;Non défini&#x27;;
+    return this.ticketService.getDepartementName(id);
+  }
+
+  /**
+   * Obtient le nom de l&#x27;agent à partir de son ID
+   */
+  getAgentName(id?: number): string {
+    if (!id) return &#x27;Non assigné&#x27;;
+    return this.ticketService.getAgentName(id);
+  }
+  
+  /**
+   * Supprime un ticket
+   */
+  deleteTicket(id: number): void {
+    if (confirm(&#x27;Êtes-vous sûr de vouloir supprimer ce ticket ?&#x27;)) {
+      this.loadingService.startLoading();
+      
+      this.ticketService.deleteTicket(id).subscribe({
+        next: () &#x3D;&gt; {
+          // Mettre à jour la liste de tickets après suppression
+          const updatedTickets &#x3D; this.tickets().filter(t &#x3D;&gt; t.id !&#x3D;&#x3D; id);
+          this.tickets.set(updatedTickets);
+          
+          this.notificationService.success(&#x27;Ticket supprimé avec succès&#x27;);
+          
+          this.loadingService.stopLoading();
+        },
+        error: (error) &#x3D;&gt; {
+          this.notificationService.error(&#x27;Erreur lors de la suppression du ticket&#x27;);
+          
+          this.loadingService.stopLoading();
+        }
+      });
+    }
+  }
+}
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+    .tickets-container {
+      padding: 24px;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(26, 43, 71, 0.1);
+    }
+    
+    .title-container {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .page-title {
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #1a2b47;
+      margin: 0;
+      padding: 0;
+      line-height: 1.2;
+    }
+    
+    .title-underline {
+      display: block;
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47, #25cdb0); /* Dégradé SPOC */
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+    
+    .title-underline .progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #1a2b47;
+      animation: progress 2s infinite;
+    }
+    
+    @keyframes progress {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+    
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a2b47;
+    }
+    
+    .filters-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 20px;
+      align-items: flex-start;
+      border-radius: 12px;
+    }
+    
+    .filter-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .search-field {
+      width: 280px;
+    }
+    
+    .search-icon {
+      color: #1a2b47;
+    }
+    
+    mat-form-field {
+      width: 200px;
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .select-option {
+      display: flex;
+      align-items: center;
+    }
+    
+    .status-badge-dot, .priority-badge-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .tickets-table-section {
+      margin-top: 20px;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      border-radius: 10px;
+      background-color: white;
+      box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+      overflow: hidden;
+      margin: 24px 0;
+      max-height: calc(100vh - 300px);
+    }
+    
+    .tickets-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    /* Style des lignes alternées pour effet zebra */
+    .tickets-table tr.mat-row:nth-child(even) {
+      background-color: rgba(26, 43, 71, 0.03);
+    }
+    
+    /* Style au survol des lignes */
+    .tickets-table tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.06);
+    }
+    
+    /* Styles pour les en-têtes de colonne */
+    .tickets-table th.mat-header-cell {
+      background-color: #f5f7fa;
+      color: #1a2942;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 16px 12px;
+      border-bottom: 2px solid rgba(26, 43, 71, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    
+    /* Styles pour les cellules */
+    .tickets-table td.mat-cell {
+      padding: 14px 12px;
+      font-size: 14px;
+      color: #495057;
+      border-bottom: 1px solid #f0f0f5;
+      vertical-align: middle;
+    }
+    
+    /* Effet hover sur les lignes */
+    .tickets-table tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.03);
+      transition: background-color 0.2s ease;
+    }
+
+    .ticket-row {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ticket-row:hover {
+      background-color: rgba(37, 205, 176, 0.05);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
+
+    .even-row {
+      background-color: #f9fbfd;
+    }
+
+    .status-badge, .priority-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1;
+      min-width: 90px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .status-badge:hover, .priority-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-open {
+      background-color: #17a2b8; /* Bleu (Nouveau) */
+    }
+    
+    .status-in-progress {
+      background-color: #FF9800; /* Orange (En cours) */
+    }
+    
+    .status-pending {
+      background-color: #ffc107; /* Jaune (En attente) */
+      color: #333; /* Texte foncé pour meilleure lisibilité sur fond jaune */
+    }
+    
+    .status-resolved {
+      background-color: #28a745; /* Vert (Résolu) */
+    }
+    
+    .status-closed {
+      background-color: #555; /* Gris foncé (Fermé) */
+    }
+    
+    .priority-low {
+      background-color: #4bc27a;
+    }
+    
+    .priority-medium {
+      background-color: #ff9800;
+    }
+    
+    .priority-high {
+      background-color: #dc3545;
+    }
+    
+    .priority-urgent {
+      background-color: #9c27b0;
+    }
+    
+    .ticket-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    
+    .action-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(26, 43, 71, 0.05);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      margin: 0;
+      line-height: 1;
+      border: none;
+      min-width: 36px;
+      padding: 0;
+    }
+    
+    .action-button:hover {
+      background-color: rgba(26, 43, 71, 0.07);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 5px rgba(26, 43, 71, 0.15);
+    }
+    
+    .actions-cell {
+      white-space: nowrap;
+      text-align: center;
+    }
+    
+    .action-icon {
+      display: inline-block;
+      margin: 0 8px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #495057;
+    }
+    
+    .action-icon mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+    
+    .action-icon:hover {
+      color: #0056b3;
+    }
+    
+    .ticket-link {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    
+    .ticket-link:hover {
+      text-decoration: underline;
+    }
+    
+    .titre-cell {
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .non-assigne {
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+    
+    .no-data-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 16px;
+      background-color: #f9f9fc;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(26, 43, 71, 0.05);
+      margin: 24px 0;
+      text-align: center;
+      min-height: 200px;
+    }
+    
+    .no-data-message mat-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 20px;
+      color: #1a2b47;
+      opacity: 0.5;
+    }
+    
+    /* Styles pour l&#x27;indicateur de chargement */
+    .loading-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .loading-indicator mat-icon {
+      font-size: 48px;
+      height: 48px;
+      width: 48px;
+      color: #1a2b47;
+      opacity: 0.7;
+      margin-bottom: 16px;
+      animation: spin 2s infinite linear;
+    }
+    .title-underline {
+      display: block;
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47, #25cdb0);
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+    
+    .loading-indicator p {
+      color: #6c757d;
+      font-size: 16px;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Styles élégants pour le message vide */
+    .empty-message-container.elegant {
+      background-color: #f9f9fc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 32px;
+      max-width: 500px;
+      margin: 32px auto;
+      transition: all 0.3s ease;
+    }
+    
+    .empty-message-container.elegant:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+    
+    .icon-container {
+      background: linear-gradient(45deg, #e6eef8, #f5f7fa);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .icon-container mat-icon {
+      font-size: 36px;
+      height: 36px;
+      width: 36px;
+      color: #1a2b47;
+    }
+    
+    .empty-message-container.elegant h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #1a2b47;
+      font-weight: 500;
+    }
+    
+    .empty-message-container.elegant .empty-message-subtitle {
+      color: #6c757d;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    
+    .empty-message-container.elegant .reset-filters-button {
+      border: 1px solid #1a2b47;
+      color: #1a2b47;
+      padding: 6px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 auto;
+      transition: all 0.2s ease;
+    }
+    
+    .empty-message-container.elegant .reset-filters-button:hover {
+      background-color: rgba(26, 43, 71, 0.05);
+    }
+    
+    .empty-message-container.elegant .reset-filters-button mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+    }
+    
+    .no-data-message h3 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #1a2942;
+      margin: 0 0 8px 0;
+    }
+    
+    .no-data-message p {
+      color: #637381;
+      margin: 0 0 24px 0;
+      max-width: 400px;
+      line-height: 1.5;
+    }
+    
+    .no-data-message button {
+      min-width: 180px;
+    }
+    
+    /* Styles responsifs */
+    @media (max-width: 768px) {
+      .filters-container {
+        flex-direction: column;
+      }
+      
+      mat-form-field {
+        width: 100%;
+      }
+      
+      .filters-container button {
+        width: 100%;
+      }
+      
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      
+      .header button {
+        width: 100%;
+      }
+    }
+  
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="tickets-container">  <div class="header">    <div class="title-container">      <h1 class="page-title">Gestion des tickets</h1>      <div class="title-underline"></div>    </div>    <a class="action-btn action-btn-icon" routerLink="/admin/tickets/new">      <mat-icon>add</mat-icon>      Nouveau ticket    </a>  </div>  <!-- Filtres -->  <div class="filters-container admin-card">    <div class="filter-group">      <mat-form-field appearance="outline" class="search-field">        <mat-label>Recherche</mat-label>        <input matInput [(ngModel)]="searchTerm" placeholder="Rechercher un ticket..." (keyup)="applyFilters()">        <button *ngIf="searchTerm" matSuffix mat-icon-button aria-label="Effacer" (click)="searchTerm=\'\'; applyFilters()">          <mat-icon>close</mat-icon>        </button>        <mat-icon *ngIf="!searchTerm" matSuffix class="search-icon">search</mat-icon>      </mat-form-field>    </div>    <div class="filter-group">      <mat-form-field appearance="outline">        <mat-label>Statut</mat-label>        <mat-select [(ngModel)]="selectedStatus" class="filter-select" (selectionChange)="applyFilters()">          <mat-option [value]="null">Tous</mat-option>          <mat-option *ngFor="let statut of statuts()" [value]="statut.id">            <div class="select-option">              <span class="status-badge-dot" [style.background-color]="statut.couleur"></span>              {{ statut.nom }}            </div>          </mat-option>        </mat-select>      </mat-form-field>      <mat-form-field appearance="outline">        <mat-label>Priorité</mat-label>        <mat-select [(ngModel)]="selectedPriority" class="filter-select" (selectionChange)="applyFilters()">          <mat-option [value]="null">Toutes</mat-option>          <mat-option *ngFor="let priorite of priorites()" [value]="priorite.id">            <div class="select-option">              <span class="priority-badge-dot" [style.background-color]="priorite.couleur"></span>              {{ priorite.nom }}            </div>          </mat-option>        </mat-select>      </mat-form-field>    </div>  </div>  <!-- Tableau des tickets -->  <div class="table-container">    <!-- Indicateur de chargement -->    <div *ngIf="loading()" class="loading-indicator">      <mat-icon>hourglass_top</mat-icon>      <p>Chargement des tickets en cours...</p>    </div>    <table mat-table [dataSource]="tickets()" class="tickets-table recent-tickets-table mat-elevation-z1" *ngIf="!loading()">      <!-- ID Column -->      <ng-container matColumnDef="id">        <th mat-header-cell *matHeaderCellDef>ID</th>        <td mat-cell *matCellDef="let ticket" class="ticket-id"><strong>#{{ ticket.id }}</strong></td>      </ng-container>      <!-- Titre Column -->      <ng-container matColumnDef="titre">        <th mat-header-cell *matHeaderCellDef>TITRE</th>        <td mat-cell *matCellDef="let ticket" class="ticket-title">{{ ticket.titre }}</td>      </ng-container>      <!-- Statut Column -->      <ng-container matColumnDef="statut">        <th mat-header-cell *matHeaderCellDef>STATUT</th>        <td mat-cell *matCellDef="let ticket">          <span class="status-badge"                [ngClass]="{                  \'status-open\': ticket.statutId === 1,                  \'status-pending\': ticket.statutId === 2,                  \'status-in-progress\': ticket.statutId === 3,                  \'status-resolved\': ticket.statutId === 4,                  \'status-closed\': ticket.statutId === 5                }"                [style.background-color]="getStatusColor(ticket.statutId)"                [style.color]="getContrastColor(getStatusColor(ticket.statutId))">            {{ getStatusName(ticket.statutId) }}          </span>        </td>      </ng-container>      <!-- Priorité Column -->      <ng-container matColumnDef="priorite">        <th mat-header-cell *matHeaderCellDef>PRIORITÉ</th>        <td mat-cell *matCellDef="let ticket">          <span class="priority-badge"                [ngClass]="{                  \'priority-low\': ticket.prioriteId === 1,                  \'priority-medium\': ticket.prioriteId === 2,                  \'priority-high\': ticket.prioriteId === 3,                  \'priority-urgent\': ticket.prioriteId === 4                }"                [style.background-color]="getPriorityColor(ticket.prioriteId)"                [style.color]="getContrastColor(getPriorityColor(ticket.prioriteId))">            {{ getPriorityName(ticket.prioriteId) }}          </span>        </td>      </ng-container>      <!-- Date Column -->      <ng-container matColumnDef="date">        <th mat-header-cell *matHeaderCellDef>CRÉÉ LE</th>        <td mat-cell *matCellDef="let ticket">{{ ticket.dateCreation | date:\'dd/MM/yyyy\' }}</td>      </ng-container>      <!-- Département Column -->      <ng-container matColumnDef="departement">        <th mat-header-cell *matHeaderCellDef>DÉPARTEMENT</th>        <td mat-cell *matCellDef="let ticket">{{ getDepartementName(ticket.departementId) }}</td>      </ng-container>      <!-- Assigné à Column -->      <ng-container matColumnDef="assigneA">        <th mat-header-cell *matHeaderCellDef>ASSIGNÉ À</th>        <td mat-cell *matCellDef="let ticket">          <span *ngIf="ticket.agentId">{{ getAgentName(ticket.agentId) }}</span>          <span *ngIf="!ticket.agentId" class="non-assigne">Non assigné</span>        </td>      </ng-container>      <!-- Actions Column -->      <ng-container matColumnDef="actions">        <th mat-header-cell *matHeaderCellDef>ACTIONS</th>        <td mat-cell *matCellDef="let ticket" class="actions-cell">          <a [routerLink]="[\'/admin/tickets\', ticket.id]" class="action-icon" matTooltip="Voir détails" (click)="$event.stopPropagation()">            <mat-icon>visibility</mat-icon>          </a>          <a [routerLink]="[\'/admin/tickets\', ticket.id, \'edit\']" class="action-icon" matTooltip="Modifier" (click)="$event.stopPropagation()">            <mat-icon>edit</mat-icon>          </a>        </td>      </ng-container>      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>      <tr mat-row *matRowDef="let row; columns: displayedColumns; let even = even" [ngClass]="{\'even-row\': even}" class="ticket-row" [routerLink]="[\'/admin/tickets\', row.id]"></tr>    </table>    <!-- Message quand aucun ticket (après chargement) -->    <div *ngIf="tickets().length === 0 && !loading()" class="no-results-message">      <div class="empty-message-container elegant">        <div class="icon-container">          <mat-icon>search_off</mat-icon>        </div>        <h3>Aucun ticket trouvé</h3>        <p class="empty-message-subtitle">Aucun ticket ne correspond à vos critères de recherche actuels.</p>        <button mat-stroked-button class="reset-filters-button" (click)="resetFilters()">          <mat-icon>filter_alt_off</mat-icon>          Réinitialiser les filtres        </button>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AdminLayoutComponent', 'selector': 'app-admin-layout'},{'name': 'AgentAccountSettingsComponent', 'selector': 'app-agent-account-settings'},{'name': 'AgentDashboardComponent', 'selector': 'app-agent-dashboard'},{'name': 'AgentLayoutComponent', 'selector': 'app-agent-layout'},{'name': 'AgentTicketsComponent', 'selector': 'app-agent-tickets'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AutoHideSpinnerComponent', 'selector': 'app-auto-hide-spinner'},{'name': 'BaseLayoutComponent', 'selector': 'app-base-layout'},{'name': 'ClientAccountSettingsComponent', 'selector': 'app-client-account-settings'},{'name': 'ClientDashboardComponent', 'selector': 'app-client-dashboard'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientTicketsComponent', 'selector': 'app-client-tickets'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'CreateTicketComponent', 'selector': 'app-create-ticket'},{'name': 'CreateTicketDialogComponent', 'selector': 'app-create-ticket-dialog'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartementFormComponent', 'selector': 'app-departement-form'},{'name': 'DepartementsComponent', 'selector': 'app-departements'},{'name': 'EditTicketComponent', 'selector': 'app-edit-ticket'},{'name': 'EtiquetteFormComponent', 'selector': 'app-etiquette-form'},{'name': 'EtiquettesComponent', 'selector': 'app-etiquettes'},{'name': 'LoaderComponent', 'selector': 'app-loader'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PrioriteEditComponent', 'selector': 'app-priorite-edit'},{'name': 'PrioritesComponent', 'selector': 'app-priorites'},{'name': 'PriorityBadgeComponent', 'selector': 'app-priority-badge'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ReglagesComponent', 'selector': 'app-reglages'},{'name': 'RoleEditComponent', 'selector': 'app-role-edit'},{'name': 'RolesComponent', 'selector': 'app-roles'},{'name': 'StatusBadgeComponent', 'selector': 'app-status-badge'},{'name': 'StatutFormComponent', 'selector': 'app-statut-form'},{'name': 'StatutListComponent', 'selector': 'app-statut-list'},{'name': 'StatutsComponent', 'selector': 'app-statuts'},{'name': 'SyncManagerComponent', 'selector': 'app-sync-manager'},{'name': 'TicketDetailComponent', 'selector': 'app-ticket-detail'},{'name': 'TicketDetailsComponent', 'selector': 'app-ticket-details'},{'name': 'TicketFormComponent', 'selector': 'app-ticket-form'},{'name': 'TicketsComponent', 'selector': 'app-tickets'},{'name': 'UtilisateurFormComponent', 'selector': 'app-utilisateur-form'},{'name': 'UtilisateursComponent', 'selector': 'app-utilisateurs'}];
+    var DIRECTIVES = [{'name': 'QuillEditorDirective', 'selector': '[appQuillEditor]'},{'name': 'TrackByPropertyDirective', 'selector': '[ngFor][trackByProperty]'}];
+    var ACTUAL_COMPONENT = {'name': 'TicketsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'TicketsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

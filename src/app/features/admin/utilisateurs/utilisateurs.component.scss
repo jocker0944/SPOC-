@@ -1,0 +1,272 @@
+// Les styles de l'indicateur de chargement sont maintenant dans le fichier global styles.scss
+
+.utilisateurs-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+  
+  .header-title {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    
+    .title-wrapper {
+      flex: 1;
+      padding-bottom: 8px;
+      
+      h1 {
+        margin: 0;
+        font-size: 1.85rem;
+        font-weight: 600;
+        color: #1a2b47;
+        margin-bottom: 8px;
+      }
+      
+      &::after {
+        content: '';
+        display: block;
+        width: 68px;
+        height: 4px;
+        background: linear-gradient(to right, #1a2b47 0%, #25cdb0 100%);
+        border-radius: 0;
+        margin-bottom: 10px;
+      }
+    }
+  }
+  
+  .create-button {
+    display: flex;
+    align-items: center;
+    background-color: #25cdb0;
+    color: white;
+    border-radius: 4px;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    
+    .plus-icon {
+      font-size: 18px;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    
+    &:hover {
+      background-color: darken(#25cdb0, 8%);
+    }
+  }
+}
+
+.filter-card {
+  margin-bottom: 20px;
+  
+  .filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    
+    .search-field {
+      flex: 1;
+      min-width: 280px;
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 10px;
+    }
+  }
+}
+
+.users-table-card {
+  overflow: hidden;
+  margin-bottom: 20px;
+  
+  .table-container {
+    overflow-x: auto;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  
+  .users-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    
+    /* Style des lignes alternées pour effet zebra */
+    tr.mat-row:nth-child(even) {
+      background-color: rgba(26, 43, 71, 0.03);
+    }
+    
+    /* Style au survol des lignes */
+    tr.mat-row:hover {
+      background-color: rgba(26, 43, 71, 0.06);
+    }
+    
+    th.mat-header-cell {
+      background-color: #f5f7fa;
+      color: #495057;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+    
+    td.mat-cell {
+      padding: 16px;
+      color: #495057;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      vertical-align: middle;
+    }
+    
+    .mat-column-id {
+      width: 60px;
+    }
+    
+    .mat-column-actions {
+      width: 60px;
+      text-align: center;
+    }
+  }
+  
+  .role-chip {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    
+    &.admin-role {
+      background-color: #00a0b0; /* Turquoise SPOC */
+      color: white;
+    }
+    
+    &.agent-role {
+      background-color: #1a2b47; /* Bleu foncé SPOC */
+      color: white;
+    }
+    
+    &.client-role {
+      background-color: #eaeaea;
+      color: #333;
+    }
+    
+    // Style pour le rôle responsable supprimé
+  }
+  
+  .status-chip {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    
+    &.active-status {
+      background-color: #4CAF50; /* Vert */
+      color: white;
+    }
+    
+    &.inactive-status {
+      background-color: #f44336; /* Rouge */
+      color: white;
+    }
+  }
+  
+  .no-data {
+    color: #999;
+    font-style: italic;
+  }
+  
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .delete-action {
+    color: #f44336;
+  }
+}
+
+.loading-container, .error-container, .empty-message-container {
+  padding: 40px;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  
+  mat-icon {
+    font-size: 48px;
+    height: 48px;
+    width: 48px;
+    color: #ccc;
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    color: #333;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  
+  .empty-message-subtitle {
+    color: #777;
+    margin-bottom: 24px;
+  }
+}
+
+// Import du style global d'indicateur de chargement
+@import '../../../shared/styles/loading-indicator.scss';
+
+.error-container {
+  mat-icon {
+    color: #f44336;
+  }
+}
+
+.empty-container {
+  mat-icon {
+    color: #999;
+  }
+  
+  .empty-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Media queries pour la responsivité */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    .header-title {
+      margin-bottom: 12px;
+    }
+  }
+  
+  .users-table {
+    .mat-column-email, .mat-column-derniereConnexion {
+      display: none;
+    }
+  }
+}

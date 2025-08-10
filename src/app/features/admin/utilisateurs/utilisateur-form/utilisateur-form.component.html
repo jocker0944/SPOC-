@@ -1,0 +1,124 @@
+<div class="utilisateur-form-container">
+  <!-- En-tête -->
+  <div class="header">
+    <div class="header-title">
+      <div class="title-wrapper">
+        <h1>{{ isEditMode() ? 'Modifier' : 'Créer' }} un utilisateur</h1>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <button class="cancel-button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Retour
+      </button>
+    </div>
+  </div>
+  
+  <!-- Formulaire de l'utilisateur -->
+  <mat-card *ngIf="!loading()">
+    <mat-card-content>
+      <form [formGroup]="utilisateurForm" (ngSubmit)="onSubmit()" class="user-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Prénom</mat-label>
+            <input matInput formControlName="prenom" placeholder="Prénom de l'utilisateur">
+            <mat-error *ngIf="formControls['prenom'].hasError('required')">
+              Le prénom est requis
+            </mat-error>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Nom</mat-label>
+            <input matInput formControlName="nom" placeholder="Nom de l'utilisateur">
+            <mat-error *ngIf="formControls['nom'].hasError('required')">
+              Le nom est requis
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Nom d'utilisateur</mat-label>
+            <input matInput formControlName="username" placeholder="Nom d'utilisateur pour la connexion">
+            <mat-error *ngIf="formControls['username'].hasError('required')">
+              Le nom d'utilisateur est requis
+            </mat-error>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" placeholder="Adresse email" type="email">
+            <mat-error *ngIf="formControls['email'].hasError('required')">
+              L'email est requis
+            </mat-error>
+            <mat-error *ngIf="formControls['email'].hasError('email') && !formControls['email'].hasError('required')">
+              Veuillez saisir une adresse email valide
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ isEditMode() ? 'Nouveau mot de passe (optionnel)' : 'Mot de passe' }}</mat-label>
+            <input matInput formControlName="password" type="password" placeholder="Mot de passe">
+            <mat-error *ngIf="formControls['password'].hasError('required')">
+              Le mot de passe est requis
+            </mat-error>
+            <mat-error *ngIf="formControls['password'].hasError('minlength')">
+              Le mot de passe doit contenir au moins 8 caractères
+            </mat-error>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline">
+            <mat-label>Rôle</mat-label>
+            <mat-select formControlName="roleId">
+              <mat-option *ngFor="let role of roles()" [value]="role.id">
+                {{ role.nom }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="formControls['roleId'].hasError('required')">
+              Le rôle est requis
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Département</mat-label>
+            <mat-select formControlName="departementId">
+              <mat-option *ngFor="let dept of departements()" [value]="dept.id">
+                {{ dept.nom }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="formControls['departementId'].hasError('required')">
+              Le département est requis
+            </mat-error>
+          </mat-form-field>
+          
+          <div class="status-toggle">
+            <mat-checkbox formControlName="actif">Utilisateur actif</mat-checkbox>
+            <div class="status-help">Un utilisateur inactif ne pourra pas se connecter au système.</div>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="cancel-button" (click)="goBack()">
+            Annuler
+          </button>
+          <button type="submit" class="create-button" [disabled]="utilisateurForm.invalid">
+            {{ isEditMode() ? 'Mettre à jour' : 'Créer' }}
+            <span class="material-icons">{{ isEditMode() ? 'save' : 'add' }}</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+  <!-- Indicateur de chargement -->
+  <div *ngIf="loading()" class="loading-message">
+    <div class="loading-indicator">
+      <span class="material-icons loading-icon">hourglass_top</span>
+      <p>{{ isEditMode() ? 'Chargement des données utilisateur en cours...' : 'Préparation du formulaire en cours...' }}</p>
+    </div>
+  </div>
+</div>

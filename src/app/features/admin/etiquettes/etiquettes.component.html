@@ -1,0 +1,129 @@
+<div class="etiquettes-container">
+  <!-- En-tête -->
+  <div class="header">
+    <div class="header-title">
+      <h1>Gestion des étiquettes</h1>
+      <span class="sub-title"></span>
+      <div class="title-underline"></div>
+    </div>
+    
+    <div class="header-actions">
+      <button class="create-button" routerLink="new">
+        <span class="plus-icon">+</span>
+        Nouvelle étiquette
+      </button>
+    </div>
+  </div>
+  
+  <!-- Aperçu des étiquettes existantes -->
+  <ng-container *ngIf="etiquettes$ | async as etiquettes">
+    <ng-container *ngIf="!(loading$ | async) && !(error$ | async) && etiquettes.length > 0">
+      <mat-card class="etiquettes-preview-card">
+        <mat-card-header>
+          <mat-card-title>Étiquettes existantes</mat-card-title>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <div class="etiquettes-preview">
+            <div *ngFor="let etiquette of etiquettes" 
+                 class="etiquette-chip"
+                 [style.background-color]="etiquette.couleur"
+                 [style.color]="'white'"
+                 [routerLink]="['edit', etiquette.id]">
+              {{ etiquette.nom }}
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
+  </ng-container>
+  
+  <!-- Liste des étiquettes (format tableau) -->
+  <ng-container *ngIf="etiquettes$ | async as etiquettesList">
+    <ng-container *ngIf="!(loading$ | async) && !(error$ | async) && etiquettesList.length > 0">
+      <mat-card class="etiquettes-list-card">
+        <mat-card-content>
+          <div class="table-container">
+            <table mat-table [dataSource]="etiquettesList" class="etiquettes-table">
+          <!-- ID Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let etiquette">{{ etiquette.id }}</td>
+          </ng-container>
+          
+          <!-- Nom Column -->
+          <ng-container matColumnDef="nom">
+            <th mat-header-cell *matHeaderCellDef>Nom</th>
+            <td mat-cell *matCellDef="let etiquette">{{ etiquette.nom }}</td>
+          </ng-container>
+          
+          <!-- Couleur Column -->
+          <ng-container matColumnDef="couleur">
+            <th mat-header-cell *matHeaderCellDef>Couleur</th>
+            <td mat-cell *matCellDef="let etiquette">
+              <div class="color-preview" [style.background-color]="etiquette.couleur">
+                <span class="color-code">{{ etiquette.couleur }}</span>
+              </div>
+            </td>
+          </ng-container>
+          
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let etiquette">
+              <div class="action-buttons">
+                <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Actions">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                  <button mat-menu-item [routerLink]="['edit', etiquette.id]">
+                    <mat-icon>edit</mat-icon>
+                    <span>Modifier</span>
+                  </button>
+                  <mat-divider></mat-divider>
+                  <button mat-menu-item (click)="deleteEtiquette(etiquette)" class="delete-action">
+                    <mat-icon>delete</mat-icon>
+                    <span>Supprimer</span>
+                  </button>
+                </mat-menu>
+              </div>
+            </td>
+          </ng-container>
+          
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
+  </ng-container>
+  
+  <!-- Indicateur de chargement -->
+  <div *ngIf="loading$ | async" class="loading-message">
+    <div class="loading-indicator">
+      <span class="material-icons loading-icon">hourglass_top</span>
+      <p>Chargement des étiquettes en cours...</p>
+    </div>
+  </div>
+  
+  <!-- Message d'erreur -->
+  <div *ngIf="error$ | async as errorMsg" class="error-container">
+    <mat-icon>error</mat-icon>
+    <p>{{ errorMsg }}</p>
+    <button mat-raised-button color="primary" (click)="loadEtiquettes()">
+      <mat-icon>refresh</mat-icon> Réessayer
+    </button>
+  </div>
+  
+  <!-- Aucune étiquette -->
+  <ng-container *ngIf="etiquettes$ | async as emptyEtiquettes">
+    <div *ngIf="!(loading$ | async) && !(error$ | async) && emptyEtiquettes.length === 0" class="empty-container">
+    <mat-icon>label_off</mat-icon>
+    <p>Aucune étiquette trouvée</p>
+    <button mat-raised-button color="primary" routerLink="new">
+      <mat-icon>add</mat-icon> Créer une étiquette
+    </button>
+    </div>
+  </ng-container>
+</div>

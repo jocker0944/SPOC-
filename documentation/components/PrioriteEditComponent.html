@@ -1,0 +1,2073 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  PrioriteEditComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+                <code>OnDestroy</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-priorite-edit</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                            <code>ReactiveFormsModule</code>
+                            <code>RouterModule</code>
+                            <code>MatCardModule</code>
+                            <code>MatFormFieldModule</code>
+                            <code>MatInputModule</code>
+                            <code>MatButtonModule</code>
+                            <code>MatIconModule</code>
+                            <code>MatSelectModule</code>
+                            <code>MatTooltipModule</code>
+                            <code>MatDividerModule</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./priorite-edit.component.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./priorite-edit.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#backLink" >backLink</a>
+                            </li>
+                            <li>
+                                <a href="#couleurs" >couleurs</a>
+                            </li>
+                            <li>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <a href="#formSubmitted" >formSubmitted</a>
+                            </li>
+                            <li>
+                                <a href="#icones" >icones</a>
+                            </li>
+                            <li>
+                                <a href="#isEditMode" >isEditMode</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#prioriteForm" >prioriteForm</a>
+                            </li>
+                            <li>
+                                <a href="#prioriteId" >prioriteId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#subscription" >subscription</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#generateNextLevel" >generateNextLevel</a>
+                            </li>
+                            <li>
+                                <a href="#hasError" >hasError</a>
+                            </li>
+                            <li>
+                                <a href="#loadPriorite" >loadPriorite</a>
+                            </li>
+                            <li>
+                                <a href="#navigateToList" >navigateToList</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(fb: FormBuilder, route: ActivatedRoute, router: Router, prioriteService: <a href="../injectables/PrioriteService.html" target="_self">PrioriteService</a>, notificationService: <a href="../injectables/NotificationService.html" target="_self">NotificationService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:85</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                    <code>FormBuilder</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                    <code>ActivatedRoute</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>prioriteService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PrioriteService.html" target="_self" >PrioriteService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>notificationService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/NotificationService.html" target="_self" >NotificationService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="generateNextLevel"></a>
+                    <span class="name">
+                        <span ><b>generateNextLevel</b></span>
+                        <a href="#generateNextLevel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>generateNextLevel()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Génère automatiquement le prochain niveau disponible pour une nouvelle priorité</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasError"></a>
+                    <span class="name">
+                        <span ><b>hasError</b></span>
+                        <a href="#hasError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>hasError(controlName: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, errorName: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="224"
+                                    class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:224</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifications des champs du formulaire pour l&#39;affichage des erreurs</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>controlName</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>errorName</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadPriorite"></a>
+                    <span class="name">
+                        <span ><b>loadPriorite</b></span>
+                        <a href="#loadPriorite"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadPriorite(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les données d&#39;une priorité existante</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="navigateToList"></a>
+                    <span class="name">
+                        <span ><b>navigateToList</b></span>
+                        <a href="#navigateToList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>navigateToList()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="232"
+                                    class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:232</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Navigation vers la liste des priorités</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="239"
+                                    class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:239</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Nettoie les souscriptions lors de la destruction du composant</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSubmit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="170"
+                                    class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:170</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Soumet le formulaire pour créer ou mettre à jour une priorité</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="backLink"></a>
+                    <span class="name">
+                        <span ><b>backLink</b></span>
+                        <a href="#backLink"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;/admin/priorites&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="couleurs"></a>
+                    <span class="name">
+                        <span ><b>couleurs</b></span>
+                        <a href="#couleurs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    &#x27;#f44336&#x27;, // rouge
+    &#x27;#e91e63&#x27;, // rose
+    &#x27;#9c27b0&#x27;, // violet
+    &#x27;#673ab7&#x27;, // violet foncé
+    &#x27;#3f51b5&#x27;, // indigo
+    &#x27;#2196f3&#x27;, // bleu
+    &#x27;#03a9f4&#x27;, // bleu clair
+    &#x27;#00bcd4&#x27;, // cyan
+    &#x27;#009688&#x27;, // teal
+    &#x27;#4caf50&#x27;, // vert
+    &#x27;#8bc34a&#x27;, // vert clair
+    &#x27;#cddc39&#x27;, // lime
+    &#x27;#ffc107&#x27;, // ambre
+    &#x27;#ff9800&#x27;, // orange
+    &#x27;#ff5722&#x27;, // orange foncé
+    &#x27;#795548&#x27;, // marron
+    &#x27;#607d8b&#x27;, // bleu gris
+    &#x27;#9e9e9e&#x27;, // gris
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formSubmitted"></a>
+                    <span class="name">
+                        <span ><b>formSubmitted</b></span>
+                        <a href="#formSubmitted"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="icones"></a>
+                    <span class="name">
+                        <span ><b>icones</b></span>
+                        <a href="#icones"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    &#x27;priority_high&#x27;, &#x27;warning&#x27;, &#x27;error&#x27;, &#x27;flag&#x27;, &#x27;whatshot&#x27;, &#x27;report_problem&#x27;, 
+    &#x27;flare&#x27;, &#x27;bolt&#x27;, &#x27;arrow_upward&#x27;, &#x27;keyboard_double_arrow_up&#x27;, &#x27;arrow_circle_up&#x27;,
+    &#x27;circle&#x27;, &#x27;lens&#x27;, &#x27;adjust&#x27;, &#x27;info&#x27;, &#x27;help&#x27;, &#x27;star&#x27;, &#x27;offline_pin&#x27;
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isEditMode"></a>
+                    <span class="name">
+                        <span ><b>isEditMode</b></span>
+                        <a href="#isEditMode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="prioriteForm"></a>
+                    <span class="name">
+                        <span ><b>prioriteForm</b></span>
+                        <a href="#prioriteForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormGroup</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="prioriteId"></a>
+                    <span class="name">
+                        <span ><b>prioriteId</b></span>
+                        <a href="#prioriteId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subscription"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>subscription</b></span>
+                        <a href="#subscription"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subscription()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/features/admin/priorites/priorite-edit/priorite-edit.component.ts:85</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, OnDestroy } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { RouterModule, ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatSelectModule } from &#x27;@angular/material/select&#x27;;
+import { NotificationService } from &#x27;../../../../core/services/notification.service&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { MatDividerModule } from &#x27;@angular/material/divider&#x27;;
+import { trigger, transition, style, animate } from &#x27;@angular/animations&#x27;;
+import { Observable, Subscription, catchError, finalize, of } from &#x27;rxjs&#x27;;
+
+import { PrioriteService } from &#x27;../../../../core/services/priorite.service&#x27;;
+import { Priorite } from &#x27;../../../../core/models/priorite.model&#x27;;
+
+@Component({
+  selector: &#x27;app-priorite-edit&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSelectModule,
+    MatTooltipModule,
+    MatDividerModule
+  ],
+  templateUrl: &#x27;./priorite-edit.component.html&#x27;,
+  styleUrls: [&#x27;./priorite-edit.component.scss&#x27;],
+  animations: [
+    trigger(&#x27;fadeIn&#x27;, [
+      transition(&#x27;:enter&#x27;, [
+        style({ opacity: 0 }),
+        animate(&#x27;300ms ease-out&#x27;, style({ opacity: 1 })),
+      ])
+    ])
+  ]
+})
+export class PrioriteEditComponent implements OnInit, OnDestroy {
+  prioriteForm: FormGroup;
+  isEditMode &#x3D; false;
+  prioriteId: number | null &#x3D; null;
+  loading &#x3D; false;
+  error: string | null &#x3D; null;
+  formSubmitted &#x3D; false;
+  backLink &#x3D; &#x27;/admin/priorites&#x27;;
+  
+  // Options pour les icônes
+  icones: string[] &#x3D; [
+    &#x27;priority_high&#x27;, &#x27;warning&#x27;, &#x27;error&#x27;, &#x27;flag&#x27;, &#x27;whatshot&#x27;, &#x27;report_problem&#x27;, 
+    &#x27;flare&#x27;, &#x27;bolt&#x27;, &#x27;arrow_upward&#x27;, &#x27;keyboard_double_arrow_up&#x27;, &#x27;arrow_circle_up&#x27;,
+    &#x27;circle&#x27;, &#x27;lens&#x27;, &#x27;adjust&#x27;, &#x27;info&#x27;, &#x27;help&#x27;, &#x27;star&#x27;, &#x27;offline_pin&#x27;
+  ];
+  
+  // Palette de couleurs prédéfinies
+  couleurs: string[] &#x3D; [
+    &#x27;#f44336&#x27;, // rouge
+    &#x27;#e91e63&#x27;, // rose
+    &#x27;#9c27b0&#x27;, // violet
+    &#x27;#673ab7&#x27;, // violet foncé
+    &#x27;#3f51b5&#x27;, // indigo
+    &#x27;#2196f3&#x27;, // bleu
+    &#x27;#03a9f4&#x27;, // bleu clair
+    &#x27;#00bcd4&#x27;, // cyan
+    &#x27;#009688&#x27;, // teal
+    &#x27;#4caf50&#x27;, // vert
+    &#x27;#8bc34a&#x27;, // vert clair
+    &#x27;#cddc39&#x27;, // lime
+    &#x27;#ffc107&#x27;, // ambre
+    &#x27;#ff9800&#x27;, // orange
+    &#x27;#ff5722&#x27;, // orange foncé
+    &#x27;#795548&#x27;, // marron
+    &#x27;#607d8b&#x27;, // bleu gris
+    &#x27;#9e9e9e&#x27;, // gris
+  ];
+  
+  private subscription &#x3D; new Subscription();
+
+  constructor(
+    private fb: FormBuilder,
+    private route: ActivatedRoute,
+    private router: Router,
+    private prioriteService: PrioriteService,
+    private notificationService: NotificationService
+  ) {
+    // Initialisation du formulaire
+    this.prioriteForm &#x3D; this.fb.group({
+      nom: [&#x27;&#x27;, [Validators.required, Validators.maxLength(50)]],
+      niveau: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
+      couleur: [&#x27;#3f51b5&#x27;, Validators.required],
+      icone: [&#x27;priority_high&#x27;, Validators.required],
+      description: [&#x27;&#x27;, Validators.maxLength(200)]
+    });
+  }
+
+  ngOnInit(): void {
+    // Récupérer les informations de routage
+    this.backLink &#x3D; this.route.snapshot.data[&#x27;backLink&#x27;] || &#x27;/admin/priorites&#x27;;
+    
+    // Vérifier si on est en mode édition
+    const id &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;);
+    if (id) {
+      this.isEditMode &#x3D; true;
+      this.prioriteId &#x3D; +id;
+      this.loadPriorite(this.prioriteId);
+    } else {
+      // Générer automatiquement un niveau approprié pour une nouvelle priorité
+      this.generateNextLevel();
+    }
+  }
+
+  /**
+   * Charge les données d&#x27;une priorité existante
+   */
+  loadPriorite(id: number): void {
+    this.loading &#x3D; true;
+    this.error &#x3D; null;
+    
+    this.subscription.add(
+      this.prioriteService.getPriorite(id).pipe(
+        catchError(error &#x3D;&gt; {
+          this.loading &#x3D; false;
+          this.error &#x3D; &#x27;Impossible de charger la priorité. Elle n\&#x27;existe peut-être plus.&#x27;;
+          return of(null);
+        })
+      ).subscribe(priorite &#x3D;&gt; {
+        this.loading &#x3D; false;
+        if (priorite) {
+          this.prioriteForm.patchValue({
+            nom: priorite.nom,
+            niveau: priorite.niveau,
+            couleur: priorite.couleur,
+            icone: priorite.icone,
+            description: priorite.description || &#x27;&#x27;
+          });
+        }
+      })
+    );
+  }
+
+  /**
+   * Génère automatiquement le prochain niveau disponible pour une nouvelle priorité
+   */
+  generateNextLevel(): void {
+    this.subscription.add(
+      this.prioriteService.getAllPriorites().subscribe(priorites &#x3D;&gt; {
+        if (priorites.length &gt; 0) {
+          // Trouver le niveau maximum existant et ajouter 10
+          const maxNiveau &#x3D; Math.max(...priorites.map(p &#x3D;&gt; p.niveau));
+          this.prioriteForm.patchValue({ niveau: maxNiveau + 10 });
+        } else {
+          // Si aucune priorité n&#x27;existe, commencer à 10
+          this.prioriteForm.patchValue({ niveau: 10 });
+        }
+      })
+    );
+  }
+
+  /**
+   * Soumet le formulaire pour créer ou mettre à jour une priorité
+   */
+  onSubmit(): void {
+    this.formSubmitted &#x3D; true;
+    
+    if (this.prioriteForm.invalid) {
+      return;
+    }
+    
+    const prioriteData: Priorite &#x3D; {
+      ...this.prioriteForm.value
+    };
+    
+    this.loading &#x3D; true;
+    this.error &#x3D; null;
+    
+    if (this.isEditMode &amp;&amp; this.prioriteId) {
+      // Mise à jour
+      prioriteData.id &#x3D; this.prioriteId;
+      
+      this.subscription.add(
+        this.prioriteService.updatePriorite(this.prioriteId, prioriteData).pipe(
+          finalize(() &#x3D;&gt; this.loading &#x3D; false),
+          catchError(error &#x3D;&gt; {
+            this.error &#x3D; &#x27;Erreur lors de la mise à jour de la priorité&#x27;;
+            return of(null);
+          })
+        ).subscribe(result &#x3D;&gt; {
+          if (result) {
+            this.notificationService.success(&#x27;Priorité mise à jour avec succès&#x27;);
+            this.router.navigate([&#x27;/admin/priorites&#x27;]);
+          }
+        })
+      );
+    } else {
+      // Création
+      this.subscription.add(
+        this.prioriteService.createPriorite(prioriteData).pipe(
+          finalize(() &#x3D;&gt; this.loading &#x3D; false),
+          catchError(error &#x3D;&gt; {
+            this.error &#x3D; &#x27;Erreur lors de la création de la priorité&#x27;;
+            return of(null);
+          })
+        ).subscribe(result &#x3D;&gt; {
+          if (result) {
+            this.notificationService.success(&#x27;Priorité créée avec succès&#x27;);
+            this.router.navigate([&#x27;/admin/priorites&#x27;]);
+          }
+        })
+      );
+    }
+  }
+
+  /**
+   * Vérifications des champs du formulaire pour l&#x27;affichage des erreurs
+   */
+  hasError(controlName: string, errorName: string): boolean {
+    const control &#x3D; this.prioriteForm.get(controlName);
+    return (control?.invalid &amp;&amp; (control?.dirty || control?.touched || this.formSubmitted) &amp;&amp; control?.hasError(errorName)) || false;
+  }
+
+  /**
+   * Navigation vers la liste des priorités
+   */
+  navigateToList(): void {
+    this.router.navigate([&#x27;/admin/priorites&#x27;]);
+  }
+
+  /**
+   * Nettoie les souscriptions lors de la destruction du composant
+   */
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;priorite-edit-container&quot; [@fadeIn]&gt;
+  &lt;!-- En-tête --&gt;
+  &lt;div class&#x3D;&quot;header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-title&quot;&gt;
+      &lt;h1&gt;{{ isEditMode ? &#x27;Modifier une priorité&#x27; : &#x27;Nouvelle priorité&#x27; }}&lt;/h1&gt;
+      &lt;span class&#x3D;&quot;sub-title&quot;&gt;
+        {{ isEditMode ? &#x27;Modifiez les informations de cette priorité&#x27; : &#x27;&#x27; }}
+      &lt;/span&gt;
+      &lt;div class&#x3D;&quot;title-underline&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;header-actions&quot;&gt;
+      &lt;a mat-button class&#x3D;&quot;back-button&quot; [routerLink]&#x3D;&quot;backLink&quot;&gt;
+        &lt;mat-icon&gt;arrow_back&lt;/mat-icon&gt;
+        Retour à la liste
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- État de chargement --&gt;
+  &lt;div class&#x3D;&quot;loading-message&quot; *ngIf&#x3D;&quot;loading&quot;&gt;
+    &lt;mat-icon class&#x3D;&quot;loading-icon&quot;&gt;hourglass_top&lt;/mat-icon&gt;
+    &lt;p&gt;{{ isEditMode ? &#x27;Chargement de la priorité...&#x27; : &#x27;Préparation du formulaire...&#x27; }}&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Message d&#x27;erreur --&gt;
+  &lt;div class&#x3D;&quot;error-container&quot; *ngIf&#x3D;&quot;error&quot;&gt;
+    &lt;mat-icon&gt;error&lt;/mat-icon&gt;
+    &lt;p&gt;{{ error }}&lt;/p&gt;
+    &lt;button mat-raised-button color&#x3D;&quot;primary&quot; (click)&#x3D;&quot;isEditMode ? loadPriorite(prioriteId!) : navigateToList()&quot;&gt;
+      &lt;mat-icon&gt;refresh&lt;/mat-icon&gt; {{ isEditMode ? &#x27;Réessayer&#x27; : &#x27;Retour à la liste&#x27; }}
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Formulaire --&gt;
+  &lt;div class&#x3D;&quot;form-container&quot; *ngIf&#x3D;&quot;!loading &amp;&amp; !error&quot;&gt;
+    &lt;div class&#x3D;&quot;form-column&quot;&gt;
+      &lt;mat-card class&#x3D;&quot;form-card&quot;&gt;
+        &lt;mat-card-header&gt;
+          &lt;mat-card-title&gt;{{ isEditMode ? &#x27;Modifier&#x27; : &#x27;Créer&#x27; }} une priorité&lt;/mat-card-title&gt;
+        &lt;/mat-card-header&gt;
+        &lt;mat-card-content&gt;
+          &lt;form [formGroup]&#x3D;&quot;prioriteForm&quot; (ngSubmit)&#x3D;&quot;onSubmit()&quot;&gt;
+            &lt;!-- Nom --&gt;
+            &lt;div class&#x3D;&quot;form-field&quot;&gt;
+              &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+                &lt;mat-label&gt;Nom de la priorité&lt;/mat-label&gt;
+                &lt;input matInput formControlName&#x3D;&quot;nom&quot; placeholder&#x3D;&quot;Ex: Urgente&quot; autocomplete&#x3D;&quot;off&quot;&gt;
+                &lt;mat-error *ngIf&#x3D;&quot;hasError(&#x27;nom&#x27;, &#x27;required&#x27;)&quot;&gt;Le nom est requis&lt;/mat-error&gt;
+                &lt;mat-error *ngIf&#x3D;&quot;hasError(&#x27;nom&#x27;, &#x27;maxlength&#x27;)&quot;&gt;Le nom ne doit pas dépasser 50 caractères&lt;/mat-error&gt;
+              &lt;/mat-form-field&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Niveau --&gt;
+            &lt;div class&#x3D;&quot;form-field&quot;&gt;
+              &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+                &lt;mat-label&gt;Niveau de priorité&lt;/mat-label&gt;
+                &lt;input matInput type&#x3D;&quot;number&quot; formControlName&#x3D;&quot;niveau&quot; placeholder&#x3D;&quot;Ex: 10&quot;&gt;
+                &lt;mat-hint&gt;Plus le niveau est élevé, plus la priorité est importante&lt;/mat-hint&gt;
+                &lt;mat-error *ngIf&#x3D;&quot;hasError(&#x27;niveau&#x27;, &#x27;required&#x27;)&quot;&gt;Le niveau est requis&lt;/mat-error&gt;
+                &lt;mat-error *ngIf&#x3D;&quot;hasError(&#x27;niveau&#x27;, &#x27;min&#x27;)&quot;&gt;Le niveau ne peut pas être négatif&lt;/mat-error&gt;
+                &lt;mat-error *ngIf&#x3D;&quot;hasError(&#x27;niveau&#x27;, &#x27;max&#x27;)&quot;&gt;Le niveau ne peut pas dépasser 100&lt;/mat-error&gt;
+              &lt;/mat-form-field&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Description --&gt;
+            &lt;div class&#x3D;&quot;form-field&quot;&gt;
+              &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+                &lt;mat-label&gt;Description (optionnelle)&lt;/mat-label&gt;
+                &lt;textarea matInput formControlName&#x3D;&quot;description&quot; rows&#x3D;&quot;3&quot; 
+                  placeholder&#x3D;&quot;Décrivez à quoi correspond cette priorité&quot;&gt;&lt;/textarea&gt;
+                &lt;mat-hint align&#x3D;&quot;end&quot;&gt;{{prioriteForm.get(&#x27;description&#x27;)?.value?.length || 0}}/200&lt;/mat-hint&gt;
+                &lt;mat-error *ngIf&#x3D;&quot;hasError(&#x27;description&#x27;, &#x27;maxlength&#x27;)&quot;&gt;
+                  La description ne doit pas dépasser 200 caractères
+                &lt;/mat-error&gt;
+              &lt;/mat-form-field&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Couleur --&gt;
+            &lt;div class&#x3D;&quot;form-field&quot;&gt;
+              &lt;label class&#x3D;&quot;field-label&quot;&gt;Couleur&lt;/label&gt;
+              &lt;div class&#x3D;&quot;color-selector&quot;&gt;
+                &lt;div class&#x3D;&quot;color-options&quot;&gt;
+                  &lt;div *ngFor&#x3D;&quot;let couleur of couleurs&quot; 
+                    class&#x3D;&quot;color-option&quot; 
+                    [style.backgroundColor]&#x3D;&quot;couleur&quot;
+                    [class.active]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value &#x3D;&#x3D;&#x3D; couleur&quot;
+                    (click)&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.setValue(couleur)&quot;&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;color-input&quot;&gt;
+                  &lt;mat-form-field appearance&#x3D;&quot;outline&quot;&gt;
+                    &lt;mat-label&gt;Code couleur&lt;/mat-label&gt;
+                    &lt;input matInput formControlName&#x3D;&quot;couleur&quot; type&#x3D;&quot;text&quot; placeholder&#x3D;&quot;#RRGGBB&quot;&gt;
+                    &lt;div matSuffix class&#x3D;&quot;color-preview&quot; [style.backgroundColor]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value&quot;&gt;&lt;/div&gt;
+                  &lt;/mat-form-field&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Icône --&gt;
+            &lt;div class&#x3D;&quot;form-field&quot;&gt;
+              &lt;label class&#x3D;&quot;field-label&quot;&gt;Icône&lt;/label&gt;
+              &lt;div class&#x3D;&quot;icon-selector&quot;&gt;
+                &lt;div class&#x3D;&quot;icon-options&quot;&gt;
+                  &lt;div *ngFor&#x3D;&quot;let icone of icones&quot; 
+                    class&#x3D;&quot;icon-option&quot; 
+                    [class.active]&#x3D;&quot;prioriteForm.get(&#x27;icone&#x27;)?.value &#x3D;&#x3D;&#x3D; icone&quot;
+                    (click)&#x3D;&quot;prioriteForm.get(&#x27;icone&#x27;)?.setValue(icone)&quot;&gt;
+                    &lt;mat-icon [style.color]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value&quot;&gt;{{ icone }}&lt;/mat-icon&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Boutons --&gt;
+            &lt;div class&#x3D;&quot;form-actions&quot;&gt;
+              &lt;button type&#x3D;&quot;button&quot; mat-button [routerLink]&#x3D;&quot;backLink&quot;&gt;
+                &lt;mat-icon&gt;close&lt;/mat-icon&gt; Annuler
+              &lt;/button&gt;
+              &lt;button type&#x3D;&quot;submit&quot; mat-raised-button color&#x3D;&quot;primary&quot; [disabled]&#x3D;&quot;prioriteForm.invalid || loading&quot;&gt;
+                &lt;mat-icon&gt;{{ isEditMode ? &#x27;save&#x27; : &#x27;add&#x27; }}&lt;/mat-icon&gt;
+                {{ isEditMode ? &#x27;Mettre à jour&#x27; : &#x27;Créer&#x27; }}
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/form&gt;
+        &lt;/mat-card-content&gt;
+      &lt;/mat-card&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Aperçu --&gt;
+    &lt;div class&#x3D;&quot;preview-column&quot;&gt;
+      &lt;mat-card class&#x3D;&quot;preview-card&quot;&gt;
+        &lt;mat-card-header&gt;
+          &lt;mat-card-title&gt;Aperçu&lt;/mat-card-title&gt;
+        &lt;/mat-card-header&gt;
+        &lt;mat-card-content&gt;
+          &lt;div class&#x3D;&quot;priorite-preview&quot;&gt;
+            &lt;div class&#x3D;&quot;priorite-card&quot;&gt;
+              &lt;div class&#x3D;&quot;priorite-indicator&quot; [style.backgroundColor]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value&quot;&gt;&lt;/div&gt;
+              &lt;div class&#x3D;&quot;priorite-content&quot;&gt;
+                &lt;div class&#x3D;&quot;priorite-header&quot;&gt;
+                  &lt;mat-icon [style.color]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value&quot;&gt;
+                    {{ prioriteForm.get(&#x27;icone&#x27;)?.value || &#x27;priority_high&#x27; }}
+                  &lt;/mat-icon&gt;
+                  &lt;h3&gt;{{ prioriteForm.get(&#x27;nom&#x27;)?.value || &#x27;Nom de la priorité&#x27; }}&lt;/h3&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;priorite-details&quot;&gt;
+                  &lt;span class&#x3D;&quot;priorite-niveau&quot; [style.backgroundColor]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value&quot;&gt;
+                    Niveau {{ prioriteForm.get(&#x27;niveau&#x27;)?.value || &#x27;0&#x27; }}
+                  &lt;/span&gt;
+                  &lt;p class&#x3D;&quot;priorite-description&quot; *ngIf&#x3D;&quot;prioriteForm.get(&#x27;description&#x27;)?.value&quot;&gt;
+                    {{ prioriteForm.get(&#x27;description&#x27;)?.value }}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;mat-divider class&#x3D;&quot;preview-divider&quot;&gt;&lt;/mat-divider&gt;
+
+          &lt;div class&#x3D;&quot;preview-table&quot;&gt;
+            &lt;table&gt;
+              &lt;tr&gt;
+                &lt;th&gt;Apparence dans les tableaux&lt;/th&gt;
+              &lt;/tr&gt;
+              &lt;tr&gt;
+                &lt;td&gt;
+                  &lt;div class&#x3D;&quot;table-preview&quot;&gt;
+                    &lt;mat-icon [style.color]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value&quot;&gt;
+                      {{ prioriteForm.get(&#x27;icone&#x27;)?.value || &#x27;priority_high&#x27; }}
+                    &lt;/mat-icon&gt;
+                    &lt;span&gt;{{ prioriteForm.get(&#x27;nom&#x27;)?.value || &#x27;Nom de la priorité&#x27; }}&lt;/span&gt;
+                    &lt;div class&#x3D;&quot;niveau-badge&quot; [style.backgroundColor]&#x3D;&quot;prioriteForm.get(&#x27;couleur&#x27;)?.value&quot;&gt;
+                      {{ prioriteForm.get(&#x27;niveau&#x27;)?.value || &#x27;0&#x27; }}
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+        &lt;/mat-card-content&gt;
+      &lt;/mat-card&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./priorite-edit.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">// Variables
+$primary-color: #3f51b5;
+$accent-color: #ff4081;
+$error-color: #f44336;
+$success-color: #4caf50;
+$text-dark: #333333;
+$text-light: #757575;
+$bg-light: #f5f5f5;
+$border-color: #e0e0e0;
+$border-radius: 4px;
+$shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.12);
+$transition-fast: all 0.2s ease;
+
+.priorite-edit-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+
+  // Header styles
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    .header-title {
+      h1 {
+        margin: 0;
+        margin-bottom: 4px;
+        font-size: 1.85rem;
+        font-weight: 600;
+        color: #1a2b47;
+      }
+
+      .sub-title {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .title-underline {
+        width: 68px;
+        height: 4px;
+        background: linear-gradient(to right, #1a2b47 0%, #25cdb0 100%);
+        border-radius: 0;
+        margin-bottom: 10px;
+        display: block;
+      }
+    }
+    
+    .header-actions {
+      .back-button {
+        display: flex;
+        align-items: center;
+        background-color: #f5f7fa !important;
+        color: #495057 !important;
+        border-radius: 4px !important;
+        padding: 0 16px !important;
+        text-decoration: none;
+        font-weight: 500;
+        border: 1px solid #dce1e8 !important;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        line-height: normal !important;
+        
+        mat-icon {
+          margin-right: 8px;
+        }
+        
+        &amp;:hover {
+          background-color: #e9ecef !important;
+        }
+      }
+    }
+  }
+
+  // Loading state
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 0;
+
+    .spinner {
+      margin-bottom: 20px;
+      width: 70px;
+      text-align: center;
+
+      &amp; &gt; div {
+        width: 12px;
+        height: 12px;
+        background-color: $primary-color;
+        border-radius: 100%;
+        display: inline-block;
+        animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+        margin: 0 3px;
+      }
+
+      .bounce1 {
+        animation-delay: -0.32s;
+      }
+
+      .bounce2 {
+        animation-delay: -0.16s;
+      }
+    }
+
+    p {
+      color: $text-light;
+      font-size: 16px;
+    }
+  }
+
+  // Error message
+  .error-message {
+    display: flex;
+    align-items: center;
+    background-color: rgba($error-color, 0.08);
+    padding: 16px;
+    border-radius: $border-radius;
+    margin-bottom: 24px;
+    border-left: 4px solid $error-color;
+
+    mat-icon {
+      color: $error-color;
+      margin-right: 12px;
+    }
+
+    span {
+      flex: 1;
+      color: $text-dark;
+    }
+
+    .btn-retry {
+      background-color: transparent;
+      color: $primary-color;
+      border: 1px solid $primary-color;
+      padding: 6px 12px;
+      border-radius: $border-radius;
+      font-weight: 500;
+      cursor: pointer;
+      transition: $transition-fast;
+
+      &amp;:hover {
+        background-color: rgba($primary-color, 0.08);
+      }
+    }
+  }
+
+  // Form container
+  .form-container {
+    display: flex;
+    gap: 24px;
+
+    .form-column {
+      flex: 1;
+      min-width: 0;
+
+      .form-card {
+        border-radius: $border-radius;
+        overflow: hidden;
+      }
+    }
+
+    .preview-column {
+      width: 340px;
+      flex-shrink: 0;
+
+      .preview-card {
+        border-radius: $border-radius;
+        overflow: hidden;
+        position: sticky;
+        top: 24px;
+
+        mat-card-header {
+          padding: 16px 20px;
+          background-color: #fafafa;
+          border-bottom: 1px solid $border-color;
+
+          mat-card-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: $text-dark;
+          }
+        }
+      }
+    }
+  }
+
+  // Form fields
+  .form-field {
+    margin-bottom: 20px;
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.6);
+      margin-bottom: 8px;
+    }
+  }
+
+  // Color selector
+  .color-selector {
+    margin-bottom: 16px;
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+
+      .color-option {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: $transition-fast;
+        border: 2px solid transparent;
+        box-shadow: $shadow-light;
+
+        &amp;:hover {
+          transform: scale(1.1);
+        }
+
+        &amp;.active {
+          border-color: $primary-color;
+          transform: scale(1.15);
+          box-shadow: $shadow-medium;
+        }
+      }
+    }
+
+    .color-input {
+      width: 180px;
+
+      .color-preview {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        margin-right: 8px;
+        border: 1px solid $border-color;
+      }
+    }
+  }
+
+  // Icon selector
+  .icon-selector {
+    .icon-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+
+      .icon-option {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: $transition-fast;
+        background-color: #f5f5f5;
+
+        &amp;:hover {
+          background-color: #e0e0e0;
+        }
+
+        &amp;.active {
+          background-color: rgba($primary-color, 0.1);
+          box-shadow: $shadow-light;
+          
+          mat-icon {
+            transform: scale(1.2);
+          }
+        }
+
+        mat-icon {
+          transition: $transition-fast;
+        }
+      }
+    }
+  }
+
+  // Form actions
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+
+    button {
+      min-width: 120px;
+    }
+  }
+
+  // Priorités preview
+  .priorite-preview {
+    padding: 16px;
+
+    .priorite-card {
+      background-color: white;
+      border-radius: $border-radius;
+      overflow: hidden;
+      box-shadow: $shadow-light;
+      display: flex;
+      border: 1px solid $border-color;
+
+      .priorite-indicator {
+        width: 8px;
+      }
+
+      .priorite-content {
+        flex: 1;
+        padding: 16px;
+
+        .priorite-header {
+          display: flex;
+          align-items: center;
+          margin-bottom: 12px;
+
+          mat-icon {
+            font-size: 24px;
+            height: 24px;
+            width: 24px;
+            margin-right: 12px;
+          }
+
+          h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: $text-dark;
+          }
+        }
+
+        .priorite-details {
+          .priorite-niveau {
+            display: inline-block;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+          }
+
+          .priorite-description {
+            margin: 8px 0 0 0;
+            color: $text-light;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+  }
+
+  .preview-divider {
+    margin: 16px 0;
+  }
+
+  .preview-table {
+    padding: 0 16px 16px;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th {
+        text-align: left;
+        color: $text-light;
+        font-size: 14px;
+        font-weight: normal;
+        padding: 8px 0;
+        border-bottom: 1px solid $border-color;
+      }
+
+      td {
+        padding: 16px 0;
+      }
+
+      .table-preview {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        mat-icon {
+          font-size: 20px;
+          height: 20px;
+          width: 20px;
+        }
+
+        span {
+          flex: 1;
+          font-weight: 500;
+          color: $text-dark;
+        }
+
+        .niveau-badge {
+          display: inline-block;
+          color: white;
+          padding: 4px 8px;
+          border-radius: 12px;
+          font-size: 12px;
+          font-weight: 500;
+          text-align: center;
+          min-width: 24px;
+        }
+      }
+    }
+  }
+}
+
+// Animation pour le spinner
+@keyframes sk-bouncedelay {
+  0%, 80%, 100% { 
+    transform: scale(0);
+  } 40% { 
+    transform: scale(1.0);
+  }
+}
+
+// Styles pour le responsive
+@media (max-width: 992px) {
+  .priorite-edit-container {
+    .form-container {
+      flex-direction: column;
+
+      .preview-column {
+        width: 100%;
+
+        .preview-card {
+          position: static;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .priorite-edit-container {
+    padding: 16px;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="priorite-edit-container" [@fadeIn]>  <!-- En-tête -->  <div class="header">    <div class="header-title">      <h1>{{ isEditMode ? \'Modifier une priorité\' : \'Nouvelle priorité\' }}</h1>      <span class="sub-title">        {{ isEditMode ? \'Modifiez les informations de cette priorité\' : \'\' }}      </span>      <div class="title-underline"></div>    </div>    <div class="header-actions">      <a mat-button class="back-button" [routerLink]="backLink">        <mat-icon>arrow_back</mat-icon>        Retour à la liste      </a>    </div>  </div>  <!-- État de chargement -->  <div class="loading-message" *ngIf="loading">    <mat-icon class="loading-icon">hourglass_top</mat-icon>    <p>{{ isEditMode ? \'Chargement de la priorité...\' : \'Préparation du formulaire...\' }}</p>  </div>  <!-- Message d\'erreur -->  <div class="error-container" *ngIf="error">    <mat-icon>error</mat-icon>    <p>{{ error }}</p>    <button mat-raised-button color="primary" (click)="isEditMode ? loadPriorite(prioriteId!) : navigateToList()">      <mat-icon>refresh</mat-icon> {{ isEditMode ? \'Réessayer\' : \'Retour à la liste\' }}    </button>  </div>  <!-- Formulaire -->  <div class="form-container" *ngIf="!loading && !error">    <div class="form-column">      <mat-card class="form-card">        <mat-card-header>          <mat-card-title>{{ isEditMode ? \'Modifier\' : \'Créer\' }} une priorité</mat-card-title>        </mat-card-header>        <mat-card-content>          <form [formGroup]="prioriteForm" (ngSubmit)="onSubmit()">            <!-- Nom -->            <div class="form-field">              <mat-form-field appearance="outline">                <mat-label>Nom de la priorité</mat-label>                <input matInput formControlName="nom" placeholder="Ex: Urgente" autocomplete="off">                <mat-error *ngIf="hasError(\'nom\', \'required\')">Le nom est requis</mat-error>                <mat-error *ngIf="hasError(\'nom\', \'maxlength\')">Le nom ne doit pas dépasser 50 caractères</mat-error>              </mat-form-field>            </div>            <!-- Niveau -->            <div class="form-field">              <mat-form-field appearance="outline">                <mat-label>Niveau de priorité</mat-label>                <input matInput type="number" formControlName="niveau" placeholder="Ex: 10">                <mat-hint>Plus le niveau est élevé, plus la priorité est importante</mat-hint>                <mat-error *ngIf="hasError(\'niveau\', \'required\')">Le niveau est requis</mat-error>                <mat-error *ngIf="hasError(\'niveau\', \'min\')">Le niveau ne peut pas être négatif</mat-error>                <mat-error *ngIf="hasError(\'niveau\', \'max\')">Le niveau ne peut pas dépasser 100</mat-error>              </mat-form-field>            </div>            <!-- Description -->            <div class="form-field">              <mat-form-field appearance="outline">                <mat-label>Description (optionnelle)</mat-label>                <textarea matInput formControlName="description" rows="3"                   placeholder="Décrivez à quoi correspond cette priorité"></textarea>                <mat-hint align="end">{{prioriteForm.get(\'description\')?.value?.length || 0}}/200</mat-hint>                <mat-error *ngIf="hasError(\'description\', \'maxlength\')">                  La description ne doit pas dépasser 200 caractères                </mat-error>              </mat-form-field>            </div>            <!-- Couleur -->            <div class="form-field">              <label class="field-label">Couleur</label>              <div class="color-selector">                <div class="color-options">                  <div *ngFor="let couleur of couleurs"                     class="color-option"                     [style.backgroundColor]="couleur"                    [class.active]="prioriteForm.get(\'couleur\')?.value === couleur"                    (click)="prioriteForm.get(\'couleur\')?.setValue(couleur)">                  </div>                </div>                <div class="color-input">                  <mat-form-field appearance="outline">                    <mat-label>Code couleur</mat-label>                    <input matInput formControlName="couleur" type="text" placeholder="#RRGGBB">                    <div matSuffix class="color-preview" [style.backgroundColor]="prioriteForm.get(\'couleur\')?.value"></div>                  </mat-form-field>                </div>              </div>            </div>            <!-- Icône -->            <div class="form-field">              <label class="field-label">Icône</label>              <div class="icon-selector">                <div class="icon-options">                  <div *ngFor="let icone of icones"                     class="icon-option"                     [class.active]="prioriteForm.get(\'icone\')?.value === icone"                    (click)="prioriteForm.get(\'icone\')?.setValue(icone)">                    <mat-icon [style.color]="prioriteForm.get(\'couleur\')?.value">{{ icone }}</mat-icon>                  </div>                </div>              </div>            </div>            <!-- Boutons -->            <div class="form-actions">              <button type="button" mat-button [routerLink]="backLink">                <mat-icon>close</mat-icon> Annuler              </button>              <button type="submit" mat-raised-button color="primary" [disabled]="prioriteForm.invalid || loading">                <mat-icon>{{ isEditMode ? \'save\' : \'add\' }}</mat-icon>                {{ isEditMode ? \'Mettre à jour\' : \'Créer\' }}              </button>            </div>          </form>        </mat-card-content>      </mat-card>    </div>    <!-- Aperçu -->    <div class="preview-column">      <mat-card class="preview-card">        <mat-card-header>          <mat-card-title>Aperçu</mat-card-title>        </mat-card-header>        <mat-card-content>          <div class="priorite-preview">            <div class="priorite-card">              <div class="priorite-indicator" [style.backgroundColor]="prioriteForm.get(\'couleur\')?.value"></div>              <div class="priorite-content">                <div class="priorite-header">                  <mat-icon [style.color]="prioriteForm.get(\'couleur\')?.value">                    {{ prioriteForm.get(\'icone\')?.value || \'priority_high\' }}                  </mat-icon>                  <h3>{{ prioriteForm.get(\'nom\')?.value || \'Nom de la priorité\' }}</h3>                </div>                <div class="priorite-details">                  <span class="priorite-niveau" [style.backgroundColor]="prioriteForm.get(\'couleur\')?.value">                    Niveau {{ prioriteForm.get(\'niveau\')?.value || \'0\' }}                  </span>                  <p class="priorite-description" *ngIf="prioriteForm.get(\'description\')?.value">                    {{ prioriteForm.get(\'description\')?.value }}                  </p>                </div>              </div>            </div>          </div>          <mat-divider class="preview-divider"></mat-divider>          <div class="preview-table">            <table>              <tr>                <th>Apparence dans les tableaux</th>              </tr>              <tr>                <td>                  <div class="table-preview">                    <mat-icon [style.color]="prioriteForm.get(\'couleur\')?.value">                      {{ prioriteForm.get(\'icone\')?.value || \'priority_high\' }}                    </mat-icon>                    <span>{{ prioriteForm.get(\'nom\')?.value || \'Nom de la priorité\' }}</span>                    <div class="niveau-badge" [style.backgroundColor]="prioriteForm.get(\'couleur\')?.value">                      {{ prioriteForm.get(\'niveau\')?.value || \'0\' }}                    </div>                  </div>                </td>              </tr>            </table>          </div>        </mat-card-content>      </mat-card>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AdminLayoutComponent', 'selector': 'app-admin-layout'},{'name': 'AgentAccountSettingsComponent', 'selector': 'app-agent-account-settings'},{'name': 'AgentDashboardComponent', 'selector': 'app-agent-dashboard'},{'name': 'AgentLayoutComponent', 'selector': 'app-agent-layout'},{'name': 'AgentTicketsComponent', 'selector': 'app-agent-tickets'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AutoHideSpinnerComponent', 'selector': 'app-auto-hide-spinner'},{'name': 'BaseLayoutComponent', 'selector': 'app-base-layout'},{'name': 'ClientAccountSettingsComponent', 'selector': 'app-client-account-settings'},{'name': 'ClientDashboardComponent', 'selector': 'app-client-dashboard'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientTicketsComponent', 'selector': 'app-client-tickets'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'CreateTicketComponent', 'selector': 'app-create-ticket'},{'name': 'CreateTicketDialogComponent', 'selector': 'app-create-ticket-dialog'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartementFormComponent', 'selector': 'app-departement-form'},{'name': 'DepartementsComponent', 'selector': 'app-departements'},{'name': 'EditTicketComponent', 'selector': 'app-edit-ticket'},{'name': 'EtiquetteFormComponent', 'selector': 'app-etiquette-form'},{'name': 'EtiquettesComponent', 'selector': 'app-etiquettes'},{'name': 'LoaderComponent', 'selector': 'app-loader'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PrioriteEditComponent', 'selector': 'app-priorite-edit'},{'name': 'PrioritesComponent', 'selector': 'app-priorites'},{'name': 'PriorityBadgeComponent', 'selector': 'app-priority-badge'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ReglagesComponent', 'selector': 'app-reglages'},{'name': 'RoleEditComponent', 'selector': 'app-role-edit'},{'name': 'RolesComponent', 'selector': 'app-roles'},{'name': 'StatusBadgeComponent', 'selector': 'app-status-badge'},{'name': 'StatutFormComponent', 'selector': 'app-statut-form'},{'name': 'StatutListComponent', 'selector': 'app-statut-list'},{'name': 'StatutsComponent', 'selector': 'app-statuts'},{'name': 'SyncManagerComponent', 'selector': 'app-sync-manager'},{'name': 'TicketDetailComponent', 'selector': 'app-ticket-detail'},{'name': 'TicketDetailsComponent', 'selector': 'app-ticket-details'},{'name': 'TicketFormComponent', 'selector': 'app-ticket-form'},{'name': 'TicketsComponent', 'selector': 'app-tickets'},{'name': 'UtilisateurFormComponent', 'selector': 'app-utilisateur-form'},{'name': 'UtilisateursComponent', 'selector': 'app-utilisateurs'}];
+    var DIRECTIVES = [{'name': 'QuillEditorDirective', 'selector': '[appQuillEditor]'},{'name': 'TrackByPropertyDirective', 'selector': '[ngFor][trackByProperty]'}];
+    var ACTUAL_COMPONENT = {'name': 'PrioriteEditComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'PrioriteEditComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

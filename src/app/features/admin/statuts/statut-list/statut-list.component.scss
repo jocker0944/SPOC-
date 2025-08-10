@@ -1,0 +1,280 @@
+.statuts-card {
+  margin-bottom: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease-in-out;
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    
+    button {
+      transition: all 0.2s ease;
+    
+    }
+  }
+}
+
+.workflow-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  align-items: center;
+  animation: fadeInUp 0.6s ease-out forwards;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 3s infinite;
+  }
+  
+  .workflow-item {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: calc(var(--item-index, 0) * 0.15s);
+    opacity: 0;
+    transform: scale(0.8);
+    
+    &:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+    
+    // Styles spécifiques pour chaque statut selon nos couleurs standardisées
+    &[style*="background-color: #17a2b8"] { // Nouveau
+      color: white;
+    }
+    
+    &[style*="background-color: #FF9800"] { // En cours
+      color: white;
+    }
+    
+    &[style*="background-color: #ffc107"] { // En attente
+      color: #333; // Texte foncé pour meilleure lisibilité
+    }
+    
+    &[style*="background-color: #28a745"] { // Résolu
+      color: white;
+    }
+    
+    &[style*="background-color: #555"] { // Fermé
+      color: white;
+    }
+    
+    .workflow-item-name {
+      font-size: 14px;
+    }
+    
+    .final-badge {
+      font-size: 10px;
+      background-color: rgba(255,255,255,0.3);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+    
+    .workflow-item-arrow {
+      margin-left: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #666;
+      animation: bounceX 1.5s infinite;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        height: 2px;
+        background: currentColor;
+        width: 0;
+        bottom: -2px;
+        left: 0;
+        opacity: 0.6;
+        animation: growLine 1.5s infinite;
+      }
+    }
+  }
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.statuts-table {
+  width: 100%;
+  
+  .mat-mdc-header-cell {
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .mat-mdc-cell {
+    vertical-align: middle;
+  }
+  
+  .order-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .order-actions {
+      opacity: 0;
+      transition: opacity 0.2s;
+      display: flex;
+      
+      button {
+        line-height: 24px;
+        width: 24px;
+        height: 24px;
+        
+        mat-icon {
+          font-size: 14px;
+          line-height: 14px;
+          height: 14px;
+          width: 14px;
+        }
+      }
+    }
+    
+    &:hover .order-actions {
+      opacity: 1;
+    }
+  }
+  
+  .statut-info {
+    display: flex;
+    flex-direction: column;
+    
+    .statut-name {
+      font-weight: 500;
+    }
+    
+    .statut-description {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+      max-width: 400px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .final-tag {
+      font-size: 11px;
+      background-color: #f0f0f0;
+      color: #555;
+      border-radius: 10px;
+      padding: 2px 8px;
+      margin-top: 4px;
+      display: inline-block;
+      width: max-content;
+    }
+  }
+  
+  .color-preview {
+    width: 80px;
+    height: 30px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    .color-code {
+      font-size: 12px;
+      text-shadow: 0 0 2px rgba(0,0,0,0.5);
+    }
+  }
+  
+  .action-buttons {
+    button {
+      margin-left: auto;
+    }
+    
+    .delete-action {
+      color: #f44336;
+    }
+  }
+}
+
+// Définitions des animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceX {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes growLine {
+  0%, 100% {
+    width: 0;
+    opacity: 0.6;
+  }
+  50% {
+    width: 100%;
+    opacity: 1;
+  }
+}

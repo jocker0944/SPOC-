@@ -1,0 +1,219 @@
+// Les styles de l'indicateur de chargement sont maintenant dans le fichier global styles.scss
+
+.departements-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+  
+  .create-button {
+    display: flex;
+    align-items: center;
+    background-color: #25cdb0;
+    color: white;
+    border-radius: 4px;
+    padding: 8px 16px;
+    text-decoration: none;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    
+    .plus-icon {
+      font-size: 18px;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+    
+    &:hover {
+      background-color: darken(#25cdb0, 8%);
+    }
+  }
+}
+
+/* Style pour le titre avec soulignement turquoise */
+.header-title {
+  h1 {
+    margin: 0;
+    margin-bottom: 4px;
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: #1a2b47;
+  }
+  
+  .sub-title {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  
+  .title-underline {
+    width: 68px;
+    height: 4px;
+    background: linear-gradient(to right, #1a2b47 0%, #25cdb0 100%);
+    border-radius: 0;
+    margin-bottom: 30px;
+    display: block;
+  }
+}
+
+/* Style pour le bouton de réessai */
+.new-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  
+  mat-icon {
+    margin-right: 4px;
+  }
+}
+
+/* Styles pour les messages */
+.loading-container, .error-message, .empty-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+  
+  mat-icon {
+    font-size: 48px;
+    height: 48px;
+    width: 48px;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: #555;
+  }
+}
+
+/* Styles pour le tableau */
+.table-container {
+  overflow-x: auto;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+.departements-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th.mat-header-cell {
+    background-color: #f5f7fa;
+    color: #495057;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  
+  td.mat-cell {
+    padding: 16px;
+    color: #495057;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    vertical-align: middle;
+  }
+  
+  .id-column {
+    color: #777;
+    font-size: 0.85rem;
+    font-weight: bold !important;
+  }
+  
+  /* Style spécifique pour le texte de l'ID lui-même */
+  td.mat-cell.id-column {
+    font-weight: bold !important;
+  }
+  
+  .title-column {
+    font-weight: 500;
+    color: #1a2b47;
+  }
+  
+  .description-column {
+    max-width: 300px;
+    color: #555;
+    font-size: 0.95rem;
+  }
+  
+  .status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    
+    &.status-active {
+      background-color: rgba(37, 205, 176, 0.15);
+      color: #25cdb0;
+    }
+    
+    &.status-inactive {
+      background-color: rgba(108, 117, 125, 0.15);
+      color: #6c757d;
+    }
+  }
+  
+  .actions-cell {
+    white-space: nowrap;
+    text-align: right;
+    width: 100px;
+    padding: 0 8px;
+    
+    .action-buttons {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    
+    button[mat-icon-button] {
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      margin-left: 4px;
+      
+      mat-icon {
+        color: #495057;
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        transition: color 0.2s;
+      }
+      
+      &:hover mat-icon {
+        color: #25cdb0;
+      }
+    }
+  }
+}
+
+/* Media queries pour la responsivité */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .description-column {
+    max-width: 150px;
+  }
+}

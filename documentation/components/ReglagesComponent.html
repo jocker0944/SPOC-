@@ -1,0 +1,517 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ReglagesComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/reglages/reglages.component.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-reglages</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                            <code>MatCardModule</code>
+                            <code>MatButtonModule</code>
+                            <code>MatIconModule</code>
+                            <code>MatDividerModule</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./reglages.component.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./reglages.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatDividerModule } from &#x27;@angular/material/divider&#x27;;
+
+@Component({
+  selector: &#x27;app-reglages&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatDividerModule
+  ],
+  templateUrl: &#x27;./reglages.component.html&#x27;,
+  styleUrls: [&#x27;./reglages.component.scss&#x27;]
+})
+export class ReglagesComponent {
+  // Cette classe sera complétée ultérieurement
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;reglages-container&quot;&gt;
+  &lt;!-- En-tête --&gt;
+  &lt;div class&#x3D;&quot;header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-title&quot;&gt;
+      &lt;h1&gt;Réglages&lt;/h1&gt;
+      &lt;span class&#x3D;&quot;sub-title&quot;&gt;&lt;/span&gt;
+      &lt;div class&#x3D;&quot;title-underline&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Message d&#x27;information --&gt;
+  &lt;mat-card class&#x3D;&quot;info-card&quot;&gt;
+    &lt;mat-card-content&gt;
+      &lt;div class&#x3D;&quot;coming-soon&quot;&gt;
+        &lt;mat-icon&gt;settings&lt;/mat-icon&gt;
+        &lt;h2&gt;Cette fonctionnalité sera implémentée prochainement&lt;/h2&gt;
+        &lt;p&gt;Le module de configuration du système est en cours de développement et sera disponible dans une prochaine version.&lt;/p&gt;
+        &lt;mat-divider&gt;&lt;/mat-divider&gt;
+        &lt;p class&#x3D;&quot;features-list&quot;&gt;Fonctionnalités à venir :&lt;/p&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;mat-icon&gt;business&lt;/mat-icon&gt; Configuration générale du système&lt;/li&gt;
+          &lt;li&gt;&lt;mat-icon&gt;email&lt;/mat-icon&gt; Paramètres de messagerie&lt;/li&gt;
+          &lt;li&gt;&lt;mat-icon&gt;notifications&lt;/mat-icon&gt; Configuration des notifications&lt;/li&gt;
+          &lt;li&gt;&lt;mat-icon&gt;build&lt;/mat-icon&gt; Options de maintenance&lt;/li&gt;
+          &lt;li&gt;&lt;mat-icon&gt;backup&lt;/mat-icon&gt; Sauvegarde et restauration&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/mat-card-content&gt;
+  &lt;/mat-card&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./reglages.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.reglages-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  
+  .header-title {
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #1a2942;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    
+    .sub-title {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    
+    .title-underline {
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47 0%, #25cdb0 100%);
+      border-radius: 0;
+      margin-bottom: 30px;
+      display: block;
+    }
+  }
+}
+
+.info-card {
+  margin-bottom: 20px;
+  
+  .coming-soon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    
+    mat-icon {
+      font-size: 64px;
+      height: 64px;
+      width: 64px;
+      color: #00a0b0; /* Turquoise SPOC */
+      margin-bottom: 24px;
+    }
+    
+    h2 {
+      color: #1a2b47;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    
+    p {
+      max-width: 600px;
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+      color: #555;
+    }
+    
+    mat-divider {
+      width: 80%;
+      margin-bottom: 24px;
+    }
+    
+    .features-list {
+      font-weight: 500;
+      margin-bottom: 16px;
+      color: #1a2b47;
+    }
+    
+    ul {
+      list-style-type: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 800px;
+      
+      li {
+        display: flex;
+        align-items: center;
+        background-color: #f8f8f8;
+        padding: 12px 16px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        
+        &amp;:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        mat-icon {
+          font-size: 20px;
+          height: 20px;
+          width: 20px;
+          margin-right: 8px;
+          margin-bottom: 0;
+          color: #00a0b0; /* Turquoise SPOC */
+        }
+      }
+    }
+  }
+}
+
+/* Media queries pour la responsivité */
+@media (max-width: 768px) {
+  .coming-soon {
+    ul {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      li {
+        width: 100%;
+      }
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="reglages-container">  <!-- En-tête -->  <div class="header">    <div class="header-title">      <h1>Réglages</h1>      <span class="sub-title"></span>      <div class="title-underline"></div>    </div>  </div>    <!-- Message d\'information -->  <mat-card class="info-card">    <mat-card-content>      <div class="coming-soon">        <mat-icon>settings</mat-icon>        <h2>Cette fonctionnalité sera implémentée prochainement</h2>        <p>Le module de configuration du système est en cours de développement et sera disponible dans une prochaine version.</p>        <mat-divider></mat-divider>        <p class="features-list">Fonctionnalités à venir :</p>        <ul>          <li><mat-icon>business</mat-icon> Configuration générale du système</li>          <li><mat-icon>email</mat-icon> Paramètres de messagerie</li>          <li><mat-icon>notifications</mat-icon> Configuration des notifications</li>          <li><mat-icon>build</mat-icon> Options de maintenance</li>          <li><mat-icon>backup</mat-icon> Sauvegarde et restauration</li>        </ul>      </div>    </mat-card-content>  </mat-card></div></div>'
+    var COMPONENTS = [{'name': 'AdminLayoutComponent', 'selector': 'app-admin-layout'},{'name': 'AgentAccountSettingsComponent', 'selector': 'app-agent-account-settings'},{'name': 'AgentDashboardComponent', 'selector': 'app-agent-dashboard'},{'name': 'AgentLayoutComponent', 'selector': 'app-agent-layout'},{'name': 'AgentTicketsComponent', 'selector': 'app-agent-tickets'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AutoHideSpinnerComponent', 'selector': 'app-auto-hide-spinner'},{'name': 'BaseLayoutComponent', 'selector': 'app-base-layout'},{'name': 'ClientAccountSettingsComponent', 'selector': 'app-client-account-settings'},{'name': 'ClientDashboardComponent', 'selector': 'app-client-dashboard'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientTicketsComponent', 'selector': 'app-client-tickets'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'CreateTicketComponent', 'selector': 'app-create-ticket'},{'name': 'CreateTicketDialogComponent', 'selector': 'app-create-ticket-dialog'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartementFormComponent', 'selector': 'app-departement-form'},{'name': 'DepartementsComponent', 'selector': 'app-departements'},{'name': 'EditTicketComponent', 'selector': 'app-edit-ticket'},{'name': 'EtiquetteFormComponent', 'selector': 'app-etiquette-form'},{'name': 'EtiquettesComponent', 'selector': 'app-etiquettes'},{'name': 'LoaderComponent', 'selector': 'app-loader'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PrioriteEditComponent', 'selector': 'app-priorite-edit'},{'name': 'PrioritesComponent', 'selector': 'app-priorites'},{'name': 'PriorityBadgeComponent', 'selector': 'app-priority-badge'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ReglagesComponent', 'selector': 'app-reglages'},{'name': 'RoleEditComponent', 'selector': 'app-role-edit'},{'name': 'RolesComponent', 'selector': 'app-roles'},{'name': 'StatusBadgeComponent', 'selector': 'app-status-badge'},{'name': 'StatutFormComponent', 'selector': 'app-statut-form'},{'name': 'StatutListComponent', 'selector': 'app-statut-list'},{'name': 'StatutsComponent', 'selector': 'app-statuts'},{'name': 'SyncManagerComponent', 'selector': 'app-sync-manager'},{'name': 'TicketDetailComponent', 'selector': 'app-ticket-detail'},{'name': 'TicketDetailsComponent', 'selector': 'app-ticket-details'},{'name': 'TicketFormComponent', 'selector': 'app-ticket-form'},{'name': 'TicketsComponent', 'selector': 'app-tickets'},{'name': 'UtilisateurFormComponent', 'selector': 'app-utilisateur-form'},{'name': 'UtilisateursComponent', 'selector': 'app-utilisateurs'}];
+    var DIRECTIVES = [{'name': 'QuillEditorDirective', 'selector': '[appQuillEditor]'},{'name': 'TrackByPropertyDirective', 'selector': '[ngFor][trackByProperty]'}];
+    var ACTUAL_COMPONENT = {'name': 'ReglagesComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ReglagesComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

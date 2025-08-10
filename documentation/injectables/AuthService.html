@@ -1,0 +1,1631 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >AuthService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/core/services/auth.service.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#currentUser" >currentUser</a>
+                            </li>
+                            <li>
+                                <a href="#isAuthenticated" >isAuthenticated</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#notificationPreferences" >notificationPreferences</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#users" >users</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#changePassword" >changePassword</a>
+                            </li>
+                            <li>
+                                <a href="#checkPasswordStrength" >checkPasswordStrength</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#checkStoredAuth" >checkStoredAuth</a>
+                            </li>
+                            <li>
+                                <a href="#getNotificationPreferences" >getNotificationPreferences</a>
+                            </li>
+                            <li>
+                                <a href="#getUserProfile" >getUserProfile</a>
+                            </li>
+                            <li>
+                                <a href="#hasRole" >hasRole</a>
+                            </li>
+                            <li>
+                                <a href="#login" >login</a>
+                            </li>
+                            <li>
+                                <a href="#logout" >logout</a>
+                            </li>
+                            <li>
+                                <a href="#register" >register</a>
+                            </li>
+                            <li>
+                                <a href="#updateNotificationPreferences" >updateNotificationPreferences</a>
+                            </li>
+                            <li>
+                                <a href="#updatePassword" >updatePassword</a>
+                            </li>
+                            <li>
+                                <a href="#updateUserProfile" >updateUserProfile</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/core/services/auth.service.ts:52</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="changePassword"></a>
+                    <span class="name">
+                        <span ><b>changePassword</b></span>
+                        <a href="#changePassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>changePassword(data: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="244"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:244</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Change le mot de passe de l&#39;utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;boolean&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkPasswordStrength"></a>
+                    <span class="name">
+                        <span ><b>checkPasswordStrength</b></span>
+                        <a href="#checkPasswordStrength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>checkPasswordStrength(password: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="173"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:173</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie la complexité du mot de passe</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>password</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>literal type</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkStoredAuth"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>checkStoredAuth</b></span>
+                        <a href="#checkStoredAuth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>checkStoredAuth()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="62"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si l&#39;utilisateur est stocké dans le localStorage</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getNotificationPreferences"></a>
+                    <span class="name">
+                        <span ><b>getNotificationPreferences</b></span>
+                        <a href="#getNotificationPreferences"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getNotificationPreferences()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="326"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:326</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les préférences de notification de l&#39;utilisateur</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;literal type&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getUserProfile"></a>
+                    <span class="name">
+                        <span ><b>getUserProfile</b></span>
+                        <a href="#getUserProfile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getUserProfile()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="297"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:297</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère le profil de l&#39;utilisateur courant</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/User.html" target="_self" >Observable&lt;User | null&gt;</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasRole"></a>
+                    <span class="name">
+                        <span ><b>hasRole</b></span>
+                        <a href="#hasRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>hasRole(role: "administrateur" | "client" | "agent")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="166"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:166</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si l&#39;utilisateur a un rôle spécifique</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>role</td>
+                                            <td>
+                                                        <code>&quot;administrateur&quot; | &quot;client&quot; | &quot;agent&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="login"></a>
+                    <span class="name">
+                        <span ><b>login</b></span>
+                        <a href="#login"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>login(username: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, password: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="74"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Authentifie un utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>username</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>password</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/User.html" target="_self" >Observable&lt;User&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logout"></a>
+                    <span class="name">
+                        <span ><b>logout</b></span>
+                        <a href="#logout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>logout()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="151"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:151</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Déconnecte l&#39;utilisateur</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="register"></a>
+                    <span class="name">
+                        <span ><b>register</b></span>
+                        <a href="#register"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>register(user: <a href="../interfaces/User.html" target="_self">User</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="115"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:115</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Enregistre un nouvel utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="../interfaces/User.html" target="_self" >User</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/User.html" target="_self" >Observable&lt;User&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateNotificationPreferences"></a>
+                    <span class="name">
+                        <span ><b>updateNotificationPreferences</b></span>
+                        <a href="#updateNotificationPreferences"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateNotificationPreferences(preferences: literal type)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="345"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:345</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour les préférences de notification de l&#39;utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>preferences</td>
+                                            <td>
+                                                        <code>literal type</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;boolean&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updatePassword"></a>
+                    <span class="name">
+                        <span ><b>updatePassword</b></span>
+                        <a href="#updatePassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updatePassword(currentPassword: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, newPassword: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="276"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:276</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour le mot de passe de l&#39;utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>currentPassword</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Mot de passe actuel</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>newPassword</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nouveau mot de passe</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;boolean&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateUserProfile"></a>
+                    <span class="name">
+                        <span ><b>updateUserProfile</b></span>
+                        <a href="#updateUserProfile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateUserProfile(userData: <a href="../interfaces/User.html" target="_self">Partial&lt;User&gt; | literal type</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="206"
+                                    class="link-to-prism">src/app/core/services/auth.service.ts:206</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour le profil de l&#39;utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userData</td>
+                                            <td>
+                                                            <code><a href="../interfaces/User.html" target="_self" >Partial&lt;User&gt; | literal type</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/User.html" target="_self" >Observable&lt;User&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUser"></a>
+                    <span class="name">
+                        <span ><b>currentUser</b></span>
+                        <a href="#currentUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;User | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/core/services/auth.service.ts:13</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAuthenticated"></a>
+                    <span class="name">
+                        <span ><b>isAuthenticated</b></span>
+                        <a href="#isAuthenticated"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;boolean&gt;(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/core/services/auth.service.ts:14</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notificationPreferences"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>notificationPreferences</b></span>
+                        <a href="#notificationPreferences"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Map&lt;number, { emailNotifications: boolean; pushNotifications: boolean; smsNotifications: boolean }&gt;(
+    // Initialisation avec des valeurs par défaut pour les utilisateurs existants
+    [
+      [1, { emailNotifications: true, pushNotifications: true, smsNotifications: false }],
+      [2, { emailNotifications: true, pushNotifications: false, smsNotifications: false }],
+      [3, { emailNotifications: true, pushNotifications: true, smsNotifications: true }],
+      [4, { emailNotifications: false, pushNotifications: true, smsNotifications: false }]
+    ]
+  )</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="313" class="link-to-prism">src/app/core/services/auth.service.ts:313</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Structure pour les préférences de notification</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/core/services/auth.service.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="users"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>users</b></span>
+                        <a href="#users"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/User.html" target="_self" >User[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    {
+      id: 1,
+      username: &#x27;admin&#x27;,
+      email: &#x27;admin@spoc.com&#x27;,
+      password: &#x27;Admin@123&#x27;,
+      role: &#x27;administrateur&#x27;,
+      nom: &#x27;Admin&#x27;,
+      prenom: &#x27;SPOC&#x27;,
+      departementId: null
+    },
+    {
+      id: 2,
+      username: &#x27;client&#x27;,
+      email: &#x27;client@example.com&#x27;,
+      password: &#x27;Client@123&#x27;,
+      role: &#x27;client&#x27;,
+      nom: &#x27;Client&#x27;,
+      prenom: &#x27;Test&#x27;,
+      departementId: 1
+    },
+    // Utilisateur responsable supprimé
+    {
+      id: 4,
+      username: &#x27;agent&#x27;,
+      email: &#x27;agent@spoc.com&#x27;,
+      password: &#x27;Agent@123&#x27;,
+      role: &#x27;agent&#x27;,
+      nom: &#x27;Agent&#x27;,
+      prenom: &#x27;Intervention&#x27;,
+      departementId: 3
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/core/services/auth.service.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject, signal } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { BehaviorSubject, Observable, of, throwError } from &#x27;rxjs&#x27;;
+import { delay, tap } from &#x27;rxjs/operators&#x27;;
+import { User } from &#x27;../models/user.model&#x27;;
+// Nous n&#x27;importons plus SecureNavigationService pour éviter la dépendance circulaire
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class AuthService {
+  // Utilisation des signals Angular 17 pour la réactivité
+  currentUser &#x3D; signal&lt;User | null&gt;(null);
+  isAuthenticated &#x3D; signal&lt;boolean&gt;(false);
+  
+  // Stockage temporaire des utilisateurs (en attendant un backend réel)
+  private users: User[] &#x3D; [
+    {
+      id: 1,
+      username: &#x27;admin&#x27;,
+      email: &#x27;admin@spoc.com&#x27;,
+      password: &#x27;Admin@123&#x27;,
+      role: &#x27;administrateur&#x27;,
+      nom: &#x27;Admin&#x27;,
+      prenom: &#x27;SPOC&#x27;,
+      departementId: null
+    },
+    {
+      id: 2,
+      username: &#x27;client&#x27;,
+      email: &#x27;client@example.com&#x27;,
+      password: &#x27;Client@123&#x27;,
+      role: &#x27;client&#x27;,
+      nom: &#x27;Client&#x27;,
+      prenom: &#x27;Test&#x27;,
+      departementId: 1
+    },
+    // Utilisateur responsable supprimé
+    {
+      id: 4,
+      username: &#x27;agent&#x27;,
+      email: &#x27;agent@spoc.com&#x27;,
+      password: &#x27;Agent@123&#x27;,
+      role: &#x27;agent&#x27;,
+      nom: &#x27;Agent&#x27;,
+      prenom: &#x27;Intervention&#x27;,
+      departementId: 3
+    }
+  ];
+
+  // Utilisation de inject() pour éviter les dépendances circulaires
+  private router &#x3D; inject(Router);
+
+  constructor() {
+    // Vérifie si l&#x27;utilisateur est déjà connecté
+    this.checkStoredAuth();
+  }
+
+  /**
+   * Vérifie si l&#x27;utilisateur est stocké dans le localStorage
+   */
+  private checkStoredAuth(): void {
+    const storedUser &#x3D; localStorage.getItem(&#x27;currentUser&#x27;);
+    if (storedUser) {
+      const user &#x3D; JSON.parse(storedUser);
+      this.currentUser.set(user);
+      this.isAuthenticated.set(true);
+    }
+  }
+
+  /**
+   * Authentifie un utilisateur
+   */
+  login(username: string, password: string): Observable&lt;User&gt; {
+    // Simulation d&#x27;une requête API
+    const user &#x3D; this.users.find(u &#x3D;&gt; 
+      (u.username &#x3D;&#x3D;&#x3D; username || u.email &#x3D;&#x3D;&#x3D; username) &amp;&amp; 
+      u.password &#x3D;&#x3D;&#x3D; password
+    );
+
+    if (user) {
+      return of(user).pipe(
+        delay(800),  // Simule une latence réseau
+        tap(user &#x3D;&gt; {
+          // Retire le mot de passe avant de stocker
+          const secureUser &#x3D; { ...user };
+          delete secureUser.password;
+          
+          // Met à jour les signals
+          this.currentUser.set(secureUser);
+          this.isAuthenticated.set(true);
+          
+          // Stocke l&#x27;utilisateur dans le localStorage
+          localStorage.setItem(&#x27;currentUser&#x27;, JSON.stringify(secureUser));
+          
+          // Navigation vers le dashboard en fonction du rôle
+          const roleRouteMap: Record&lt;string, string&gt; &#x3D; {
+            &#x27;administrateur&#x27;: &#x27;/admin&#x27;,
+            &#x27;client&#x27;: &#x27;/client&#x27;,
+            &#x27;agent&#x27;: &#x27;/agent&#x27;,
+            // Route responsable supprimée
+          };
+          const targetRoute &#x3D; roleRouteMap[user.role] || &#x27;/auth/login&#x27;;
+          this.router.navigate([targetRoute]);
+        })
+      );
+    } else {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Identifiants invalides&#x27;));
+    }
+  }
+
+  /**
+   * Enregistre un nouvel utilisateur
+   */
+  register(user: User): Observable&lt;User&gt; {
+    // Vérifie si l&#x27;utilisateur existe déjà
+    const existingUser &#x3D; this.users.find(
+      u &#x3D;&gt; u.username &#x3D;&#x3D;&#x3D; user.username || u.email &#x3D;&#x3D;&#x3D; user.email
+    );
+
+    if (existingUser) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Cet utilisateur existe déjà&#x27;));
+    }
+
+    // Définir le rôle strictement typé
+    const role: &#x27;administrateur&#x27; | &#x27;client&#x27; | &#x27;agent&#x27; &#x3D; &#x27;client&#x27;;
+    
+    // Ajoute l&#x27;utilisateur (simulation)
+    const newUser: User &#x3D; {
+      ...user,
+      id: this.users.length + 1,
+      role // Par défaut, les nouveaux utilisateurs sont des clients
+    };
+    
+    this.users.push(newUser);
+
+    return of(newUser).pipe(
+      delay(800),  // Simule une latence réseau
+      tap(() &#x3D;&gt; {
+        // Connecte automatiquement le nouvel utilisateur
+        if (newUser.password) {
+          this.login(newUser.username, newUser.password);
+        }
+      })
+    );
+  }
+
+  /**
+   * Déconnecte l&#x27;utilisateur
+   */
+  logout(): void {
+    // Réinitialise les signals
+    this.currentUser.set(null);
+    this.isAuthenticated.set(false);
+    
+    // Supprime l&#x27;utilisateur du localStorage
+    localStorage.removeItem(&#x27;currentUser&#x27;);
+    
+    // Redirige vers la page de connexion avec le service de navigation sécurisée
+    this.router.navigate([&#x27;/auth/login&#x27;]);
+  }
+
+  /**
+   * Vérifie si l&#x27;utilisateur a un rôle spécifique
+   */
+  hasRole(role: &#x27;administrateur&#x27; | &#x27;client&#x27; | &#x27;agent&#x27;): boolean {
+    return this.currentUser() ? this.currentUser()!.role &#x3D;&#x3D;&#x3D; role : false;
+  }
+
+  /**
+   * Vérifie la complexité du mot de passe
+   */
+  checkPasswordStrength(password: string): { valid: boolean; message: string } {
+    const minLength &#x3D; 8;
+    const hasUppercase &#x3D; /[A-Z]/.test(password);
+    const hasLowercase &#x3D; /[a-z]/.test(password);
+    const hasNumbers &#x3D; /\d/.test(password);
+    const hasSpecialChars &#x3D; /[!@#$%^&amp;*()_+\-&#x3D;\[\]{};&#x27;:&quot;\\\/|,.&lt;&gt;?]/.test(password);
+    
+    if (password.length &lt; minLength) {
+      return { valid: false, message: &#x60;Le mot de passe doit contenir au moins ${minLength} caractères&#x60; };
+    }
+    
+    if (!hasUppercase) {
+      return { valid: false, message: &#x27;Le mot de passe doit contenir au moins une majuscule&#x27; };
+    }
+    
+    if (!hasLowercase) {
+      return { valid: false, message: &#x27;Le mot de passe doit contenir au moins une minuscule&#x27; };
+    }
+    
+    if (!hasNumbers) {
+      return { valid: false, message: &#x27;Le mot de passe doit contenir au moins un chiffre&#x27; };
+    }
+    
+    if (!hasSpecialChars) {
+      return { valid: false, message: &#x27;Le mot de passe doit contenir au moins un caractère spécial&#x27; };
+    }
+    
+    return { valid: true, message: &#x27;Mot de passe fort&#x27; };
+  }
+
+  /**
+   * Met à jour le profil de l&#x27;utilisateur
+   */
+  updateUserProfile(userData: Partial&lt;User&gt; | { prenom: string; nom: string; email: string; telephone?: string }): Observable&lt;User&gt; {
+    // Vérifie si l&#x27;utilisateur est connecté
+    const currentUser &#x3D; this.currentUser();
+    if (!currentUser) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Utilisateur non connecté&#x27;));
+    }
+
+    // Met à jour les données utilisateur (simulation)
+    const updatedUser: User &#x3D; {
+      ...currentUser,
+      ...userData
+    };
+
+    // Trouve l&#x27;index de l&#x27;utilisateur dans notre tableau mock
+    const userIndex &#x3D; this.users.findIndex(u &#x3D;&gt; u.id &#x3D;&#x3D;&#x3D; currentUser.id);
+    if (userIndex !&#x3D;&#x3D; -1) {
+      this.users[userIndex] &#x3D; {
+        ...this.users[userIndex],
+        ...userData
+      };
+    }
+
+    // Simule une latence réseau
+    return of(updatedUser).pipe(
+      delay(800),
+      tap(user &#x3D;&gt; {
+        // Met à jour le signal currentUser
+        this.currentUser.set(user);
+        
+        // Met à jour le stockage local
+        localStorage.setItem(&#x27;currentUser&#x27;, JSON.stringify(user));
+      })
+    );
+  }
+
+  /**
+   * Change le mot de passe de l&#x27;utilisateur
+   */
+  changePassword(data: { currentPassword: string; newPassword: string }): Observable&lt;boolean&gt; {
+    // Vérifie si l&#x27;utilisateur est connecté
+    const currentUser &#x3D; this.currentUser();
+    if (!currentUser) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Utilisateur non connecté&#x27;));
+    }
+
+    // Trouve l&#x27;utilisateur complet (avec mot de passe) dans le tableau mock
+    const user &#x3D; this.users.find(u &#x3D;&gt; u.id &#x3D;&#x3D;&#x3D; currentUser.id);
+    if (!user) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Utilisateur non trouvé&#x27;));
+    }
+
+    // Vérifie l&#x27;ancien mot de passe
+    if (user.password !&#x3D;&#x3D; data.currentPassword) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Mot de passe actuel incorrect&#x27;));
+    }
+
+    // Change le mot de passe
+    user.password &#x3D; data.newPassword;
+
+    // Simule une latence réseau
+    return of(true).pipe(
+      delay(800)
+    );
+  }
+
+  /**
+   * Met à jour le mot de passe de l&#x27;utilisateur
+   * @param currentPassword Mot de passe actuel
+   * @param newPassword Nouveau mot de passe
+   */
+  updatePassword(currentPassword: string, newPassword: string): Observable&lt;boolean&gt; {
+    const user &#x3D; this.currentUser();
+    if (!user) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Utilisateur non connecté&#x27;));
+    }
+    
+    // Vérification du mot de passe actuel
+    // Dans une implémentation réelle, nous enverrions le mot de passe au serveur pour vérification
+    if (currentPassword !&#x3D;&#x3D; &#x27;password123&#x27;) { // Simulation de vérification
+      return throwError(() &#x3D;&gt; new Error(&#x27;Le mot de passe actuel est incorrect&#x27;));
+    }
+    
+    // Dans une implémentation réelle, nous enverrions le nouveau mot de passe au serveur
+    return of(true).pipe(
+      delay(1000)
+    );
+  }
+  
+  /**
+   * Récupère le profil de l&#x27;utilisateur courant
+   */
+  getUserProfile(): Observable&lt;User | null&gt; {
+    const currentUser &#x3D; this.currentUser();
+    if (!currentUser) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Utilisateur non connecté&#x27;));
+    }
+    
+    // Ici nous simulons une requête API en retournant l&#x27;utilisateur actuel
+    // Dans une implémentation réelle, nous ferions une requête au serveur
+    return of(currentUser).pipe(
+      delay(500)
+    );
+  }
+
+  /**
+   * Structure pour les préférences de notification
+   */
+  private notificationPreferences &#x3D; new Map&lt;number, { emailNotifications: boolean; pushNotifications: boolean; smsNotifications: boolean }&gt;(
+    // Initialisation avec des valeurs par défaut pour les utilisateurs existants
+    [
+      [1, { emailNotifications: true, pushNotifications: true, smsNotifications: false }],
+      [2, { emailNotifications: true, pushNotifications: false, smsNotifications: false }],
+      [3, { emailNotifications: true, pushNotifications: true, smsNotifications: true }],
+      [4, { emailNotifications: false, pushNotifications: true, smsNotifications: false }]
+    ]
+  );
+
+  /**
+   * Récupère les préférences de notification de l&#x27;utilisateur
+   */
+  getNotificationPreferences(): Observable&lt;{ emailNotifications: boolean; pushNotifications: boolean; smsNotifications: boolean }&gt; {
+    const currentUser &#x3D; this.currentUser();
+    if (!currentUser) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Utilisateur non connecté&#x27;));
+    }
+    
+    // Récupère les préférences ou utilise des valeurs par défaut
+    const preferences &#x3D; this.notificationPreferences.get(currentUser.id) || 
+      { emailNotifications: true, pushNotifications: false, smsNotifications: false };
+    
+    // Simule une latence réseau
+    return of(preferences).pipe(
+      delay(500)
+    );
+  }
+
+  /**
+   * Met à jour les préférences de notification de l&#x27;utilisateur
+   */
+  updateNotificationPreferences(preferences: { 
+    emailNotifications: boolean; 
+    pushNotifications: boolean; 
+    smsNotifications: boolean 
+  }): Observable&lt;boolean&gt; {
+    const currentUser &#x3D; this.currentUser();
+    if (!currentUser) {
+      return throwError(() &#x3D;&gt; new Error(&#x27;Utilisateur non connecté&#x27;));
+    }
+    
+    // Met à jour les préférences
+    this.notificationPreferences.set(currentUser.id, { ...preferences });
+    
+    // Simule une latence réseau
+    return of(true).pipe(
+      delay(800)
+    );
+  }
+  
+
+  
+
+  
+
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'AuthService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

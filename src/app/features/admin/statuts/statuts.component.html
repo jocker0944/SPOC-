@@ -1,0 +1,47 @@
+<div class="statuts-container">
+  <!-- En-tête -->
+  <div class="header">
+    <div class="header-title">
+      <h1>Gestion des statuts</h1>
+      <div class="title-underline"></div>
+    </div>
+  </div>
+  
+  <!-- Liste des statuts -->
+  <app-statut-list 
+    *ngIf="statuts().length > 0"
+    [statuts]="statuts()"
+    (deleteStatut)="onDeleteStatut($event)"
+    (moveStatut)="onMoveStatut($event)">
+  </app-statut-list>
+
+  <!-- Message vide -->
+  <div *ngIf="!loading() && statuts().length === 0 && !error()" class="empty-message">
+    <mat-icon>notifications_none</mat-icon>
+    <h3>Aucun statut disponible</h3>
+    <p>Créez votre premier statut pour définir le workflow de vos tickets.</p>
+    <button mat-raised-button color="primary" routerLink="/admin/statuts/new">
+      <mat-icon>add</mat-icon> Créer un statut
+    </button>
+  </div>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="loading()" class="loading-message">
+    <div class="loading-indicator">
+      <mat-icon class="loading-icon">hourglass_top</mat-icon>
+      <p>Chargement des statuts en cours...</p>
+    </div>
+  </div>
+  
+  <!-- Message d'erreur -->
+  <div *ngIf="error()" class="error-message">
+    <mat-icon>error_outline</mat-icon>
+    <h3>Erreur</h3>
+    <p>{{ error() }}</p>
+    <button mat-raised-button color="warn" (click)="loadStatuts()">
+      <mat-icon>refresh</mat-icon> Réessayer
+    </button>
+  </div>
+  
+  <!-- Nous n'avons plus besoin du dialogue car nous utilisons maintenant des pages dédiées -->
+</div>

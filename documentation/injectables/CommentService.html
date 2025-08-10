@@ -1,0 +1,2123 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >CommentService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/core/services/comment.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service de gestion des commentaires avec actualisation automatique
+Permet le partage d&#39;état entre différents utilisateurs/instances</p>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#commentSubjects" >commentSubjects</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#destroy$" >destroy$</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#realTimeService" >realTimeService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#simulatedComments" >simulatedComments</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addComment" >addComment</a>
+                            </li>
+                            <li>
+                                <a href="#deleteComment" >deleteComment</a>
+                            </li>
+                            <li>
+                                <a href="#getCommentsByTicketId" >getCommentsByTicketId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#handleRemoteCommentCreate" >handleRemoteCommentCreate</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#handleRemoteCommentDelete" >handleRemoteCommentDelete</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#handleRemoteCommentUpdate" >handleRemoteCommentUpdate</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadComments" >loadComments</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#refreshComments" >refreshComments</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#simulatePeriodicUpdates" >simulatePeriodicUpdates</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="320" class="link-to-prism">src/app/core/services/comment.service.ts:320</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addComment"></a>
+                    <span class="name">
+                        <span ><b>addComment</b></span>
+                        <a href="#addComment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addComment(comment: <a href="../interfaces/Commentaire.html" target="_self">Omit&lt;Commentaire | id&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="388"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:388</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ajoute un nouveau commentaire</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>comment</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Commentaire.html" target="_self" >Omit&lt;Commentaire | id&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le commentaire à ajouter</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Commentaire.html" target="_self" >Observable&lt;Commentaire&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Observable émettant le commentaire ajouté</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteComment"></a>
+                    <span class="name">
+                        <span ><b>deleteComment</b></span>
+                        <a href="#deleteComment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteComment(commentId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, ticketId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="440"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:440</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime un commentaire</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>commentId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du commentaire à supprimer</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>ticketId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du ticket associé</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Observable confirmant la suppression</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCommentsByTicketId"></a>
+                    <span class="name">
+                        <span ><b>getCommentsByTicketId</b></span>
+                        <a href="#getCommentsByTicketId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getCommentsByTicketId(ticketId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="365"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:365</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère le flux observable des commentaires pour un ticket spécifique</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ticketId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du ticket</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Commentaire.html" target="_self" >Observable&lt;Commentaire[]&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Observable émettant les commentaires à chaque changement</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleRemoteCommentCreate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>handleRemoteCommentCreate</b></span>
+                        <a href="#handleRemoteCommentCreate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>handleRemoteCommentCreate(comment: <a href="../interfaces/Commentaire.html" target="_self">Commentaire</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="502"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:502</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère la création d&#39;un commentaire provenant d&#39;un autre utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>comment</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Commentaire.html" target="_self" >Commentaire</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le commentaire reçu</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleRemoteCommentDelete"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>handleRemoteCommentDelete</b></span>
+                        <a href="#handleRemoteCommentDelete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>handleRemoteCommentDelete(comment: <a href="../interfaces/Commentaire.html" target="_self">Commentaire</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="561"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:561</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère la suppression d&#39;un commentaire provenant d&#39;un autre utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>comment</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Commentaire.html" target="_self" >Commentaire</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le commentaire supprimé</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleRemoteCommentUpdate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>handleRemoteCommentUpdate</b></span>
+                        <a href="#handleRemoteCommentUpdate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>handleRemoteCommentUpdate(comment: <a href="../interfaces/Commentaire.html" target="_self">Commentaire</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="533"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:533</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère la mise à jour d&#39;un commentaire provenant d&#39;un autre utilisateur</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>comment</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Commentaire.html" target="_self" >Commentaire</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le commentaire mis à jour</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadComments"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadComments</b></span>
+                        <a href="#loadComments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadComments(ticketId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="482"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:482</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les commentaires depuis l&#39;API (simulé)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ticketId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du ticket</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="351"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:351</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshComments"></a>
+                    <span class="name">
+                        <span ><b>refreshComments</b></span>
+                        <a href="#refreshComments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>refreshComments(ticketId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="474"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:474</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Force le rechargement des commentaires pour un ticket</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ticketId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du ticket</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="simulatePeriodicUpdates"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>simulatePeriodicUpdates</b></span>
+                        <a href="#simulatePeriodicUpdates"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>simulatePeriodicUpdates()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="587"
+                                    class="link-to-prism">src/app/core/services/comment.service.ts:587</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Simule des mises à jour périodiques des commentaires
+Uniquement pour la démonstration</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/core/services/comment.service.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="commentSubjects"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>commentSubjects</b></span>
+                        <a href="#commentSubjects"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Map&lt;number, BehaviorSubject&lt;Commentaire[]&gt;&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/core/services/comment.service.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="destroy$"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>destroy$</b></span>
+                        <a href="#destroy$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subject&lt;void&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/core/services/comment.service.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="realTimeService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>realTimeService</b></span>
+                        <a href="#realTimeService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(RealTimeService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/core/services/comment.service.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="simulatedComments"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>simulatedComments</b></span>
+                        <a href="#simulatedComments"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    // Ticket #1
+    1: [
+      {
+        id: 101,
+        ticketId: 1,
+        contenu: &quot;J&#x27;ai reçu l&#x27;assignation de ce ticket. Je vais commencer par analyser le problème de connexion fibre optique. Pouvez-vous me confirmer les détails techniques du client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 102,
+        ticketId: 1,
+        contenu: &quot;Bonjour Martin, merci pour votre prise en charge. Le client signale des coupures intermittentes depuis hier soir. Il s&#x27;agit d&#x27;une connexion fibre 1Gb/s. Pouvez-vous effectuer un diagnostic à distance ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 103,
+        ticketId: 1,
+        contenu: &quot;Diagnostic effectué. Je détecte des pertes de signal sur la ligne. Le problème semble venir du boîtier ONT. Je vais programmer une intervention sur site pour demain matin. Faut-il prévenir le client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T10:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 104,
+        ticketId: 1,
+        contenu: &quot;Parfait, merci pour le diagnostic rapide. Oui, contactez le client pour planifier l&#x27;intervention. Préférez un créneau matinal si possible. Tenez-moi informé de l&#x27;évolution.&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T11:00:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      }
+    ],
+    // Ticket #2
+    2: [
+      {
+        id: 201,
+        ticketId: 2,
+        contenu: &quot;Martin, j&#x27;ai besoin de votre expertise pour cette demande d&#x27;installation fibre. Le client souhaite une installation rapide. Pouvez-vous évaluer la faisabilité technique ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T14:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 202,
+        ticketId: 2,
+        contenu: &quot;Bonjour, j&#x27;ai consulté le dossier technique. L&#x27;adresse est éligible et le raccordement est possible. Je peux programmer l&#x27;installation pour demain après-midi. Faut-il contacter le client pour confirmer sa disponibilité ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T15:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 203,
+        ticketId: 2,
+        contenu: &quot;Excellent ! Oui, contactez le client pour confirmer le créneau de demain après-midi. Préparez également le matériel nécessaire. Merci pour votre réactivité sur ce dossier prioritaire.&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T15:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 204,
+        ticketId: 2,
+        contenu: &quot;Parfait, j&#x27;ai contacté le client qui confirme sa disponibilité pour demain 14h-17h. J&#x27;ai préparé le kit d&#x27;installation et vérifié l&#x27;outillage. L&#x27;intervention est planifiée et confirmée.&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T16:20:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ],
+    // Ticket #3
+    3: [
+      {
+        id: 301,
+        ticketId: 3,
+        contenu: &quot;Martin, nous avons une réclamation débit sur ce ticket. Le client signale des performances très en dessous de son abonnement 1Gb/s. Pouvez-vous effectuer une analyse complète de la ligne ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T10:15:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 302,
+        ticketId: 3,
+        contenu: &quot;Bonjour, j&#x27;ai lancé les tests de débit depuis notre plateforme. Je constate effectivement des valeurs anormalement basses : seulement 150 Mb/s en download. Je vais analyser la qualité du signal optique.&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T10:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 303,
+        ticketId: 3,
+        contenu: &quot;Merci pour ces premiers éléments. 150 Mb/s pour un abonnement 1Gb/s, c&#x27;est effectivement problématique. Que révèle l&#x27;analyse du signal optique ? Y a-t-il des pertes importantes ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T11:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 304,
+        ticketId: 3,
+        contenu: &quot;L&#x27;analyse révèle des pertes optiques de -28 dBm, ce qui est limite. Je soupçonne un problème sur la jarretière optique ou le connecteur. Je vais programmer une intervention pour vérifier et remplacer si nécessaire.&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T12:00:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 305,
+        ticketId: 3,
+        contenu: &quot;Parfait diagnostic ! Programmez l&#x27;intervention dès que possible. C&#x27;est un client professionnel, la résolution est prioritaire. Tenez-moi informé de l&#x27;évolution après l&#x27;intervention.&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T12:15:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      }
+    ],
+    // Ticket #5
+    5: [
+      {
+        id: 501,
+        ticketId: 5,
+        contenu: &quot;Bonjour Martin, j&#x27;ai assigné ce ticket de box défectueuse à votre équipe. Le client signale que sa box ne s&#x27;allume plus depuis ce matin. Pouvez-vous effectuer un diagnostic ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T08:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 502,
+        ticketId: 5,
+        contenu: &quot;Bonjour, j&#x27;ai bien reçu l&#x27;assignation. Je vais commencer par vérifier l&#x27;état de la box à distance. Avez-vous des informations sur le modèle de la box et la date de dernière utilisation ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T08:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 503,
+        ticketId: 5,
+        contenu: &quot;Il s&#x27;agit d&#x27;une Livebox 6 installée il y a 6 mois. Le client indique qu&#x27;elle fonctionnait parfaitement hier soir. Aucune coupure de courant signalée dans le secteur.&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:00:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 504,
+        ticketId: 5,
+        contenu: &quot;Merci pour les détails. J&#x27;ai effectué un test de connectivité - la box n&#x27;est plus visible sur le réseau. Cela confirme un problème matériel. Je vais programmer un échange de box. Faut-il prévoir un rendez-vous avec le client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:20:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 505,
+        ticketId: 5,
+        contenu: &quot;Parfait pour le diagnostic. Oui, contactez le client pour planifier l&#x27;échange. Proposez-lui un créneau cet après-midi si possible, c&#x27;est prioritaire. Merci pour votre réactivité Martin !&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:35:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      }
+    ],
+    // Ticket #4
+    4: [
+      {
+        id: 401,
+        ticketId: 4,
+        contenu: &quot;Martin, j&#x27;ai une demande d&#x27;information sur nos offres fibre. Le client semble intéressé par une souscription. Pouvez-vous préparer une proposition commerciale adaptée ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T09:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 402,
+        ticketId: 4,
+        contenu: &quot;Bonjour, j&#x27;ai analysé le profil du client. Je vais préparer une offre personnalisée avec nos forfaits fibre 500Mb/s et 1Gb/s. Faut-il inclure les options TV et téléphonie ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T10:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 403,
+        ticketId: 4,
+        contenu: &quot;Oui, proposez un package complet. Le client est une entreprise, mettez l&#x27;accent sur la fiabilité et le support professionnel. Ajoutez aussi nos options de maintenance prioritaire.&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T10:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 404,
+        ticketId: 4,
+        contenu: &quot;Parfait ! J&#x27;ai préparé trois offres : Essentiel (500Mb/s), Performance (1Gb/s) et Premium (1Gb/s + options). J&#x27;ai mis l&#x27;accent sur notre SLA professionnel et support 24/7. Dois-je contacter le client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T11:30:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ],
+    // Ticket #6
+    6: [
+      {
+        id: 601,
+        ticketId: 6,
+        contenu: &quot;Martin, nous avons une demande d&#x27;aide pour la configuration email professionnel. Le client a besoin d&#x27;assistance technique. Pouvez-vous le guider dans la configuration ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T14:20:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 602,
+        ticketId: 6,
+        contenu: &quot;Bonjour, j&#x27;ai contacté le client et effectué la configuration à distance. J&#x27;ai paramétré Outlook avec les serveurs IMAP/SMTP. Les tests d&#x27;envoi/réception sont concluants. Configuration terminée !&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T15:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 603,
+        ticketId: 6,
+        contenu: &quot;Excellent travail Martin ! Très efficace comme d&#x27;habitude. Le client est-il satisfait de la configuration ? Faut-il prévoir un suivi ou peut-on clôturer le ticket ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T16:00:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 604,
+        ticketId: 6,
+        contenu: &quot;Le client est très satisfait ! J&#x27;ai également créé un guide de configuration qu&#x27;il pourra utiliser pour ses futurs collaborateurs. Ticket résolu, vous pouvez le clôturer.&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T16:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ],
+    // Ticket #7
+    7: [
+      {
+        id: 701,
+        ticketId: 7,
+        contenu: &quot;Martin, problème de réception TV signalé par un client. Certaines chaînes ne sont plus disponibles depuis hier. Pouvez-vous vérifier la configuration du décodeur ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T08:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 702,
+        ticketId: 7,
+        contenu: &quot;Bonjour, j&#x27;ai vérifié la configuration. Il s&#x27;agit d&#x27;une mise à jour des fréquences diffusée hier soir. Je vais guider le client pour effectuer une recherche automatique des chaînes.&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T09:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 703,
+        ticketId: 7,
+        contenu: &quot;Ah, les fameuses mises à jour de fréquences ! Merci pour le diagnostic rapide. Le client a-t-il réussi la recherche automatique ? Toutes les chaînes sont-elles revenues ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T09:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 704,
+        ticketId: 7,
+        contenu: &quot;Oui, parfait ! La recherche automatique a trouvé toutes les chaînes. J&#x27;ai également expliqué au client comment effectuer cette manipulation en cas de besoin futur. Problème résolu !&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T10:00:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ]
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/core/services/comment.service.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, OnDestroy, inject } from &#x27;@angular/core&#x27;;
+import { BehaviorSubject, Observable, Subject, of } from &#x27;rxjs&#x27;;
+import { delay, map, takeUntil, tap } from &#x27;rxjs/operators&#x27;;
+import { Commentaire } from &#x27;../models/ticket.model&#x27;;
+import { AuthService } from &#x27;./auth.service&#x27;;
+import { RealTimeService } from &#x27;./real-time.service&#x27;;
+
+/**
+ * Service de gestion des commentaires avec actualisation automatique
+ * Permet le partage d&#x27;état entre différents utilisateurs/instances
+ */
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class CommentService implements OnDestroy {
+  private destroy$ &#x3D; new Subject&lt;void&gt;();
+  
+  // Map des sujets de commentaires par ID de ticket
+  private commentSubjects &#x3D; new Map&lt;number, BehaviorSubject&lt;Commentaire[]&gt;&gt;();
+  
+  // Service d&#x27;authentification pour obtenir l&#x27;utilisateur connecté
+  private authService &#x3D; inject(AuthService);
+  
+  // Service de synchronisation en temps réel
+  private realTimeService &#x3D; inject(RealTimeService);
+  
+  // Commentaires simulés pour le démo
+  private simulatedComments: { [key: number]: Commentaire[] } &#x3D; {
+    // Ticket #1
+    1: [
+      {
+        id: 101,
+        ticketId: 1,
+        contenu: &quot;J&#x27;ai reçu l&#x27;assignation de ce ticket. Je vais commencer par analyser le problème de connexion fibre optique. Pouvez-vous me confirmer les détails techniques du client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 102,
+        ticketId: 1,
+        contenu: &quot;Bonjour Martin, merci pour votre prise en charge. Le client signale des coupures intermittentes depuis hier soir. Il s&#x27;agit d&#x27;une connexion fibre 1Gb/s. Pouvez-vous effectuer un diagnostic à distance ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 103,
+        ticketId: 1,
+        contenu: &quot;Diagnostic effectué. Je détecte des pertes de signal sur la ligne. Le problème semble venir du boîtier ONT. Je vais programmer une intervention sur site pour demain matin. Faut-il prévenir le client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T10:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 104,
+        ticketId: 1,
+        contenu: &quot;Parfait, merci pour le diagnostic rapide. Oui, contactez le client pour planifier l&#x27;intervention. Préférez un créneau matinal si possible. Tenez-moi informé de l&#x27;évolution.&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T11:00:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      }
+    ],
+    // Ticket #2
+    2: [
+      {
+        id: 201,
+        ticketId: 2,
+        contenu: &quot;Martin, j&#x27;ai besoin de votre expertise pour cette demande d&#x27;installation fibre. Le client souhaite une installation rapide. Pouvez-vous évaluer la faisabilité technique ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T14:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 202,
+        ticketId: 2,
+        contenu: &quot;Bonjour, j&#x27;ai consulté le dossier technique. L&#x27;adresse est éligible et le raccordement est possible. Je peux programmer l&#x27;installation pour demain après-midi. Faut-il contacter le client pour confirmer sa disponibilité ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T15:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 203,
+        ticketId: 2,
+        contenu: &quot;Excellent ! Oui, contactez le client pour confirmer le créneau de demain après-midi. Préparez également le matériel nécessaire. Merci pour votre réactivité sur ce dossier prioritaire.&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T15:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 204,
+        ticketId: 2,
+        contenu: &quot;Parfait, j&#x27;ai contacté le client qui confirme sa disponibilité pour demain 14h-17h. J&#x27;ai préparé le kit d&#x27;installation et vérifié l&#x27;outillage. L&#x27;intervention est planifiée et confirmée.&quot;,
+        dateCreation: new Date(&#x27;2025-08-07T16:20:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ],
+    // Ticket #3
+    3: [
+      {
+        id: 301,
+        ticketId: 3,
+        contenu: &quot;Martin, nous avons une réclamation débit sur ce ticket. Le client signale des performances très en dessous de son abonnement 1Gb/s. Pouvez-vous effectuer une analyse complète de la ligne ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T10:15:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 302,
+        ticketId: 3,
+        contenu: &quot;Bonjour, j&#x27;ai lancé les tests de débit depuis notre plateforme. Je constate effectivement des valeurs anormalement basses : seulement 150 Mb/s en download. Je vais analyser la qualité du signal optique.&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T10:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 303,
+        ticketId: 3,
+        contenu: &quot;Merci pour ces premiers éléments. 150 Mb/s pour un abonnement 1Gb/s, c&#x27;est effectivement problématique. Que révèle l&#x27;analyse du signal optique ? Y a-t-il des pertes importantes ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T11:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 304,
+        ticketId: 3,
+        contenu: &quot;L&#x27;analyse révèle des pertes optiques de -28 dBm, ce qui est limite. Je soupçonne un problème sur la jarretière optique ou le connecteur. Je vais programmer une intervention pour vérifier et remplacer si nécessaire.&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T12:00:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 305,
+        ticketId: 3,
+        contenu: &quot;Parfait diagnostic ! Programmez l&#x27;intervention dès que possible. C&#x27;est un client professionnel, la résolution est prioritaire. Tenez-moi informé de l&#x27;évolution après l&#x27;intervention.&quot;,
+        dateCreation: new Date(&#x27;2025-08-06T12:15:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      }
+    ],
+    // Ticket #5
+    5: [
+      {
+        id: 501,
+        ticketId: 5,
+        contenu: &quot;Bonjour Martin, j&#x27;ai assigné ce ticket de box défectueuse à votre équipe. Le client signale que sa box ne s&#x27;allume plus depuis ce matin. Pouvez-vous effectuer un diagnostic ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T08:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 502,
+        ticketId: 5,
+        contenu: &quot;Bonjour, j&#x27;ai bien reçu l&#x27;assignation. Je vais commencer par vérifier l&#x27;état de la box à distance. Avez-vous des informations sur le modèle de la box et la date de dernière utilisation ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T08:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 503,
+        ticketId: 5,
+        contenu: &quot;Il s&#x27;agit d&#x27;une Livebox 6 installée il y a 6 mois. Le client indique qu&#x27;elle fonctionnait parfaitement hier soir. Aucune coupure de courant signalée dans le secteur.&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:00:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 504,
+        ticketId: 5,
+        contenu: &quot;Merci pour les détails. J&#x27;ai effectué un test de connectivité - la box n&#x27;est plus visible sur le réseau. Cela confirme un problème matériel. Je vais programmer un échange de box. Faut-il prévoir un rendez-vous avec le client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:20:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 505,
+        ticketId: 5,
+        contenu: &quot;Parfait pour le diagnostic. Oui, contactez le client pour planifier l&#x27;échange. Proposez-lui un créneau cet après-midi si possible, c&#x27;est prioritaire. Merci pour votre réactivité Martin !&quot;,
+        dateCreation: new Date(&#x27;2025-08-08T09:35:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      }
+    ],
+    // Ticket #4
+    4: [
+      {
+        id: 401,
+        ticketId: 4,
+        contenu: &quot;Martin, j&#x27;ai une demande d&#x27;information sur nos offres fibre. Le client semble intéressé par une souscription. Pouvez-vous préparer une proposition commerciale adaptée ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T09:30:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 402,
+        ticketId: 4,
+        contenu: &quot;Bonjour, j&#x27;ai analysé le profil du client. Je vais préparer une offre personnalisée avec nos forfaits fibre 500Mb/s et 1Gb/s. Faut-il inclure les options TV et téléphonie ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T10:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 403,
+        ticketId: 4,
+        contenu: &quot;Oui, proposez un package complet. Le client est une entreprise, mettez l&#x27;accent sur la fiabilité et le support professionnel. Ajoutez aussi nos options de maintenance prioritaire.&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T10:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 404,
+        ticketId: 4,
+        contenu: &quot;Parfait ! J&#x27;ai préparé trois offres : Essentiel (500Mb/s), Performance (1Gb/s) et Premium (1Gb/s + options). J&#x27;ai mis l&#x27;accent sur notre SLA professionnel et support 24/7. Dois-je contacter le client ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-05T11:30:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ],
+    // Ticket #6
+    6: [
+      {
+        id: 601,
+        ticketId: 6,
+        contenu: &quot;Martin, nous avons une demande d&#x27;aide pour la configuration email professionnel. Le client a besoin d&#x27;assistance technique. Pouvez-vous le guider dans la configuration ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T14:20:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 602,
+        ticketId: 6,
+        contenu: &quot;Bonjour, j&#x27;ai contacté le client et effectué la configuration à distance. J&#x27;ai paramétré Outlook avec les serveurs IMAP/SMTP. Les tests d&#x27;envoi/réception sont concluants. Configuration terminée !&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T15:45:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 603,
+        ticketId: 6,
+        contenu: &quot;Excellent travail Martin ! Très efficace comme d&#x27;habitude. Le client est-il satisfait de la configuration ? Faut-il prévoir un suivi ou peut-on clôturer le ticket ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T16:00:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 604,
+        ticketId: 6,
+        contenu: &quot;Le client est très satisfait ! J&#x27;ai également créé un guide de configuration qu&#x27;il pourra utiliser pour ses futurs collaborateurs. Ticket résolu, vous pouvez le clôturer.&quot;,
+        dateCreation: new Date(&#x27;2025-08-04T16:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ],
+    // Ticket #7
+    7: [
+      {
+        id: 701,
+        ticketId: 7,
+        contenu: &quot;Martin, problème de réception TV signalé par un client. Certaines chaînes ne sont plus disponibles depuis hier. Pouvez-vous vérifier la configuration du décodeur ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T08:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 702,
+        ticketId: 7,
+        contenu: &quot;Bonjour, j&#x27;ai vérifié la configuration. Il s&#x27;agit d&#x27;une mise à jour des fréquences diffusée hier soir. Je vais guider le client pour effectuer une recherche automatique des chaînes.&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T09:15:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      },
+      {
+        id: 703,
+        ticketId: 7,
+        contenu: &quot;Ah, les fameuses mises à jour de fréquences ! Merci pour le diagnostic rapide. Le client a-t-il réussi la recherche automatique ? Toutes les chaînes sont-elles revenues ?&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T09:45:00&#x27;),
+        utilisateurId: 1, // Administrateur
+        utilisateurNom: &quot;Admin SPOC&quot;,
+        utilisateurRole: &quot;administrateur&quot;
+      },
+      {
+        id: 704,
+        ticketId: 7,
+        contenu: &quot;Oui, parfait ! La recherche automatique a trouvé toutes les chaînes. J&#x27;ai également expliqué au client comment effectuer cette manipulation en cas de besoin futur. Problème résolu !&quot;,
+        dateCreation: new Date(&#x27;2025-08-03T10:00:00&#x27;),
+        utilisateurId: 3, // Martin (agent assigné)
+        utilisateurNom: &quot;Martin&quot;,
+        utilisateurRole: &quot;agent&quot;
+      }
+    ]
+  };
+
+  constructor() { 
+    // Démarrer une simulation périodique pour les besoins de la démo
+    this.simulatePeriodicUpdates();
+    
+    // S&#x27;abonner aux événements de commentaires en temps réel
+    this.realTimeService.commentEvents$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(event &#x3D;&gt; {
+        if (!event) return;
+        
+        const ticketId &#x3D; event.data.ticketId;
+        
+        // Ne traiter que si nous avons un sujet pour ce ticket
+        if (!this.commentSubjects.has(ticketId)) return;
+        
+        switch(event.action) {
+          case &#x27;create&#x27;:
+            this.handleRemoteCommentCreate(event.data);
+            break;
+          case &#x27;update&#x27;:
+            this.handleRemoteCommentUpdate(event.data);
+            break;
+          case &#x27;delete&#x27;:
+            this.handleRemoteCommentDelete(event.data);
+            break;
+        }
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    
+    // Nettoyer tous les sujets
+    this.commentSubjects.forEach(subject &#x3D;&gt; subject.complete());
+    this.commentSubjects.clear();
+  }
+
+  /**
+   * Récupère le flux observable des commentaires pour un ticket spécifique
+   * @param ticketId ID du ticket
+   * @returns Observable émettant les commentaires à chaque changement
+   */
+  getCommentsByTicketId(ticketId: number): Observable&lt;Commentaire[]&gt; {
+    // Si le sujet n&#x27;existe pas encore pour ce ticket, le créer
+    if (!this.commentSubjects.has(ticketId)) {
+      // Initialiser avec les données simulées ou un tableau vide
+      const initialComments &#x3D; this.simulatedComments[ticketId] || [];
+      this.commentSubjects.set(ticketId, new BehaviorSubject&lt;Commentaire[]&gt;(initialComments));
+      
+      // Charger les commentaires pour initialiser le sujet
+      this.loadComments(ticketId);
+      
+      // Rejoindre la salle de socket pour ce ticket
+      this.realTimeService.joinRoom(&#x60;ticket-${ticketId}&#x60;);
+    }
+    
+    // Retourner l&#x27;observable du sujet
+    return this.commentSubjects.get(ticketId)!.asObservable();
+  }
+
+  /**
+   * Ajoute un nouveau commentaire
+   * @param comment Le commentaire à ajouter
+   * @returns Observable émettant le commentaire ajouté
+   */
+  addComment(comment: Omit&lt;Commentaire, &#x27;id&#x27;&gt;): Observable&lt;Commentaire&gt; {
+    const ticketId &#x3D; comment.ticketId;
+    const newId &#x3D; Math.floor(Math.random() * 10000) + 1000;
+    
+    // Récupérer les informations de l&#x27;utilisateur connecté
+    const currentUser &#x3D; this.authService.currentUser();
+    
+    // Créer le commentaire complet avec ID, date et informations utilisateur
+    const newComment: Commentaire &#x3D; {
+      ...comment as any,
+      id: newId,
+      dateCreation: new Date(),
+      utilisateurNom: currentUser ? &#x60;${currentUser.prenom} ${currentUser.nom}&#x60; : &#x27;Utilisateur inconnu&#x27;,
+      utilisateurRole: currentUser?.role || &#x27;invité&#x27;
+    };
+    
+    // Simulation d&#x27;un appel API
+    return of(newComment).pipe(
+      delay(800), // Simuler latence réseau
+      tap(() &#x3D;&gt; {
+        // Récupérer la liste actuelle des commentaires
+        if (!this.commentSubjects.has(ticketId)) {
+          this.commentSubjects.set(ticketId, new BehaviorSubject&lt;Commentaire[]&gt;([]));
+        }
+        
+        const currentComments &#x3D; this.commentSubjects.get(ticketId)!.value;
+        
+        // Ajouter le nouveau commentaire en tête de liste (pour l&#x27;ordre chronologique inversé)
+        // ou à la fin si on veut l&#x27;ordre chronologique normal
+        const updatedComments &#x3D; [newComment, ...currentComments];
+        
+        // Mettre à jour le sujet
+        this.commentSubjects.get(ticketId)!.next(updatedComments);
+        
+        // Mise à jour de notre source de données simulée
+        if (!this.simulatedComments[ticketId]) {
+          this.simulatedComments[ticketId] &#x3D; [];
+        }
+        this.simulatedComments[ticketId].unshift(newComment);
+        
+        // Émettre l&#x27;événement de création de commentaire en temps réel
+        this.realTimeService.emitCommentEvent(ticketId, newId, &#x27;create&#x27;, newComment);
+      })
+    );
+  }
+
+  /**
+   * Supprime un commentaire
+   * @param commentId ID du commentaire à supprimer
+   * @param ticketId ID du ticket associé
+   * @returns Observable confirmant la suppression
+   */
+  deleteComment(commentId: number, ticketId: number): Observable&lt;void&gt; {
+    return of(void 0).pipe(
+      delay(800), // Simuler latence réseau
+      tap(() &#x3D;&gt; {
+        if (this.commentSubjects.has(ticketId)) {
+          const currentComments &#x3D; this.commentSubjects.get(ticketId)!.value;
+          
+          // Trouver le commentaire à supprimer pour l&#x27;émission d&#x27;événement
+          const commentToDelete &#x3D; currentComments.find(c &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; commentId);
+          
+          // Filtrer pour retirer le commentaire supprimé
+          const updatedComments &#x3D; currentComments.filter(c &#x3D;&gt; c.id !&#x3D;&#x3D; commentId);
+          
+          // Mettre à jour le sujet
+          this.commentSubjects.get(ticketId)!.next(updatedComments);
+          
+          // Mise à jour de notre source de données simulée
+          if (this.simulatedComments[ticketId]) {
+            this.simulatedComments[ticketId] &#x3D; this.simulatedComments[ticketId].filter(c &#x3D;&gt; c.id !&#x3D;&#x3D; commentId);
+          }
+          
+          // Émettre l&#x27;événement de suppression de commentaire en temps réel
+          if (commentToDelete) {
+            this.realTimeService.emitCommentEvent(ticketId, commentId, &#x27;delete&#x27;, commentToDelete);
+          }
+        }
+      })
+    );
+  }
+
+  /**
+   * Force le rechargement des commentaires pour un ticket
+   * @param ticketId ID du ticket
+   */
+  refreshComments(ticketId: number): void {
+    this.loadComments(ticketId);
+  }
+
+  /**
+   * Charge les commentaires depuis l&#x27;API (simulé)
+   * @param ticketId ID du ticket
+   */
+  private loadComments(ticketId: number): void {
+    // Simulation d&#x27;un appel API
+    of(this.simulatedComments[ticketId] || []).pipe(
+      delay(800) // Simuler latence réseau
+    ).subscribe(comments &#x3D;&gt; {
+      if (this.commentSubjects.has(ticketId)) {
+        // Trier les commentaires par date de création (du plus récent au plus ancien)
+        const sortedComments &#x3D; [...comments].sort((a, b) &#x3D;&gt; 
+          new Date(b.dateCreation).getTime() - new Date(a.dateCreation).getTime()
+        );
+        
+        this.commentSubjects.get(ticketId)!.next(sortedComments);
+      }
+    });
+  }
+
+  /**
+   * Gère la création d&#x27;un commentaire provenant d&#x27;un autre utilisateur
+   * @param comment Le commentaire reçu
+   */
+  private handleRemoteCommentCreate(comment: Commentaire): void {
+    const ticketId &#x3D; comment.ticketId;
+    
+    if (!this.commentSubjects.has(ticketId)) {
+      // Si nous n&#x27;avons pas de sujet pour ce ticket, l&#x27;ignorer
+      return;
+    }
+    
+    const currentComments &#x3D; this.commentSubjects.get(ticketId)!.value;
+    
+    // Vérifier que le commentaire n&#x27;existe pas déjà (pour éviter les doublons)
+    const commentExists &#x3D; currentComments.some(c &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; comment.id);
+    if (commentExists) {
+      return;
+    }
+    
+    // Ajouter le nouveau commentaire
+    const updatedComments &#x3D; [comment, ...currentComments];
+    this.commentSubjects.get(ticketId)!.next(updatedComments);
+    
+    // Mettre à jour les données simulées
+    if (!this.simulatedComments[ticketId]) {
+      this.simulatedComments[ticketId] &#x3D; [];
+    }
+    this.simulatedComments[ticketId].unshift(comment);
+  }
+  
+  /**
+   * Gère la mise à jour d&#x27;un commentaire provenant d&#x27;un autre utilisateur
+   * @param comment Le commentaire mis à jour
+   */
+  private handleRemoteCommentUpdate(comment: Commentaire): void {
+    const ticketId &#x3D; comment.ticketId;
+    
+    if (!this.commentSubjects.has(ticketId)) {
+      return;
+    }
+    
+    const currentComments &#x3D; this.commentSubjects.get(ticketId)!.value;
+    
+    // Remplacer le commentaire existant par la version mise à jour
+    const updatedComments &#x3D; currentComments.map(c &#x3D;&gt; 
+      c.id &#x3D;&#x3D;&#x3D; comment.id ? comment : c
+    );
+    
+    this.commentSubjects.get(ticketId)!.next(updatedComments);
+    
+    // Mettre à jour les données simulées
+    if (this.simulatedComments[ticketId]) {
+      this.simulatedComments[ticketId] &#x3D; this.simulatedComments[ticketId].map(c &#x3D;&gt; 
+        c.id &#x3D;&#x3D;&#x3D; comment.id ? comment : c
+      );
+    }
+  }
+  
+  /**
+   * Gère la suppression d&#x27;un commentaire provenant d&#x27;un autre utilisateur
+   * @param comment Le commentaire supprimé
+   */
+  private handleRemoteCommentDelete(comment: Commentaire): void {
+    const ticketId &#x3D; comment.ticketId;
+    const commentId &#x3D; comment.id;
+    
+    if (!this.commentSubjects.has(ticketId)) {
+      return;
+    }
+    
+    const currentComments &#x3D; this.commentSubjects.get(ticketId)!.value;
+    
+    // Filtrer pour retirer le commentaire supprimé
+    const updatedComments &#x3D; currentComments.filter(c &#x3D;&gt; c.id !&#x3D;&#x3D; commentId);
+    this.commentSubjects.get(ticketId)!.next(updatedComments);
+    
+    // Mettre à jour les données simulées
+    if (this.simulatedComments[ticketId]) {
+      this.simulatedComments[ticketId] &#x3D; this.simulatedComments[ticketId].filter(c &#x3D;&gt; 
+        c.id !&#x3D;&#x3D; commentId
+      );
+    }
+  }
+  
+  /**
+   * Simule des mises à jour périodiques des commentaires
+   * Uniquement pour la démonstration
+   */
+  private simulatePeriodicUpdates(): void {
+    // Cette fonction simule l&#x27;arrivée de nouveaux commentaires
+    // toutes les 15-45 secondes pour simuler des utilisateurs interagissant
+    
+    const simulateNewComment &#x3D; () &#x3D;&gt; {
+      // Choisir aléatoirement un ticket existant
+      const ticketIds &#x3D; Object.keys(this.simulatedComments).map(Number);
+      if (ticketIds.length &#x3D;&#x3D;&#x3D; 0) return;
+      
+      const randomTicketId &#x3D; ticketIds[Math.floor(Math.random() * ticketIds.length)];
+      
+      // Créer un nouveau commentaire aléatoire
+      const users &#x3D; [
+        { id: 1, nom: &quot;Admin SPOC&quot;, role: &quot;administrateur&quot; },
+        { id: 2, nom: &quot;Client Test&quot;, role: &quot;client&quot; },
+        { id: 4, nom: &quot;Agent Intervention&quot;, role: &quot;agent&quot; }
+      ];
+      
+      const randomUserIndex &#x3D; Math.floor(Math.random() * users.length);
+      const randomUser &#x3D; users[randomUserIndex];
+      
+      const commentTemplates &#x3D; [
+        &quot;J&#x27;ai examiné votre problème et nous progressons sur la résolution.&quot;,
+        &quot;Merci pour ces informations supplémentaires, elles nous aident beaucoup.&quot;,
+        &quot;Pouvez-vous me donner plus de détails sur ce que vous observez ?&quot;,
+        &quot;Je viens de vérifier l&#x27;état de votre dossier, tout semble en ordre.&quot;,
+        &quot;Un technicien a été assigné et interviendra prochainement.&quot;,
+        &quot;Votre demande a bien été prise en compte, nous y travaillons.&quot;,
+        &quot;Nous avons identifié l&#x27;origine du problème et mettons en place une solution.&quot;
+      ];
+      
+      const randomContent &#x3D; commentTemplates[Math.floor(Math.random() * commentTemplates.length)];
+      
+      const newComment: Commentaire &#x3D; {
+        id: Math.floor(Math.random() * 10000) + 1000,
+        ticketId: randomTicketId,
+        contenu: randomContent,
+        dateCreation: new Date(),
+        utilisateurId: randomUser.id,
+        utilisateurNom: randomUser.nom,
+        utilisateurRole: randomUser.role
+      };
+      
+      // Ajouter à la liste des commentaires simulés
+      if (!this.simulatedComments[randomTicketId]) {
+        this.simulatedComments[randomTicketId] &#x3D; [];
+      }
+      this.simulatedComments[randomTicketId].unshift(newComment);
+      
+      // Émettre la mise à jour si un subject existe
+      if (this.commentSubjects.has(randomTicketId)) {
+        const currentComments &#x3D; this.commentSubjects.get(randomTicketId)!.value;
+        this.commentSubjects.get(randomTicketId)!.next([newComment, ...currentComments]);
+      }
+      
+      // Planifier le prochain commentaire aléatoire
+      const nextDelay &#x3D; 15000 + Math.random() * 30000; // Entre 15 et 45 secondes
+      setTimeout(simulateNewComment, nextDelay);
+    };
+    
+    // Démarrer la simulation après un délai initial
+    setTimeout(simulateNewComment, 10000);
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'CommentService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

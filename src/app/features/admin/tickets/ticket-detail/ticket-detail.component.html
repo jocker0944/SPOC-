@@ -1,0 +1,181 @@
+<div class="page-container">
+  <div class="header-container">
+    <h1 class="page-title">Détails du ticket #{{ ticket()?.id }}</h1>
+    <div class="actions">
+    
+      <!-- Affichage statique du statut -->
+      <div class="static-status-badge" *ngIf="!isClientContext() && currentStatus()">
+        <div class="static-status-content">
+          <div class="static-status-label">Statut</div>
+          <div class="static-status-value">{{ currentStatus()?.nom }}</div>
+        </div>
+      </div>
+      <button mat-raised-button color="warn" class="delete-button" *ngIf="!isClientContext()" (click)="confirmDeleteTicket()">
+        <mat-icon>delete</mat-icon>
+        Supprimer
+      </button>
+    </div>
+  </div>
+
+  <mat-card class="ticket-form-card" *ngIf="ticket()">
+    <mat-card-content>
+      <!-- Informations du ticket avec structure similaire au formulaire de création -->
+      <div class="ticket-info-grid">
+        <!-- Agent Field (visible uniquement pour les admins et agents) -->
+        <div class="info-field" *ngIf="!isClientContext() && ticket()">
+          <mat-label class="field-label">Assigné à</mat-label>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select [(ngModel)]="ticket()!.agentId">
+              <mat-option *ngFor="let agent of agentsFiltered()" [value]="agent.id">
+                {{ agent.nom }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        
+      
+        
+        <!-- Department Field -->
+        <div class="info-field" *ngIf="ticket()">
+          <mat-label class="field-label">Département</mat-label>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select [(ngModel)]="ticket()!.departementId" (selectionChange)="onDepartmentChange($event.value)">
+              <mat-option *ngFor="let departement of departements()" [value]="departement.id">
+                {{ departement.nom }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        
+        <!-- Status Field (visible uniquement pour les admins et agents) -->
+        <div class="info-field" *ngIf="!isClientContext() && ticket()">
+          <mat-label class="field-label">Statut</mat-label>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select [(ngModel)]="ticket()!.statutId" (selectionChange)="onStatusChange($event.value)">
+              <mat-option *ngFor="let statut of statuts()" [value]="statut.id">
+                <div class="select-option">
+                  <span class="status-dot" [style.background-color]="statut.couleur"></span>
+                  {{ statut.nom }}
+                </div>
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        
+        <!-- Priority Field (visible uniquement pour les admins et agents) -->
+        <div class="info-field" *ngIf="!isClientContext() && ticket()">
+          <mat-label class="field-label">Priorité</mat-label>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select [(ngModel)]="ticket()!.prioriteId">
+              <mat-option *ngFor="let priorite of priorites()" [value]="priorite.id">
+                <div class="select-option">
+                  <span class="priority-dot" [style.background-color]="priorite.couleur"></span>
+                  {{ priorite.nom }}
+                </div>
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        
+        <!-- Object Field - Full Width -->
+        <div class="info-field full-width-field" *ngIf="ticket()">
+          <mat-label class="field-label">Objet</mat-label>
+          <div class="field-value">{{ ticket()!.titre }}</div>
+        </div>
+      </div>
+      <!-- Bouton standard supprimé -->
+      
+      <!-- Éditeur de réponse -->
+      <div class="reply-editor" *ngIf="showReplyEditor && !isClientContext()">
+        <h4 class="reply-title">Répondre au ticket</h4>
+        <div class="reply-form">
+          <div 
+            appQuillEditor 
+            [(ngModel)]="replyContent"
+            placeholder="Entrez votre réponse..."
+            class="reply-input quill-editor"
+            [modules]="quillModules">
+          </div>
+          <div class="reply-actions">
+            <button mat-raised-button color="primary" (click)="sendReply()" [disabled]="!replyContent || !replyContent.trim()">
+              <mat-icon>send</mat-icon>
+              Envoyer
+            </button>
+            <button mat-button (click)="cancelReply()">
+              Annuler
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discussion Admin-Agent -->
+      <div class="discussion-history" *ngIf="getAdminAgentComments().length > 0">
+        <h3 class="section-label">
+          Discussion Administrateur - Agent
+          <span class="discussion-subtitle" *ngIf="ticket()?.agentId">
+            ({{ getAgentName(ticket()!.agentId) }})
+          </span>
+        </h3>
+        <div class="comments-list">
+          <div class="comment-item" 
+               [ngClass]="getCommentAuthorRole(comment) + '-message'" 
+               *ngFor="let comment of getAdminAgentComments(); trackBy: trackByCommentId">
+            <div class="comment-header">
+              <div class="comment-author">
+                <div class="comment-avatar" [ngClass]="getCommentAuthorRole(comment)">
+                  {{ getCommentAuthorInitial(comment) }}
+                </div>
+                <div class="comment-author-details">
+                  <div class="comment-author-name">{{ getCommentAuthorName(comment) }}</div>
+                  <div class="comment-author-role" [ngClass]="getCommentAuthorRole(comment)">
+                    {{ getCommentAuthorRoleLabel(comment) }}
+                  </div>
+                </div>
+              </div>
+              <div class="comment-actions">
+                <div class="comment-date">{{ comment.dateCreation | date: 'dd/MM/yyyy à HH:mm' }}</div>
+                <button mat-icon-button [matTooltip]="'Supprimer'" class="delete-comment-btn" 
+                        (click)="deleteComment(comment.id)" *ngIf="!isClientContext()">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </div>
+            </div>
+            <div class="comment-content" [innerHTML]="comment.contenu"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Message si aucun agent assigné -->
+      <div class="no-agent-assigned" *ngIf="!ticket()?.agentId && !isClientContext()">
+        <mat-icon>person_off</mat-icon>
+        <p>Aucun agent n'est assigné à ce ticket. Assignez un agent pour commencer la discussion.</p>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="!ticket() && !error()" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p class="loading-text">Chargement du ticket en cours...</p>
+  </div>
+
+  <div *ngIf="error()" class="error-container">
+    <mat-icon class="error-icon">error</mat-icon>
+    <p class="error-text">{{ error() }}</p>
+    <button mat-raised-button color="primary" routerLink="/admin/tickets">
+      Retour à la liste des tickets
+    </button>
+  </div>
+
+  <!-- Bouton flottant (FAB) pour répondre à l'agent -->
+  <button 
+    mat-fab 
+    class="fab-reply" 
+    *ngIf="!isClientContext() && ticket()?.agentId && !showReplyEditor"
+    (click)="toggleReplyEditor()"
+    matTooltip="Répondre à l'agent"
+    matTooltipPosition="left">
+    <mat-icon>reply</mat-icon>
+  </button>
+</div>

@@ -1,0 +1,110 @@
+<div class="departements-container">
+  <div class="header">
+    <div class="header-title">
+      <h1>Gestion des départements</h1>
+      <div class="title-underline"></div>
+    </div>
+    
+    <div class="header-actions">
+      <button class="admin-button" (click)="createDepartement()">
+        <mat-icon>add</mat-icon>
+        Nouveau département
+      </button>
+    </div>
+  </div>
+
+  <!-- Section de filtres supprimée -->
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="loading()" class="loading-message">
+    <div class="loading-indicator">
+      <span class="material-icons loading-icon">hourglass_top</span>
+      <p>Chargement des départements en cours...</p>
+    </div>
+  </div>
+
+  <div *ngIf="error()" class="error-message">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <p>Une erreur est survenue lors du chargement des départements.</p>
+    <button mat-flat-button class="new-button" (click)="loadDepartements()">
+      <mat-icon>refresh</mat-icon> Réessayer
+    </button>
+  </div>
+
+  <div *ngIf="!loading() && !error() && departements().length === 0" class="empty-list">
+    <mat-icon>folder_open</mat-icon>
+    <p>Aucun département trouvé.</p>
+    <button mat-flat-button class="new-button" (click)="createDepartement()">
+      <mat-icon>add</mat-icon>
+      Créer un département
+    </button>
+  </div>
+
+  <div *ngIf="!loading() && !error() && departements().length > 0" class="table-container">
+    <table mat-table [dataSource]="departements()" class="departements-table mat-elevation-z1">
+      <!-- ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let dept" class="id-column" style="font-weight: 700;">#{{dept.id}}</td>
+      </ng-container>
+
+      <!-- Nom Column -->
+      <ng-container matColumnDef="nom">
+        <th mat-header-cell *matHeaderCellDef>NOM</th>
+        <td mat-cell *matCellDef="let dept" class="title-column">{{dept.nom}}</td>
+      </ng-container>
+
+      <!-- Description Column -->
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>DESCRIPTION</th>
+        <td mat-cell *matCellDef="let dept" class="description-column">{{dept.description}}</td>
+      </ng-container>
+
+      <!-- Statut Column -->
+      <ng-container matColumnDef="statut">
+        <th mat-header-cell *matHeaderCellDef>STATUT</th>
+        <td mat-cell *matCellDef="let dept" class="status-column">
+          <div class="status-badge" [ngClass]="{
+            'status-active': dept.actif,
+            'status-inactive': !dept.actif
+          }">
+            {{ dept.actif ? 'Actif' : 'Inactif' }}
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Agents Column -->
+      <ng-container matColumnDef="agents">
+        <th mat-header-cell *matHeaderCellDef>AGENTS</th>
+        <td mat-cell *matCellDef="let dept" class="count-column">{{dept.agents.length || 0}}</td>
+      </ng-container>
+
+      <!-- Tickets Column -->
+      <ng-container matColumnDef="tickets">
+        <th mat-header-cell *matHeaderCellDef>TICKETS</th>
+        <td mat-cell *matCellDef="let dept" class="count-column">{{dept.tickets?.length || 0}}</td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="actions-cell">ACTIONS</th>
+        <td mat-cell *matCellDef="let dept" class="actions-cell">
+          <div class="action-buttons">
+            <button mat-icon-button matTooltip="Voir détails" (click)="editDepartement(dept)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Modifier" (click)="editDepartement(dept)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Supprimer" (click)="confirmDeleteDepartement(dept)" color="warn">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['id', 'nom', 'description', 'statut', 'agents', 'tickets', 'actions']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['id', 'nom', 'description', 'statut', 'agents', 'tickets', 'actions'];"></tr>
+    </table>
+  </div>
+</div>

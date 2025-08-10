@@ -1,0 +1,2899 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  TicketFormComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/tickets/ticket-form/ticket-form.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+                <code>OnDestroy</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-ticket-form</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                            <code>ReactiveFormsModule</code>
+                            <code>RouterModule</code>
+                            <code>MatCardModule</code>
+                            <code>MatFormFieldModule</code>
+                            <code>MatInputModule</code>
+                            <code>MatSelectModule</code>
+                            <code>MatButtonModule</code>
+                            <code>MatIconModule</code>
+                            <code>MatChipsModule</code>
+                            <code>MatProgressSpinnerModule</code>
+                            <code>MatTooltipModule</code>
+                            <code>MatDividerModule</code>
+                                <code><a href="../directives/QuillEditorDirective.html" target="_self" >QuillEditorDirective</a></code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./ticket-form.component.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./ticket-form.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#agents" >agents</a>
+                            </li>
+                            <li>
+                                <a href="#agentsFiltered" >agentsFiltered</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                <a href="#clients" >clients</a>
+                            </li>
+                            <li>
+                                <a href="#departements" >departements</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#destroy$" >destroy$</a>
+                            </li>
+                            <li>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <a href="#etiquettes" >etiquettes</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#etiquetteService" >etiquetteService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#fb" >fb</a>
+                            </li>
+                            <li>
+                                <a href="#isEditing" >isEditing</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadingService" >loadingService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#notificationService" >notificationService</a>
+                            </li>
+                            <li>
+                                <a href="#priorites" >priorites</a>
+                            </li>
+                            <li>
+                                <a href="#quillModules" >quillModules</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#route" >route</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <a href="#selectedEtiquettes" >selectedEtiquettes</a>
+                            </li>
+                            <li>
+                                <a href="#statuts" >statuts</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#statutService" >statutService</a>
+                            </li>
+                            <li>
+                                <a href="#ticket" >ticket</a>
+                            </li>
+                            <li>
+                                <a href="#ticketForm" >ticketForm</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#ticketService" >ticketService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#filterAgentsByDepartment" >filterAgentsByDepartment</a>
+                            </li>
+                            <li>
+                                <a href="#handleError" >handleError</a>
+                            </li>
+                            <li>
+                                <a href="#handleSuccess" >handleSuccess</a>
+                            </li>
+                            <li>
+                                <a href="#initForm" >initForm</a>
+                            </li>
+                            <li>
+                                <a href="#isClientContext" >isClientContext</a>
+                            </li>
+                            <li>
+                                <a href="#isEtiquetteSelected" >isEtiquetteSelected</a>
+                            </li>
+                            <li>
+                                <a href="#loadFormData" >loadFormData</a>
+                            </li>
+                            <li>
+                                <a href="#loadTicket" >loadTicket</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                            <li>
+                                <a href="#patchForm" >patchForm</a>
+                            </li>
+                            <li>
+                                <a href="#toggleEtiquette" >toggleEtiquette</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#sujetControl" >sujetControl</a>
+                                </li>
+                                <li>
+                                    <a href="#corpsControl" >corpsControl</a>
+                                </li>
+                                <li>
+                                    <a href="#statutIdControl" >statutIdControl</a>
+                                </li>
+                                <li>
+                                    <a href="#prioriteIdControl" >prioriteIdControl</a>
+                                </li>
+                                <li>
+                                    <a href="#departementIdControl" >departementIdControl</a>
+                                </li>
+                                <li>
+                                    <a href="#agentIdControl" >agentIdControl</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterAgentsByDepartment"></a>
+                    <span class="name">
+                        <span ><b>filterAgentsByDepartment</b></span>
+                        <a href="#filterAgentsByDepartment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>filterAgentsByDepartment(departementId: number | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="350"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:350</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre les agents disponibles en fonction du département sélectionné</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>departementId</td>
+                                            <td>
+                                                        <code>number | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;ID du département sélectionné</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleError"></a>
+                    <span class="name">
+                        <span ><b>handleError</b></span>
+                        <a href="#handleError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>handleError(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="382"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:382</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleSuccess"></a>
+                    <span class="name">
+                        <span ><b>handleSuccess</b></span>
+                        <a href="#handleSuccess"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>handleSuccess(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, ticketId?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="322"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:322</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>ticketId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initForm"></a>
+                    <span class="name">
+                        <span ><b>initForm</b></span>
+                        <a href="#initForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>initForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="116"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:116</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isClientContext"></a>
+                    <span class="name">
+                        <span ><b>isClientContext</b></span>
+                        <a href="#isClientContext"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isClientContext()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="392"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:392</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Détermine si le composant est utilisé dans un contexte client</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>true si le composant est dans le contexte client, false sinon</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isEtiquetteSelected"></a>
+                    <span class="name">
+                        <span ><b>isEtiquetteSelected</b></span>
+                        <a href="#isEtiquetteSelected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isEtiquetteSelected(etiquetteId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="265"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:265</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>etiquetteId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadFormData"></a>
+                    <span class="name">
+                        <span ><b>loadFormData</b></span>
+                        <a href="#loadFormData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadFormData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:133</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadTicket"></a>
+                    <span class="name">
+                        <span ><b>loadTicket</b></span>
+                        <a href="#loadTicket"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadTicket(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:217</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="413"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:413</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSubmit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="269"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:269</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="patchForm"></a>
+                    <span class="name">
+                        <span ><b>patchForm</b></span>
+                        <a href="#patchForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>patchForm(ticket: <a href="../interfaces/Ticket.html" target="_self">Ticket</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="241"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:241</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ticket</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Ticket.html" target="_self" >Ticket</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleEtiquette"></a>
+                    <span class="name">
+                        <span ><b>toggleEtiquette</b></span>
+                        <a href="#toggleEtiquette"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleEtiquette(etiquetteId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="254"
+                                    class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:254</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>etiquetteId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="agents"></a>
+                    <span class="name">
+                        <span ><b>agents</b></span>
+                        <a href="#agents"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;any[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:72</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="agentsFiltered"></a>
+                    <span class="name">
+                        <span ><b>agentsFiltered</b></span>
+                        <a href="#agentsFiltered"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;any[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:73</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clients"></a>
+                    <span class="name">
+                        <span ><b>clients</b></span>
+                        <a href="#clients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;any[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="departements"></a>
+                    <span class="name">
+                        <span ><b>departements</b></span>
+                        <a href="#departements"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;any[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="destroy$"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>destroy$</b></span>
+                        <a href="#destroy$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subject&lt;void&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;string | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="etiquettes"></a>
+                    <span class="name">
+                        <span ><b>etiquettes</b></span>
+                        <a href="#etiquettes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Etiquette[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:71</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="etiquetteService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>etiquetteService</b></span>
+                        <a href="#etiquetteService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(EtiquetteService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fb"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>fb</b></span>
+                        <a href="#fb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isEditing"></a>
+                    <span class="name">
+                        <span ><b>isEditing</b></span>
+                        <a href="#isEditing"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;boolean&gt;(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;boolean&gt;(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadingService</b></span>
+                        <a href="#loadingService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(LoadingService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notificationService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>notificationService</b></span>
+                        <a href="#notificationService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(NotificationService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="priorites"></a>
+                    <span class="name">
+                        <span ><b>priorites</b></span>
+                        <a href="#priorites"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Priorite[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="quillModules"></a>
+                    <span class="name">
+                        <span ><b>quillModules</b></span>
+                        <a href="#quillModules"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    toolbar: [
+      [&#x27;bold&#x27;, &#x27;italic&#x27;, &#x27;underline&#x27;, &#x27;strike&#x27;],
+      [&#x27;blockquote&#x27;, &#x27;code-block&#x27;],
+      [{ &#x27;header&#x27;: 1 }, { &#x27;header&#x27;: 2 }],
+      [{ &#x27;list&#x27;: &#x27;ordered&#x27;}, { &#x27;list&#x27;: &#x27;bullet&#x27; }],
+      [{ &#x27;script&#x27;: &#x27;sub&#x27;}, { &#x27;script&#x27;: &#x27;super&#x27; }],
+      [{ &#x27;indent&#x27;: &#x27;-1&#x27;}, { &#x27;indent&#x27;: &#x27;+1&#x27; }],
+      [{ &#x27;direction&#x27;: &#x27;rtl&#x27; }],
+      [{ &#x27;size&#x27;: [&#x27;small&#x27;, false, &#x27;large&#x27;, &#x27;huge&#x27;] }],
+      [{ &#x27;header&#x27;: [1, 2, 3, 4, 5, 6, false] }],
+      [{ &#x27;color&#x27;: [] }, { &#x27;background&#x27;: [] }],
+      [{ &#x27;font&#x27;: [] }],
+      [{ &#x27;align&#x27;: [] }],
+      [&#x27;clean&#x27;],
+      [&#x27;link&#x27;, &#x27;image&#x27;]
+    ]
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="route"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>route</b></span>
+                        <a href="#route"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedEtiquettes"></a>
+                    <span class="name">
+                        <span ><b>selectedEtiquettes</b></span>
+                        <a href="#selectedEtiquettes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;number[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statuts"></a>
+                    <span class="name">
+                        <span ><b>statuts</b></span>
+                        <a href="#statuts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Statut[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statutService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>statutService</b></span>
+                        <a href="#statutService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(StatutService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ticket"></a>
+                    <span class="name">
+                        <span ><b>ticket</b></span>
+                        <a href="#ticket"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Ticket | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ticketForm"></a>
+                    <span class="name">
+                        <span ><b>ticketForm</b></span>
+                        <a href="#ticketForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormGroup</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="99" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:99</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ticketService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>ticketService</b></span>
+                        <a href="#ticketService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(TicketService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="sujetControl"></a>
+                        <span class="name"><b>sujetControl</b><a href="#sujetControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>sujetControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="398" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:398</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="corpsControl"></a>
+                        <span class="name"><b>corpsControl</b><a href="#corpsControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>corpsControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="402" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:402</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="statutIdControl"></a>
+                        <span class="name"><b>statutIdControl</b><a href="#statutIdControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>statutIdControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="406" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:406</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="prioriteIdControl"></a>
+                        <span class="name"><b>prioriteIdControl</b><a href="#prioriteIdControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>prioriteIdControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="409" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:409</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="departementIdControl"></a>
+                        <span class="name"><b>departementIdControl</b><a href="#departementIdControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>departementIdControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="410" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:410</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="agentIdControl"></a>
+                        <span class="name"><b>agentIdControl</b><a href="#agentIdControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>agentIdControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="411" class="link-to-prism">src/app/features/admin/tickets/ticket-form/ticket-form.component.ts:411</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, OnDestroy, inject, signal } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { Subject, takeUntil } from &#x27;rxjs&#x27;;
+import { ActivatedRoute, Router, RouterModule } from &#x27;@angular/router&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatSelectModule } from &#x27;@angular/material/select&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatChipsModule } from &#x27;@angular/material/chips&#x27;;
+import { NotificationService } from &#x27;../../../../core/services/notification.service&#x27;;
+import { MatProgressSpinnerModule } from &#x27;@angular/material/progress-spinner&#x27;;
+import { MatTooltipModule } from &#x27;@angular/material/tooltip&#x27;;
+import { MatDividerModule } from &#x27;@angular/material/divider&#x27;;
+
+// Utilisation de notre directive personnalisée pour Quill
+import { QuillEditorDirective } from &#x27;../../../../shared/directives/quill-editor.directive&#x27;;
+
+import { TicketService } from &#x27;../../../../core/services/ticket.service&#x27;;
+import { LoadingService } from &#x27;../../../../core/services/loading.service&#x27;;
+import { EtiquetteService } from &#x27;../../../../core/services/etiquette.service&#x27;;
+import { StatutService } from &#x27;../../../../core/services/statut.service&#x27;;
+import { AuthService } from &#x27;../../../../core/services/auth.service&#x27;;
+import { Ticket, Priorite } from &#x27;../../../../core/models/ticket.model&#x27;;
+import { Etiquette } from &#x27;../../../../core/services/etiquette.service&#x27;;
+import { Statut } from &#x27;../../../../core/services/statut.service&#x27;;
+
+@Component({
+  selector: &#x27;app-ticket-form&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule,
+    MatChipsModule,
+
+    MatProgressSpinnerModule,
+    MatTooltipModule,
+    MatDividerModule,
+    QuillEditorDirective, // Utilisation de notre directive personnalisée pour l&#x27;éditeur
+  ],
+  templateUrl: &#x27;./ticket-form.component.html&#x27;,
+  styleUrls: [&#x27;./ticket-form.component.scss&#x27;]
+})
+export class TicketFormComponent implements OnInit, OnDestroy {
+  private fb &#x3D; inject(FormBuilder);
+  private ticketService &#x3D; inject(TicketService);
+  private loadingService &#x3D; inject(LoadingService);
+  private etiquetteService &#x3D; inject(EtiquetteService);
+  private statutService &#x3D; inject(StatutService);
+  private authService &#x3D; inject(AuthService);
+  private notificationService &#x3D; inject(NotificationService);
+  private route &#x3D; inject(ActivatedRoute);
+  private router &#x3D; inject(Router);
+
+  // Signaux
+  ticket &#x3D; signal&lt;Ticket | null&gt;(null);
+  isEditing &#x3D; signal&lt;boolean&gt;(false);
+  loading &#x3D; signal&lt;boolean&gt;(false);
+  error &#x3D; signal&lt;string | null&gt;(null);
+  statuts &#x3D; signal&lt;Statut[]&gt;([]);
+  priorites &#x3D; signal&lt;Priorite[]&gt;([]);
+  etiquettes &#x3D; signal&lt;Etiquette[]&gt;([]);
+  agents &#x3D; signal&lt;any[]&gt;([]);            // Tous les agents disponibles
+  agentsFiltered &#x3D; signal&lt;any[]&gt;([]);    // Agents filtrés par département
+  clients &#x3D; signal&lt;any[]&gt;([]);
+  departements &#x3D; signal&lt;any[]&gt;([]);
+  selectedEtiquettes &#x3D; signal&lt;number[]&gt;([]);
+
+  // Configuration de l&#x27;éditeur Quill
+  quillModules &#x3D; {
+    toolbar: [
+      [&#x27;bold&#x27;, &#x27;italic&#x27;, &#x27;underline&#x27;, &#x27;strike&#x27;],
+      [&#x27;blockquote&#x27;, &#x27;code-block&#x27;],
+      [{ &#x27;header&#x27;: 1 }, { &#x27;header&#x27;: 2 }],
+      [{ &#x27;list&#x27;: &#x27;ordered&#x27;}, { &#x27;list&#x27;: &#x27;bullet&#x27; }],
+      [{ &#x27;script&#x27;: &#x27;sub&#x27;}, { &#x27;script&#x27;: &#x27;super&#x27; }],
+      [{ &#x27;indent&#x27;: &#x27;-1&#x27;}, { &#x27;indent&#x27;: &#x27;+1&#x27; }],
+      [{ &#x27;direction&#x27;: &#x27;rtl&#x27; }],
+      [{ &#x27;size&#x27;: [&#x27;small&#x27;, false, &#x27;large&#x27;, &#x27;huge&#x27;] }],
+      [{ &#x27;header&#x27;: [1, 2, 3, 4, 5, 6, false] }],
+      [{ &#x27;color&#x27;: [] }, { &#x27;background&#x27;: [] }],
+      [{ &#x27;font&#x27;: [] }],
+      [{ &#x27;align&#x27;: [] }],
+      [&#x27;clean&#x27;],
+      [&#x27;link&#x27;, &#x27;image&#x27;]
+    ]
+  };
+  
+  // Formulaire
+  ticketForm!: FormGroup;
+  
+  // Subject pour gérer les désabonnements
+  private destroy$ &#x3D; new Subject&lt;void&gt;();
+
+  ngOnInit(): void {
+    this.initForm();
+    this.loadFormData();
+    
+    // Vérifier si nous sommes en mode édition
+    const ticketId &#x3D; this.route.snapshot.params[&#x27;id&#x27;];
+    if (ticketId) {
+      this.isEditing.set(true);
+      this.loadTicket(+ticketId);
+    }
+  }
+
+  initForm(): void {
+    this.ticketForm &#x3D; this.fb.group({
+      sujet: [&#x27;&#x27;, [Validators.required, Validators.minLength(5), Validators.maxLength(100)]],
+      corps: [&#x27;&#x27;, [Validators.required, Validators.minLength(10)]],
+      statutId: [1, Validators.required], // Par défaut &quot;Nouveau&quot;
+      prioriteId: [2, Validators.required], // Par défaut &quot;Moyenne&quot;
+      departementId: [1, Validators.required], // Service
+      agentId: [null, Validators.required] // Agent assigné
+      // etiquettes sera géré séparément
+    });
+    
+    // Écoute des changements de département pour filtrer les agents disponibles
+    this.ticketForm.get(&#x27;departementId&#x27;)?.valueChanges.subscribe(departementId &#x3D;&gt; {
+      this.filterAgentsByDepartment(departementId);
+    });
+  }
+
+  loadFormData(): void {
+    this.loading.set(true);
+    this.error.set(null);
+
+    // Chargement des statuts en utilisant le nouveau service partagé
+    this.statutService.statuts$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: Statut[]) &#x3D;&gt; {
+          this.statuts.set(data);
+        },
+        error: (err: Error) &#x3D;&gt; {
+          this.handleError(&#x27;Impossible de charger les statuts&#x27;);
+        }
+      });
+    
+    // Déclencher le chargement des statuts
+    this.statutService.loadStatuts();
+
+    // Charger les priorités
+    this.ticketService.getPriorites().subscribe({
+      next: (data: Priorite[]) &#x3D;&gt; this.priorites.set(data),
+      error: (err: Error) &#x3D;&gt; this.handleError(&#x27;Impossible de charger les priorités&#x27;)
+    });
+
+    // Charger les étiquettes en utilisant le nouveau service partagé
+    this.etiquetteService.etiquettes$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) &#x3D;&gt; {
+          this.etiquettes.set(data);
+        },
+        error: (err: Error) &#x3D;&gt; this.handleError(&#x27;Impossible de charger les étiquettes&#x27;)
+      });
+    
+    // Déclencher le chargement des étiquettes
+    this.etiquetteService.loadEtiquettes();
+  
+    // S&#x27;abonner aux agents pour les mises à jour en temps réel
+    this.ticketService.agents$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) &#x3D;&gt; {
+          console.log(&#x27;Mise à jour des agents dans TicketFormComponent:&#x27;, data);
+          this.agents.set(data);
+          // Initialiser également les agents filtrés avec tous les agents
+          // ou appliquer le filtre actuel si un département est sélectionné
+          const departementId &#x3D; this.ticketForm.get(&#x27;departementId&#x27;)?.value;
+          if (departementId) {
+            this.filterAgentsByDepartment(departementId);
+          } else {
+            this.agentsFiltered.set(data);
+          }
+        },
+        error: (err: Error) &#x3D;&gt; this.handleError(&#x27;Impossible de charger les agents&#x27;)
+      });
+      
+    // Déclencher le chargement initial des agents
+    this.ticketService.getAgents();  // Cela va charger les données et les envoyer dans le BehaviorSubject
+
+    // Charger les clients
+    this.ticketService.getClients().subscribe({
+      next: (data) &#x3D;&gt; {
+        this.clients.set(data);
+      },
+      error: (err: Error) &#x3D;&gt; this.handleError(&#x27;Impossible de charger les clients&#x27;)
+    });
+
+    // S&#x27;abonner aux départements pour les mises à jour en temps réel
+    this.ticketService.departements$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data) &#x3D;&gt; {
+          console.log(&#x27;Mise à jour des départements dans TicketFormComponent:&#x27;, data);
+          this.departements.set(data);
+          this.loading.set(false); // Terminé le chargement après le dernier appel API
+        },
+        error: (err: Error) &#x3D;&gt; this.handleError(&#x27;Impossible de charger les départements&#x27;)
+      });
+      
+    // Déclencher le chargement initial des départements
+    this.ticketService.getDepartements();  // Cela va charger les données et les envoyer dans le BehaviorSubject
+  }
+
+  loadTicket(id: number): void {
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.ticketService.getTicketById(id).subscribe({
+      next: (data: Ticket) &#x3D;&gt; {
+        this.ticket.set(data);
+        this.patchForm(data);
+        this.loading.set(false);
+      },
+      error: (err: Error) &#x3D;&gt; {
+        this.handleError(&#x27;Impossible de charger le ticket&#x27;);
+        
+        // Déterminer si nous sommes dans un contexte admin ou agent en examinant l&#x27;URL courante
+        const currentUrl &#x3D; this.router.url;
+        if (currentUrl.includes(&#x27;/agent/&#x27;)) {
+          this.router.navigate([&#x27;/agent/tickets&#x27;]);
+        } else {
+          this.router.navigate([&#x27;/admin/tickets&#x27;]);
+        }
+      }
+    });
+  }
+
+  patchForm(ticket: Ticket): void {
+    this.ticketForm.patchValue({
+      sujet: ticket.titre,
+      corps: ticket.description,
+      statutId: ticket.statutId,
+      prioriteId: ticket.prioriteId,
+      departementId: ticket.departementId,
+      agentId: ticket.agentId || null
+    });
+
+    this.selectedEtiquettes.set([...ticket.etiquettes]);
+  }
+
+  toggleEtiquette(etiquetteId: number): void {
+    const current &#x3D; this.selectedEtiquettes();
+    if (current.includes(etiquetteId)) {
+      // Retirer l&#x27;étiquette
+      this.selectedEtiquettes.set(current.filter(id &#x3D;&gt; id !&#x3D;&#x3D; etiquetteId));
+    } else {
+      // Ajouter l&#x27;étiquette
+      this.selectedEtiquettes.set([...current, etiquetteId]);
+    }
+  }
+
+  isEtiquetteSelected(etiquetteId: number): boolean {
+    return this.selectedEtiquettes().includes(etiquetteId);
+  }
+
+  onSubmit(): void {
+    if (this.ticketForm.invalid) {
+      // Marquer tous les contrôles comme touchés pour afficher les erreurs
+      Object.keys(this.ticketForm.controls).forEach(key &#x3D;&gt; {
+        const control &#x3D; this.ticketForm.get(key);
+        control?.markAsTouched();
+      });
+      return;
+    }
+    
+    // Afficher le chargement
+    this.loading.set(true);
+    
+    const formData &#x3D; this.ticketForm.value;
+    const isClient &#x3D; this.isClientContext();
+    
+    // Préparer les données à envoyer
+    // Adapter les noms des champs pour correspondre au modèle Ticket
+    const ticketData: Partial&lt;Ticket&gt; &#x3D; {
+      titre: formData.sujet,
+      description: formData.corps, // Corps est mappé à description dans le modèle
+      // Si contexte client et création de ticket, assigner des valeurs par défaut
+      // pour les champs masqués (ou garder les valeurs existantes en mode édition)
+      statutId: isClient &amp;&amp; !this.isEditing() ? 1 : formData.statutId, // Par défaut: statut &quot;Nouveau&quot;
+      prioriteId: isClient &amp;&amp; !this.isEditing() ? 2 : formData.prioriteId, // Par défaut: priorité &quot;Moyenne&quot;
+      departementId: formData.departementId,
+      // En contexte client, utiliser l&#x27;ID du client connecté, sinon undefined pour admin
+      clientId: isClient ? this.authService.currentUser()?.id : undefined,
+      agentId: formData.agentId,
+      // Propriété calculée en dehors du modèle
+      etiquettes: this.selectedEtiquettes()
+    };
+
+    if (this.isEditing()) {
+      // Mode édition
+      const updatedTicket &#x3D; {
+        ...this.ticket(),
+        ...ticketData
+      } as Ticket;
+
+      this.ticketService.updateTicket(updatedTicket.id, updatedTicket).subscribe({
+        next: (data: Ticket) &#x3D;&gt; this.handleSuccess(&#x27;Ticket mis à jour avec succès&#x27;, data.id),
+        error: (err: Error) &#x3D;&gt; this.handleError(&#x27;Erreur lors de la mise à jour du ticket&#x27;)
+      });
+    } else {
+      // Mode création
+      this.ticketService.createTicket(ticketData as Ticket).subscribe({
+        next: (data: Ticket) &#x3D;&gt; this.handleSuccess(&#x27;Ticket créé avec succès&#x27;, data.id),
+        error: (err: Error) &#x3D;&gt; this.handleError(&#x27;Erreur lors de la création du ticket&#x27;)
+      });
+    }
+  }
+
+  handleSuccess(message: string, ticketId?: number): void {
+    this.loading.set(false);
+    // Force l&#x27;auto-fermeture avec une durée courte
+    this.notificationService.success(message, { autoClose: true, duration: 3000 });
+    
+    // Détermine le préfixe de route en fonction du contexte de navigation
+    const url &#x3D; this.router.url;
+    const isClientContext &#x3D; url.includes(&#x27;/client/&#x27;);
+    const routePrefix &#x3D; isClientContext ? &#x27;/client&#x27; : &#x27;/admin&#x27;;
+    
+    // Suite logique après création/modification d&#x27;un ticket
+    if (ticketId) {
+      // Rediriger vers la page de détails du ticket avec le bon préfixe
+      this.router.navigate([&#x60;${routePrefix}/tickets&#x60;, ticketId], {
+        queryParams: { created: true }
+      });
+    } else {
+      // Fallback vers la liste des tickets avec refresh
+      this.router.navigate([&#x60;${routePrefix}/tickets&#x60;], { 
+        queryParams: { refresh: new Date().getTime() } 
+      });
+    }
+  }
+
+  /**
+   * Filtre les agents disponibles en fonction du département sélectionné
+   * @param departementId L&#x27;ID du département sélectionné
+   */
+  filterAgentsByDepartment(departementId: number | null): void {
+    console.log(&#x27;Filtrage des agents par département:&#x27;, departementId);
+    console.log(&#x27;Liste complète des agents:&#x27;, this.agents());
+    
+    if (!departementId) {
+      // Si aucun département n&#x27;est sélectionné, afficher tous les agents
+      console.log(&#x27;Aucun département sélectionné, affichage de tous les agents&#x27;);
+      this.agentsFiltered.set(this.agents());
+      return;
+    }
+    
+    // Filtrer les agents qui appartiennent au département sélectionné
+    const filteredAgents &#x3D; this.agents().filter(agent &#x3D;&gt; {
+      console.log(&#x27;Vérification de l\&#x27;agent:&#x27;, agent);
+      return agent.departementId &#x3D;&#x3D;&#x3D; departementId;
+    });
+    
+    console.log(&#x27;Agents filtrés pour le département &#x27; + departementId + &#x27;:&#x27;, filteredAgents);
+    
+    this.agentsFiltered.set(filteredAgents);
+    
+    // Réinitialiser l&#x27;agent sélectionné si l&#x27;agent actuel n&#x27;appartient pas au département
+    const currentAgentId &#x3D; this.ticketForm.get(&#x27;agentId&#x27;)?.value;
+    if (currentAgentId) {
+      const agentBelongsToDepartment &#x3D; filteredAgents.some(agent &#x3D;&gt; agent.id &#x3D;&#x3D;&#x3D; currentAgentId);
+      if (!agentBelongsToDepartment) {
+        console.log(&#x27;L\&#x27;agent sélectionné n\&#x27;appartient pas au département, réinitialisation&#x27;);
+        this.ticketForm.patchValue({ agentId: null });
+      }
+    }
+  }
+
+  handleError(message: string): void {
+    this.error.set(message);
+    this.loading.set(false);
+    this.notificationService.error(message);
+  }
+
+  /**
+   * Détermine si le composant est utilisé dans un contexte client
+   * @returns true si le composant est dans le contexte client, false sinon
+   */
+  isClientContext(): boolean {
+    const url &#x3D; this.router.url;
+    return url.includes(&#x27;/client/&#x27;);
+  }
+
+  // Getters pour les validations du formulaire
+  get sujetControl() { 
+    return this.ticketForm.get(&#x27;sujet&#x27;); 
+  }
+
+  get corpsControl() { 
+    return this.ticketForm.get(&#x27;corps&#x27;); 
+  }
+
+  get statutIdControl() { 
+    return this.ticketForm.get(&#x27;statutId&#x27;); 
+  }
+  get prioriteIdControl() { return this.ticketForm.get(&#x27;prioriteId&#x27;); }
+  get departementIdControl() { return this.ticketForm.get(&#x27;departementId&#x27;); }
+  get agentIdControl() { return this.ticketForm.get(&#x27;agentId&#x27;); }
+  
+  ngOnDestroy(): void {
+    // Émettre une valeur pour se désabonner de tous les observables
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;page-container&quot;&gt;
+  &lt;div class&#x3D;&quot;header-container&quot;&gt;
+    &lt;h1 class&#x3D;&quot;page-title&quot;&gt;{{ isEditing() ? &#x27;Modifier le ticket&#x27; : &#x27;Créer un ticket&#x27; }}&lt;/h1&gt;
+    &lt;div class&#x3D;&quot;actions&quot;&gt;
+      &lt;!-- Zone pour d&#x27;éventuelles actions supplémentaires --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;mat-card class&#x3D;&quot;ticket-form-card&quot;&gt;
+    &lt;mat-card-content&gt;
+      &lt;!-- Chargement --&gt;
+      &lt;div *ngIf&#x3D;&quot;loading()&quot; class&#x3D;&quot;loading-container&quot;&gt;
+        &lt;mat-spinner diameter&#x3D;&quot;40&quot;&gt;&lt;/mat-spinner&gt;
+      &lt;/div&gt;
+      
+      &lt;!-- Erreur --&gt;
+      &lt;div *ngIf&#x3D;&quot;error()&quot; class&#x3D;&quot;error-message&quot;&gt;
+        {{ error() }}
+      &lt;/div&gt;
+      
+      &lt;!-- Formulaire --&gt;
+      &lt;form [formGroup]&#x3D;&quot;ticketForm&quot; (ngSubmit)&#x3D;&quot;onSubmit()&quot; *ngIf&#x3D;&quot;!loading()&quot;&gt;
+        &lt;!-- Informations générales --&gt;
+          
+          &lt;!-- Agent Field (visible uniquement pour les admins et agents) --&gt;
+          &lt;mat-form-field *ngIf&#x3D;&quot;!isClientContext()&quot; appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;full-width&quot;&gt;
+            &lt;mat-label&gt;Assigné à&lt;/mat-label&gt;
+            &lt;mat-select formControlName&#x3D;&quot;agentId&quot;&gt;
+              &lt;mat-option *ngFor&#x3D;&quot;let agent of agentsFiltered()&quot; [value]&#x3D;&quot;agent.id&quot;&gt;
+                {{ agent.nom }} {{ agent.prenom }}
+              &lt;/mat-option&gt;
+            &lt;/mat-select&gt;
+            &lt;mat-icon matSuffix&gt;person&lt;/mat-icon&gt;
+            &lt;mat-error *ngIf&#x3D;&quot;agentIdControl?.hasError(&#x27;required&#x27;)&quot;&gt;
+              L&#x27;agent est requis
+            &lt;/mat-error&gt;
+          &lt;/mat-form-field&gt;
+
+          &lt;!-- Object Field --&gt;
+          &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;full-width&quot;&gt;
+            &lt;mat-label&gt;Objet&lt;/mat-label&gt;
+            &lt;input matInput formControlName&#x3D;&quot;sujet&quot; placeholder&#x3D;&quot;Entrez l&#x27;objet du ticket&quot;&gt;
+            &lt;mat-icon matSuffix&gt;subject&lt;/mat-icon&gt;
+            &lt;mat-error *ngIf&#x3D;&quot;sujetControl?.hasError(&#x27;required&#x27;)&quot;&gt;
+              L&#x27;objet est requis
+            &lt;/mat-error&gt;
+            &lt;mat-error *ngIf&#x3D;&quot;sujetControl?.hasError(&#x27;minlength&#x27;)&quot;&gt;
+              L&#x27;objet doit contenir au moins 5 caractères
+            &lt;/mat-error&gt;
+          &lt;/mat-form-field&gt;
+          
+          &lt;!-- Department Field --&gt;
+          &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;full-width&quot;&gt;
+            &lt;mat-label&gt;Département&lt;/mat-label&gt;
+            &lt;mat-select formControlName&#x3D;&quot;departementId&quot;&gt;
+              &lt;mat-option *ngFor&#x3D;&quot;let departement of departements()&quot; [value]&#x3D;&quot;departement.id&quot;&gt;
+                {{ departement.nom }}
+              &lt;/mat-option&gt;
+            &lt;/mat-select&gt;
+            &lt;mat-icon matSuffix&gt;business_center&lt;/mat-icon&gt;
+            &lt;mat-error *ngIf&#x3D;&quot;departementIdControl?.hasError(&#x27;required&#x27;)&quot;&gt;
+              Le département est requis
+            &lt;/mat-error&gt;
+          &lt;/mat-form-field&gt;
+          
+          &lt;!-- Status Field (visible uniquement pour les admins et agents) --&gt;
+          &lt;mat-form-field *ngIf&#x3D;&quot;!isClientContext()&quot; appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;full-width&quot;&gt;
+            &lt;mat-label&gt;Statut&lt;/mat-label&gt;
+            &lt;mat-select formControlName&#x3D;&quot;statutId&quot;&gt;
+              &lt;mat-option *ngFor&#x3D;&quot;let statut of statuts()&quot; [value]&#x3D;&quot;statut.id&quot;&gt;
+                &lt;div class&#x3D;&quot;select-option&quot;&gt;
+                  &lt;span class&#x3D;&quot;status-dot&quot; [style.background-color]&#x3D;&quot;statut.couleur&quot;&gt;&lt;/span&gt;
+                  {{ statut.nom }}
+                &lt;/div&gt;
+              &lt;/mat-option&gt;
+            &lt;/mat-select&gt;
+            &lt;mat-icon matSuffix&gt;flag&lt;/mat-icon&gt;
+          &lt;/mat-form-field&gt;
+
+          &lt;!-- Priority Field (visible uniquement pour les admins et agents) --&gt;
+          &lt;mat-form-field *ngIf&#x3D;&quot;!isClientContext()&quot; appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;full-width&quot;&gt;
+            &lt;mat-label&gt;Priorité&lt;/mat-label&gt;
+            &lt;mat-select formControlName&#x3D;&quot;prioriteId&quot;&gt;
+              &lt;mat-option *ngFor&#x3D;&quot;let priorite of priorites()&quot; [value]&#x3D;&quot;priorite.id&quot;&gt;
+                &lt;div class&#x3D;&quot;select-option&quot;&gt;
+                  &lt;span class&#x3D;&quot;priority-dot&quot; [style.background-color]&#x3D;&quot;priorite.couleur&quot;&gt;&lt;/span&gt;
+                  {{ priorite.nom }}
+                &lt;/div&gt;
+              &lt;/mat-option&gt;
+            &lt;/mat-select&gt;
+            &lt;mat-icon matSuffix&gt;priority_high&lt;/mat-icon&gt;
+          &lt;/mat-form-field&gt;
+        
+        &lt;!-- Section Corps du ticket --&gt;
+        &lt;h3 class&#x3D;&quot;section-label&quot;&gt;Corps du ticket&lt;/h3&gt;
+        &lt;div class&#x3D;&quot;rich-text-container&quot;&gt;
+          &lt;div appQuillEditor 
+              formControlName&#x3D;&quot;corps&quot; 
+              [modules]&#x3D;&quot;quillModules&quot; 
+              class&#x3D;&quot;rich-editor&quot;
+              [class.is-invalid]&#x3D;&quot;corpsControl?.invalid &amp;&amp; corpsControl?.touched&quot;&gt;
+            &lt;!-- La barre d&#x27;outils sera automatiquement rendue par Quill --&gt;
+          &lt;/div&gt;
+          
+          &lt;mat-error *ngIf&#x3D;&quot;corpsControl?.hasError(&#x27;required&#x27;) &amp;&amp; corpsControl?.touched&quot;&gt;
+            La description du ticket est requise
+          &lt;/mat-error&gt;
+          &lt;mat-error *ngIf&#x3D;&quot;corpsControl?.hasError(&#x27;minlength&#x27;) &amp;&amp; corpsControl?.touched&quot;&gt;
+            La description doit contenir au moins 10 caractères
+          &lt;/mat-error&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Actions --&gt;
+        &lt;div class&#x3D;&quot;form-actions&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; mat-stroked-button routerLink&#x3D;&quot;/admin/tickets&quot;&gt;
+            Annuler
+          &lt;/button&gt;
+          &lt;button type&#x3D;&quot;submit&quot; mat-flat-button color&#x3D;&quot;primary&quot; [disabled]&#x3D;&quot;ticketForm.invalid || loading()&quot;&gt;
+            &lt;mat-icon&gt;{{ isEditing() ? &#x27;save&#x27; : &#x27;add&#x27; }}&lt;/mat-icon&gt;
+            {{ isEditing() ? &#x27;Mettre à jour&#x27; : &#x27;Créer&#x27; }}
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/mat-card-content&gt;
+  &lt;/mat-card&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./ticket-form.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.page-container {
+  padding: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #1a2b47;
+  margin: 0;
+  position: relative;
+  padding-bottom: 0.5rem;
+  
+  &amp;::after {
+    content: &#x27;&#x27;;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #00a0b0, #1a2b47);
+    border-radius: 2px;
+  }
+}
+
+.ticket-form-card {
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #d32f2f;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.section-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a2b47;
+  margin: 1.5rem 0 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 0.5rem;
+}
+
+/* Rich text editor */
+.rich-text-container {
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rich-editor {
+  min-height: 200px;
+  
+  &amp;.is-invalid {
+    border-color: #f44336;
+  }
+}
+
+/* Options avec dots colorés */
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-dot,
+.priority-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Ajustement des champs Material */
+::ng-deep {
+  .mat-mdc-form-field-subscript-wrapper {
+    height: 0;
+  }
+  
+  .mat-mdc-form-field-infix {
+    min-height: 48px;
+  }
+  
+  .mat-mdc-select-value {
+    color: rgba(0, 0, 0, 0.87);
+  }
+  
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-floating-label--required::after {
+    color: #f44336;
+  }
+}
+
+/* Styles Quill Editor */
+::ng-deep {
+  .ql-toolbar.ql-snow {
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    background-color: #f9f9f9;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    padding: 8px;
+    
+    .ql-formats {
+      margin-right: 8px;
+    }
+    
+    button {
+      &amp;.ql-active, &amp;:hover {
+        color: #25cdb0;
+      }
+    }
+  }
+  
+  .ql-container.ql-snow {
+    border: none;
+    font-family: inherit;
+  }
+  
+  .ql-editor {
+    min-height: 180px;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.87);
+    line-height: 1.5;
+  }
+}
+
+/* Styles des boutons d&#x27;action */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  
+  button[color&#x3D;&quot;primary&quot;] {
+    background-color: #25cdb0 !important;
+  }
+  
+  .mat-mdc-button-base {
+    min-width: 90px;
+    font-size: 14px;
+    
+    .mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+      margin-right: 4px;
+    }
+  }
+}
+
+/* Additional styling for select dropdowns */
+.form-select {
+  appearance: none;
+  background-image: url(&quot;data:image/svg+xml;charset&#x3D;UTF-8,%3csvg xmlns&#x3D;&#x27;http://www.w3.org/2000/svg&#x27; viewBox&#x3D;&#x27;0 0 24 24&#x27; fill&#x3D;&#x27;none&#x27; stroke&#x3D;&#x27;%23757575&#x27; stroke-width&#x3D;&#x27;2&#x27; stroke-linecap&#x3D;&#x27;round&#x27; stroke-linejoin&#x3D;&#x27;round&#x27;%3e%3cpolyline points&#x3D;&#x27;6,9 12,15 18,9&#x27;%3e%3c/polyline%3e%3c/svg%3e&quot;);
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.8em;
+  padding-right: 2rem;
+}
+
+/* Styles pour l&#x27;éditeur Quill avec barre d&#x27;outils visible */
+:host ::ng-deep {
+  .ql-toolbar {
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 6px;
+    background-color: #f9f9f9;
+    
+    button {
+      height: 24px;
+      width: 24px;
+      margin: 0 2px;
+      
+      &amp;:hover {
+        color: #4caf50;
+      }
+      
+      &amp;.ql-active {
+        color: #4caf50;
+      }
+    }
+    
+    .ql-formats {
+      margin-right: 8px;
+    }
+  }
+  
+  .ql-container {
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    height: 150px;
+  }
+  
+  .ql-editor {
+    padding: 12px;
+    
+    &amp;.ql-blank::before {
+      font-style: normal;
+      color: #bdbdbd;
+    }
+  }
+  
+  /* Styles pour l&#x27;intégration avec Angular Material */
+  .mat-mdc-form-field {
+    width: 100%;
+  }
+
+  /* Support pour les états des étiquettes */
+  .etiquettes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.5rem;
+    
+    .etiquette-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid #e0e0e0;
+      background-color: #f9f9f9;
+      font-size: 12px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #555;
+      
+      &amp;:hover {
+        background-color: #f1f1f1;
+      }
+      
+      &amp;.selected {
+        background-color: #e8f5e9;
+        border-color: #a5d6a7;
+        color: #4caf50;
+      }
+      
+      .check-icon {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+  
+  /* Styles pour les erreurs */
+  .error-message {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+  }
+  
+  /* Loading indicator */
+  .loading-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    
+    .loading-icon {
+      font-size: 2rem;
+      color: #3498db;
+      margin-bottom: 1rem;
+      animation: spin 1.5s infinite linear;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  }
+  
+  /* Error container */
+  .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    
+    .error-icon {
+      font-size: 2rem;
+      color: #e74c3c;
+      margin-bottom: 1rem;
+    }
+    
+    p {
+      margin-bottom: 1rem;
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="page-container">  <div class="header-container">    <h1 class="page-title">{{ isEditing() ? \'Modifier le ticket\' : \'Créer un ticket\' }}</h1>    <div class="actions">      <!-- Zone pour d\'éventuelles actions supplémentaires -->    </div>  </div>  <mat-card class="ticket-form-card">    <mat-card-content>      <!-- Chargement -->      <div *ngIf="loading()" class="loading-container">        <mat-spinner diameter="40"></mat-spinner>      </div>            <!-- Erreur -->      <div *ngIf="error()" class="error-message">        {{ error() }}      </div>            <!-- Formulaire -->      <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()" *ngIf="!loading()">        <!-- Informations générales -->                    <!-- Agent Field (visible uniquement pour les admins et agents) -->          <mat-form-field *ngIf="!isClientContext()" appearance="outline" class="full-width">            <mat-label>Assigné à</mat-label>            <mat-select formControlName="agentId">              <mat-option *ngFor="let agent of agentsFiltered()" [value]="agent.id">                {{ agent.nom }} {{ agent.prenom }}              </mat-option>            </mat-select>            <mat-icon matSuffix>person</mat-icon>            <mat-error *ngIf="agentIdControl?.hasError(\'required\')">              L\'agent est requis            </mat-error>          </mat-form-field>          <!-- Object Field -->          <mat-form-field appearance="outline" class="full-width">            <mat-label>Objet</mat-label>            <input matInput formControlName="sujet" placeholder="Entrez l\'objet du ticket">            <mat-icon matSuffix>subject</mat-icon>            <mat-error *ngIf="sujetControl?.hasError(\'required\')">              L\'objet est requis            </mat-error>            <mat-error *ngIf="sujetControl?.hasError(\'minlength\')">              L\'objet doit contenir au moins 5 caractères            </mat-error>          </mat-form-field>                    <!-- Department Field -->          <mat-form-field appearance="outline" class="full-width">            <mat-label>Département</mat-label>            <mat-select formControlName="departementId">              <mat-option *ngFor="let departement of departements()" [value]="departement.id">                {{ departement.nom }}              </mat-option>            </mat-select>            <mat-icon matSuffix>business_center</mat-icon>            <mat-error *ngIf="departementIdControl?.hasError(\'required\')">              Le département est requis            </mat-error>          </mat-form-field>                    <!-- Status Field (visible uniquement pour les admins et agents) -->          <mat-form-field *ngIf="!isClientContext()" appearance="outline" class="full-width">            <mat-label>Statut</mat-label>            <mat-select formControlName="statutId">              <mat-option *ngFor="let statut of statuts()" [value]="statut.id">                <div class="select-option">                  <span class="status-dot" [style.background-color]="statut.couleur"></span>                  {{ statut.nom }}                </div>              </mat-option>            </mat-select>            <mat-icon matSuffix>flag</mat-icon>          </mat-form-field>          <!-- Priority Field (visible uniquement pour les admins et agents) -->          <mat-form-field *ngIf="!isClientContext()" appearance="outline" class="full-width">            <mat-label>Priorité</mat-label>            <mat-select formControlName="prioriteId">              <mat-option *ngFor="let priorite of priorites()" [value]="priorite.id">                <div class="select-option">                  <span class="priority-dot" [style.background-color]="priorite.couleur"></span>                  {{ priorite.nom }}                </div>              </mat-option>            </mat-select>            <mat-icon matSuffix>priority_high</mat-icon>          </mat-form-field>                <!-- Section Corps du ticket -->        <h3 class="section-label">Corps du ticket</h3>        <div class="rich-text-container">          <div appQuillEditor               formControlName="corps"               [modules]="quillModules"               class="rich-editor"              [class.is-invalid]="corpsControl?.invalid && corpsControl?.touched">            <!-- La barre d\'outils sera automatiquement rendue par Quill -->          </div>                    <mat-error *ngIf="corpsControl?.hasError(\'required\') && corpsControl?.touched">            La description du ticket est requise          </mat-error>          <mat-error *ngIf="corpsControl?.hasError(\'minlength\') && corpsControl?.touched">            La description doit contenir au moins 10 caractères          </mat-error>        </div>        <!-- Actions -->        <div class="form-actions">          <button type="button" mat-stroked-button routerLink="/admin/tickets">            Annuler          </button>          <button type="submit" mat-flat-button color="primary" [disabled]="ticketForm.invalid || loading()">            <mat-icon>{{ isEditing() ? \'save\' : \'add\' }}</mat-icon>            {{ isEditing() ? \'Mettre à jour\' : \'Créer\' }}          </button>        </div>      </form>    </mat-card-content>  </mat-card></div></div>'
+    var COMPONENTS = [{'name': 'AdminLayoutComponent', 'selector': 'app-admin-layout'},{'name': 'AgentAccountSettingsComponent', 'selector': 'app-agent-account-settings'},{'name': 'AgentDashboardComponent', 'selector': 'app-agent-dashboard'},{'name': 'AgentLayoutComponent', 'selector': 'app-agent-layout'},{'name': 'AgentTicketsComponent', 'selector': 'app-agent-tickets'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AutoHideSpinnerComponent', 'selector': 'app-auto-hide-spinner'},{'name': 'BaseLayoutComponent', 'selector': 'app-base-layout'},{'name': 'ClientAccountSettingsComponent', 'selector': 'app-client-account-settings'},{'name': 'ClientDashboardComponent', 'selector': 'app-client-dashboard'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientTicketsComponent', 'selector': 'app-client-tickets'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'CreateTicketComponent', 'selector': 'app-create-ticket'},{'name': 'CreateTicketDialogComponent', 'selector': 'app-create-ticket-dialog'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartementFormComponent', 'selector': 'app-departement-form'},{'name': 'DepartementsComponent', 'selector': 'app-departements'},{'name': 'EditTicketComponent', 'selector': 'app-edit-ticket'},{'name': 'EtiquetteFormComponent', 'selector': 'app-etiquette-form'},{'name': 'EtiquettesComponent', 'selector': 'app-etiquettes'},{'name': 'LoaderComponent', 'selector': 'app-loader'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PrioriteEditComponent', 'selector': 'app-priorite-edit'},{'name': 'PrioritesComponent', 'selector': 'app-priorites'},{'name': 'PriorityBadgeComponent', 'selector': 'app-priority-badge'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ReglagesComponent', 'selector': 'app-reglages'},{'name': 'RoleEditComponent', 'selector': 'app-role-edit'},{'name': 'RolesComponent', 'selector': 'app-roles'},{'name': 'StatusBadgeComponent', 'selector': 'app-status-badge'},{'name': 'StatutFormComponent', 'selector': 'app-statut-form'},{'name': 'StatutListComponent', 'selector': 'app-statut-list'},{'name': 'StatutsComponent', 'selector': 'app-statuts'},{'name': 'SyncManagerComponent', 'selector': 'app-sync-manager'},{'name': 'TicketDetailComponent', 'selector': 'app-ticket-detail'},{'name': 'TicketDetailsComponent', 'selector': 'app-ticket-details'},{'name': 'TicketFormComponent', 'selector': 'app-ticket-form'},{'name': 'TicketsComponent', 'selector': 'app-tickets'},{'name': 'UtilisateurFormComponent', 'selector': 'app-utilisateur-form'},{'name': 'UtilisateursComponent', 'selector': 'app-utilisateurs'}];
+    var DIRECTIVES = [{'name': 'QuillEditorDirective', 'selector': '[appQuillEditor]'},{'name': 'TrackByPropertyDirective', 'selector': '[ngFor][trackByProperty]'}];
+    var ACTUAL_COMPONENT = {'name': 'TicketFormComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'TicketFormComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

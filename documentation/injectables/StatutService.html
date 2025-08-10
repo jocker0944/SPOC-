@@ -1,0 +1,1143 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >StatutService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/core/services/statut.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service centralisé pour gérer les statuts dans l&#39;application.
+Utilise BehaviorSubject pour fournir un état réactif partagé entre les composants.</p>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#error$" >error$</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#errorSubject" >errorSubject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#initialStatuts" >initialStatuts</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#lastId" >lastId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#loading$" >loading$</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadingSubject" >loadingSubject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#statuts" >statuts</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#statuts$" >statuts$</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#statutsSubject" >statutsSubject</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#statutsTries" >statutsTries</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#createStatut" >createStatut</a>
+                            </li>
+                            <li>
+                                <a href="#deleteStatut" >deleteStatut</a>
+                            </li>
+                            <li>
+                                <a href="#loadStatuts" >loadStatuts</a>
+                            </li>
+                            <li>
+                                <a href="#updateStatut" >updateStatut</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/core/services/statut.service.ts:50</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createStatut"></a>
+                    <span class="name">
+                        <span ><b>createStatut</b></span>
+                        <a href="#createStatut"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createStatut(statutData: Omit<Statut | id>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="93"
+                                    class="link-to-prism">src/app/core/services/statut.service.ts:93</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée un nouveau statut</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>statutData</td>
+                                            <td>
+                                                        <code>Omit&lt;Statut | id&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Statut&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteStatut"></a>
+                    <span class="name">
+                        <span ><b>deleteStatut</b></span>
+                        <a href="#deleteStatut"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteStatut(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="183"
+                                    class="link-to-prism">src/app/core/services/statut.service.ts:183</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime un statut</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;boolean&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadStatuts"></a>
+                    <span class="name">
+                        <span ><b>loadStatuts</b></span>
+                        <a href="#loadStatuts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadStatuts()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/core/services/statut.service.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste des statuts depuis l&#39;API (simulée)</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateStatut"></a>
+                    <span class="name">
+                        <span ><b>updateStatut</b></span>
+                        <a href="#updateStatut"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateStatut(statut: <a href="../interfaces/Statut.html" target="_self">Statut</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="143"
+                                    class="link-to-prism">src/app/core/services/statut.service.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour un statut existant</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>statut</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Statut.html" target="_self" >Statut</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;Statut&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toSignal(this.error$, { initialValue: null as string | null })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/core/services/statut.service.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error$"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>error$</b></span>
+                        <a href="#error$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.errorSubject.asObservable()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/core/services/statut.service.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorSubject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>errorSubject</b></span>
+                        <a href="#errorSubject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new BehaviorSubject&lt;string | null&gt;(null)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/core/services/statut.service.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initialStatuts"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initialStatuts</b></span>
+                        <a href="#initialStatuts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Statut[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { id: 1, nom: &#x27;Ouvert&#x27;, description: &#x27;Ticket ouvert en attente de traitement&#x27;, couleur: &#x27;#28a745&#x27;, ordre: 10, final: false },
+    { id: 2, nom: &#x27;En attente&#x27;, description: &#x27;Ticket en attente d\&#x27;information ou d\&#x27;action du client&#x27;, couleur: &#x27;#ffc107&#x27;, ordre: 20, final: false },
+    { id: 3, nom: &#x27;En cours&#x27;, description: &#x27;Ticket en cours de traitement par un agent&#x27;, couleur: &#x27;#17a2b8&#x27;, ordre: 30, final: false },
+    { id: 4, nom: &#x27;Fermé&#x27;, description: &#x27;Ticket résolu et fermé&#x27;, couleur: &#x27;#6c757d&#x27;, ordre: 40, final: true }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/core/services/statut.service.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lastId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>lastId</b></span>
+                        <a href="#lastId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>5</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/core/services/statut.service.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toSignal(this.loading$, { initialValue: false })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/core/services/statut.service.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading$"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>loading$</b></span>
+                        <a href="#loading$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.loadingSubject.asObservable()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/core/services/statut.service.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingSubject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadingSubject</b></span>
+                        <a href="#loadingSubject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new BehaviorSubject&lt;boolean&gt;(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/core/services/statut.service.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statuts"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>statuts</b></span>
+                        <a href="#statuts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>toSignal(this.statuts$, { initialValue: [] as Statut[] })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/core/services/statut.service.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statuts$"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>statuts$</b></span>
+                        <a href="#statuts$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.statutsSubject.asObservable()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/core/services/statut.service.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statutsSubject"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>statutsSubject</b></span>
+                        <a href="#statutsSubject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new BehaviorSubject&lt;Statut[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/core/services/statut.service.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statutsTries"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>statutsTries</b></span>
+                        <a href="#statutsTries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>computed(() &#x3D;&gt; [...this.statuts()].sort((a, b) &#x3D;&gt; a.ordre - b.ordre))</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/core/services/statut.service.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, inject, signal, computed } from &#x27;@angular/core&#x27;;
+import { BehaviorSubject, Observable, of } from &#x27;rxjs&#x27;;
+import { delay, finalize, tap, catchError } from &#x27;rxjs/operators&#x27;;
+import { toSignal } from &#x27;@angular/core/rxjs-interop&#x27;;
+
+export interface Statut {
+  id: number;
+  nom: string;
+  description?: string;
+  couleur: string;
+  ordre: number;
+  final: boolean;
+}
+
+/**
+ * Service centralisé pour gérer les statuts dans l&#x27;application.
+ * Utilise BehaviorSubject pour fournir un état réactif partagé entre les composants.
+ */
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class StatutService {
+  // BehaviorSubjects pour l&#x27;état interne
+  private statutsSubject &#x3D; new BehaviorSubject&lt;Statut[]&gt;([]);
+  private loadingSubject &#x3D; new BehaviorSubject&lt;boolean&gt;(false);
+  private errorSubject &#x3D; new BehaviorSubject&lt;string | null&gt;(null);
+
+  // Observables exposés publiquement
+  readonly statuts$ &#x3D; this.statutsSubject.asObservable();
+  readonly loading$ &#x3D; this.loadingSubject.asObservable();
+  readonly error$ &#x3D; this.errorSubject.asObservable();
+  
+  // Signaux réactifs pour une meilleure intégration avec les composants qui utilisent des signaux
+  readonly statuts &#x3D; toSignal(this.statuts$, { initialValue: [] as Statut[] });
+  readonly loading &#x3D; toSignal(this.loading$, { initialValue: false });
+  readonly error &#x3D; toSignal(this.error$, { initialValue: null as string | null });
+  
+  // Signal dérivé pour obtenir les statuts triés par ordre
+  readonly statutsTries &#x3D; computed(() &#x3D;&gt; [...this.statuts()].sort((a, b) &#x3D;&gt; a.ordre - b.ordre));
+
+  // ID pour simuler un backend
+  private lastId &#x3D; 5;
+
+  // Données initiales pour simuler une API
+  private initialStatuts: Statut[] &#x3D; [
+    { id: 1, nom: &#x27;Ouvert&#x27;, description: &#x27;Ticket ouvert en attente de traitement&#x27;, couleur: &#x27;#28a745&#x27;, ordre: 10, final: false },
+    { id: 2, nom: &#x27;En attente&#x27;, description: &#x27;Ticket en attente d\&#x27;information ou d\&#x27;action du client&#x27;, couleur: &#x27;#ffc107&#x27;, ordre: 20, final: false },
+    { id: 3, nom: &#x27;En cours&#x27;, description: &#x27;Ticket en cours de traitement par un agent&#x27;, couleur: &#x27;#17a2b8&#x27;, ordre: 30, final: false },
+    { id: 4, nom: &#x27;Fermé&#x27;, description: &#x27;Ticket résolu et fermé&#x27;, couleur: &#x27;#6c757d&#x27;, ordre: 40, final: true }
+  ];
+
+  constructor() {
+    console.log(&#x27;StatutService initialisé&#x27;);
+    // Charger les statuts au démarrage du service
+    this.loadStatuts();
+  }
+
+  /**
+   * Charge la liste des statuts depuis l&#x27;API (simulée)
+   */
+  loadStatuts(): void {
+    console.log(&#x27;StatutService: Chargement des statuts...&#x27;);
+    
+    this.loadingSubject.next(true);
+    this.errorSubject.next(null);
+
+    // Simulation d&#x27;appel API avec délai
+    of(this.initialStatuts)
+      .pipe(
+        delay(700), // Délai simulé
+        tap(data &#x3D;&gt; {
+          console.log(&#x27;StatutService: Statuts chargés avec succès&#x27;, data);
+          // Trie les statuts par ordre
+          const sortedStatuts &#x3D; [...data].sort((a, b) &#x3D;&gt; a.ordre - b.ordre);
+          this.statutsSubject.next(sortedStatuts);
+        }),
+        catchError(error &#x3D;&gt; {
+          console.error(&#x27;StatutService: Erreur lors du chargement des statuts&#x27;, error);
+          this.errorSubject.next(&#x27;Impossible de charger les statuts. Veuillez réessayer.&#x27;);
+          return of([]);
+        }),
+        finalize(() &#x3D;&gt; {
+          console.log(&#x27;StatutService: Fin du chargement&#x27;);
+          this.loadingSubject.next(false);
+        })
+      )
+      .subscribe();
+  }
+
+  /**
+   * Crée un nouveau statut
+   */
+  createStatut(statutData: Omit&lt;Statut, &#x27;id&#x27;&gt;): Observable&lt;Statut&gt; {
+    this.loadingSubject.next(true);
+
+    // Génère un ID unique
+    this.lastId++;
+    
+    // Définir automatiquement l&#x27;ordre si non fourni
+    let ordre &#x3D; statutData.ordre;
+    if (!ordre) {
+      const currentStatuts &#x3D; this.statutsSubject.value;
+      ordre &#x3D; currentStatuts.length &gt; 0 
+        ? Math.max(...currentStatuts.map(s &#x3D;&gt; s.ordre)) + 10 
+        : 10;
+    }
+
+    const newStatut: Statut &#x3D; {
+      ...statutData,
+      ordre,
+      id: this.lastId
+    };
+
+    return of(newStatut).pipe(
+      delay(500),
+      tap(statut &#x3D;&gt; {
+        // Ajoute le statut à la liste existante
+        const currentStatuts &#x3D; this.statutsSubject.value;
+        const updatedStatuts &#x3D; [...currentStatuts, statut].sort((a, b) &#x3D;&gt; a.ordre - b.ordre);
+        
+        // Met à jour le BehaviorSubject avec la nouvelle liste et déclenche la réactivité
+        this.statutsSubject.next(updatedStatuts);
+        
+        // Mettre à jour les données initiales pour conserver la cohérence sur les rechargements
+        this.initialStatuts &#x3D; [...updatedStatuts];
+        
+        console.log(&#x60;StatutService: Statut &quot;${statut.nom}&quot; créé avec succès&#x60;, statut);
+      }),
+      catchError(error &#x3D;&gt; {
+        console.error(&#x27;StatutService: Erreur lors de la création du statut&#x27;, error);
+        this.errorSubject.next(&#x27;Impossible de créer le statut. Veuillez réessayer.&#x27;);
+        throw error;
+      }),
+      finalize(() &#x3D;&gt; {
+        this.loadingSubject.next(false);
+      })
+    );
+  }
+
+  /**
+   * Met à jour un statut existant
+   */
+  updateStatut(statut: Statut): Observable&lt;Statut&gt; {
+    this.loadingSubject.next(true);
+
+    return of(statut).pipe(
+      delay(500),
+      tap(updatedStatut &#x3D;&gt; {
+        // Remplace le statut dans la liste
+        const currentStatuts &#x3D; this.statutsSubject.value;
+        const updatedStatuts &#x3D; currentStatuts.map(s &#x3D;&gt; 
+          s.id &#x3D;&#x3D;&#x3D; updatedStatut.id ? updatedStatut : s
+        ).sort((a, b) &#x3D;&gt; a.ordre - b.ordre);
+        
+        // Met à jour le BehaviorSubject avec la nouvelle liste
+        this.statutsSubject.next(updatedStatuts);
+        
+        // Mettre à jour les données initiales pour conserver la cohérence
+        this.initialStatuts &#x3D; [...updatedStatuts];
+        
+        // Notifier les consommateurs de ce service avec une force de propagation maximale
+        setTimeout(() &#x3D;&gt; {
+          // Force le déclenchement d&#x27;un nouveau cycle de détection de changements
+          this.statutsSubject.next([...updatedStatuts]);
+        }, 0);
+        
+        console.log(&#x60;StatutService: Statut &quot;${updatedStatut.nom}&quot; mis à jour avec succès&#x60;, updatedStatut);
+      }),
+      catchError(error &#x3D;&gt; {
+        console.error(&#x27;StatutService: Erreur lors de la mise à jour du statut&#x27;, error);
+        this.errorSubject.next(&#x27;Impossible de mettre à jour le statut. Veuillez réessayer.&#x27;);
+        throw error;
+      }),
+      finalize(() &#x3D;&gt; {
+        this.loadingSubject.next(false);
+      })
+    );
+  }
+
+  /**
+   * Supprime un statut
+   */
+  deleteStatut(id: number): Observable&lt;boolean&gt; {
+    this.loadingSubject.next(true);
+
+    return of(true).pipe(
+      delay(500),
+      tap(() &#x3D;&gt; {
+        const currentStatuts &#x3D; this.statutsSubject.value;
+        const statut &#x3D; currentStatuts.find(s &#x3D;&gt; s.id &#x3D;&#x3D;&#x3D; id);
+        const updatedStatuts &#x3D; currentStatuts.filter(s &#x3D;&gt; s.id !&#x3D;&#x3D; id);
+        
+        // Met à jour le BehaviorSubject avec la nouvelle liste
+        this.statutsSubject.next(updatedStatuts);
+        
+        // Mettre à jour les données initiales pour conserver la cohérence
+        this.initialStatuts &#x3D; [...updatedStatuts];
+        
+        // Force une propagation complète pour s&#x27;assurer que tous les composants sont notifiés
+        setTimeout(() &#x3D;&gt; {
+          this.statutsSubject.next([...updatedStatuts]);
+        }, 0);
+        
+        console.log(&#x60;StatutService: Statut ${statut?.nom || &#x27;#&#x27; + id} supprimé avec succès&#x60;);
+      }),
+      catchError(error &#x3D;&gt; {
+        console.error(&#x27;StatutService: Erreur lors de la suppression du statut&#x27;, error);
+        this.errorSubject.next(&#x27;Impossible de supprimer le statut. Veuillez réessayer.&#x27;);
+        throw error;
+      }),
+      finalize(() &#x3D;&gt; {
+        this.loadingSubject.next(false);
+      })
+    );
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'StatutService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

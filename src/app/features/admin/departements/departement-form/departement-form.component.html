@@ -1,0 +1,143 @@
+<div class="form-container">
+  <div class="page-title">
+    {{ isEditMode ? 'Modifier le département' : 'Nouveau département' }}
+  </div>
+  <div class="title-underline"></div>
+
+  <div *ngIf="loading()" class="loading-overlay">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+  
+  <form [formGroup]="departementForm" (ngSubmit)="submitForm()">
+    <!-- Informations de base -->
+    <div class="form-card">
+      <h2 class="form-section-title">Informations générales</h2>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Nom du département</mat-label>
+          <input matInput formControlName="nom" placeholder="Saisir le nom du département" required>
+          <mat-error *ngIf="departementForm.get('nom')?.hasError('required')">
+            Le nom du département est requis
+          </mat-error>
+          <mat-error *ngIf="departementForm.get('nom')?.hasError('minlength')">
+            Le nom doit contenir au moins 2 caractères
+          </mat-error>
+          <mat-error *ngIf="departementForm.get('nom')?.hasError('maxlength')">
+            Le nom ne doit pas dépasser 100 caractères
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea 
+            matInput 
+            formControlName="description" 
+            placeholder="Description du département et de ses fonctions" 
+            rows="3">
+          </textarea>
+          <mat-error *ngIf="departementForm.get('description')?.hasError('maxlength')">
+            La description ne doit pas dépasser 500 caractères
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-checkbox formControlName="actif" color="primary">Département actif</mat-checkbox>
+      </div>
+    </div>
+    
+    <!-- Agents associés -->
+    <div class="form-card">
+      <h2 class="form-section-title">Agents du département</h2>
+      
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Rechercher un agent</mat-label>
+        <input matInput placeholder="Rechercher par nom, prénom ou email" (input)="filterAgents($event)">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+      
+      <!-- Liste des agents disponibles -->
+      <div *ngIf="filteredAgents().length > 0">
+        <h3 style="font-size: 14px; font-weight: 500; margin: 16px 0 8px 0; color: rgba(0,0,0,0.7);">
+          Agents disponibles:
+        </h3>
+        
+        <div class="agent-list">
+          <div *ngFor="let agent of filteredAgents()" class="agent-item">
+            <div class="agent-info">
+              <div class="agent-name">{{ agent.prenom }} {{ agent.nom }}</div>
+              <div class="agent-role">{{ agent.email }} • {{ agent.role }}</div>
+            </div>
+            
+            <button 
+              type="button"
+              mat-icon-button 
+              color="primary" 
+              (click)="addAgent(agent)" 
+              [disabled]="submitting()">
+              <mat-icon>add_circle</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Liste des agents sélectionnés -->
+      <div *ngIf="selectedAgents.length > 0">
+        <h3 style="font-size: 14px; font-weight: 500; margin: 16px 0 8px 0; color: rgba(0,0,0,0.7);">
+          Agents assignés:
+        </h3>
+        
+        <div class="agent-list">
+          <div *ngFor="let agent of selectedAgents" class="agent-item">
+            <div class="agent-info">
+              <div class="agent-name">{{ agent.prenom }} {{ agent.nom }}</div>
+              <div class="agent-role">{{ agent.email }} • {{ agent.role }}</div>
+            </div>
+            
+            <button 
+              type="button"
+              mat-icon-button 
+              color="warn" 
+              (click)="removeAgent(agent)" 
+              [disabled]="submitting()">
+              <mat-icon>remove_circle</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div *ngIf="selectedAgents.length === 0 && filteredAgents().length === 0" 
+           style="text-align: center; padding: 20px; color: rgba(0,0,0,0.6);">
+        <mat-icon style="font-size: 48px; height: 48px; width: 48px; opacity: 0.3;">people</mat-icon>
+        <p>Aucun agent disponible</p>
+      </div>
+    </div>
+    
+    <!-- Boutons d'action -->
+    <div class="action-buttons">
+      <button 
+        type="button" 
+        mat-button 
+        class="cancel-button" 
+        (click)="cancelForm()" 
+        [disabled]="submitting()">
+        Annuler
+      </button>
+      
+      <button 
+        type="submit" 
+        mat-flat-button 
+        class="submit-button" 
+        [disabled]="departementForm.invalid || submitting()">
+        <mat-icon *ngIf="submitting()">
+          <mat-spinner diameter="20" color="accent"></mat-spinner>
+        </mat-icon>
+        <span *ngIf="!submitting()">{{ isEditMode ? 'Mettre à jour' : 'Créer' }}</span>
+        <span *ngIf="submitting()">Enregistrement...</span>
+      </button>
+    </div>
+  </form>
+</div>

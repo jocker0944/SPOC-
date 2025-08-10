@@ -1,0 +1,48 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "useDefineForClassFields": false,
+    "lib": ["ES2022", "dom"]
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "include": [
+    "src/main.ts",
+    "src/polyfills.ts",
+    "src/app/**/*.ts"
+  ],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/testing/**/*.ts",
+    "src/app/features/agent/tickets/agent-tickets-routing.module.ts",
+    "src/app/features/agent/tickets/create-ticket-dialog.component.ts",
+    "src/app/core/services/secure-navigation.service.ts",
+    "src/app/shared/animations/fade-in.animation.ts",
+    "src/app/shared/components/assign-ticket-dialog/assign-ticket-dialog.component.ts",
+    "src/app/shared/components/direct-priority-badge/direct-priority-badge.component.ts",
+    "src/app/shared/components/direct-status-badge/direct-status-badge.component.ts",
+    "src/app/shared/directives/image-resize.directive.ts",
+    "src/environments/environment.ts",
+    "src/environments/environment.prod.ts"
+  ]
+}

@@ -1,0 +1,158 @@
+<div class="role-edit-container">
+  <!-- En-tête -->
+  <div class="header">
+    <div class="header-title">
+      <button mat-icon-button (click)="onCancel()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="title-wrapper">
+        <h1>{{ isEditMode() ? 'Modifier le rôle' : 'Nouveau rôle' }}</h1>
+        <div class="title-underline"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="loading()" class="loading-section">
+    <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+    <p>Chargement du rôle...</p>
+  </div>
+
+  <!-- Formulaire -->
+  <form id="roleForm" [formGroup]="roleForm" (ngSubmit)="onSubmit()" *ngIf="!loading()">
+    <div class="form-layout">
+      
+      <!-- Informations générales -->
+      <mat-card class="form-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>info</mat-icon>
+            Informations générales
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nom du rôle</mat-label>
+              <input matInput formControlName="nom" placeholder="Ex: Superviseur">
+              <mat-error>{{ getFieldError('nom') }}</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <div class="status-toggle">
+              <mat-slide-toggle formControlName="actif">
+                <span class="toggle-label">Rôle actif</span>
+              </mat-slide-toggle>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Permissions -->
+      <mat-card class="form-card permissions-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>security</mat-icon>
+            Permissions
+          </mat-card-title>
+          <mat-card-subtitle>
+            <mat-chip class="selected-count">
+              {{ getSelectedPermissionsCount() }} / {{ availablePermissions.length }} permissions sélectionnées
+            </mat-chip>
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div formGroupName="permissions" class="permissions-section">
+            
+            <!-- Groupes de permissions -->
+            <div *ngFor="let group of permissionGroups" class="permission-group">
+              <div class="group-header">
+                <mat-checkbox 
+                  [checked]="isGroupFullySelected(group.permissions)"
+                  [indeterminate]="isGroupPartiallySelected(group.permissions)"
+                  (change)="toggleGroupPermissions(group.permissions, $event.checked)">
+                  <span class="group-title">{{ group.name }}</span>
+                </mat-checkbox>
+              </div>
+
+              <mat-divider></mat-divider>
+
+              <div class="group-permissions">
+                <div *ngFor="let permCode of group.permissions" class="permission-item">
+                  <ng-container *ngFor="let perm of availablePermissions">
+                    <div *ngIf="perm.code === permCode" class="permission-content">
+                      <mat-checkbox [formControlName]="perm.code">
+                        <div class="permission-info">
+                          <span class="permission-label">{{ perm.label }}</span>
+                          <span class="permission-description">{{ perm.description }}</span>
+                        </div>
+                      </mat-checkbox>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <!-- Résumé des erreurs -->
+    <div *ngIf="hasFormErrors()" class="form-errors">
+      <mat-icon>error</mat-icon>
+      <span>Veuillez corriger les erreurs dans le formulaire</span>
+    </div>
+  </form>
+
+  <!-- Aperçu des permissions sélectionnées -->
+  <mat-card class="preview-card" *ngIf="!loading() && getSelectedPermissionsCount() > 0">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>preview</mat-icon>
+        Aperçu des permissions
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="selected-permissions">
+        <mat-chip-listbox>
+          <ng-container formGroupName="permissions">
+            <mat-chip *ngFor="let perm of availablePermissions" 
+                     [class.selected]="roleForm.get('permissions.' + perm.code)?.value">
+              <span *ngIf="roleForm.get('permissions.' + perm.code)?.value">
+                {{ perm.label }}
+              </span>
+            </mat-chip>
+          </ng-container>
+        </mat-chip-listbox>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Boutons d'action -->
+  <div class="action-buttons">
+    <button 
+      type="button" 
+      mat-button 
+      class="cancel-button" 
+      (click)="cancel()" 
+      [disabled]="loading()">
+      Annuler
+    </button>
+    
+    <button 
+      type="button" 
+      mat-flat-button 
+      class="submit-button" 
+      (click)="onSubmit()"
+      [disabled]="loading()">
+      <mat-icon *ngIf="loading()">
+        <mat-spinner diameter="20" color="accent"></mat-spinner>
+      </mat-icon>
+      <span *ngIf="!loading()">{{ isEditMode() ? 'Mettre à jour' : 'Créer' }}</span>
+      <span *ngIf="loading()">Enregistrement...</span>
+    </button>
+  </div>
+</div>

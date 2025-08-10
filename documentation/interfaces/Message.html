@@ -1,0 +1,1026 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Message</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/features/agent/tickets/ticket-details.component.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#contenu" 
+>
+                                            contenu
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#date" 
+>
+                                            date
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#expediteur" 
+>
+                                            expediteur
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="contenu"></a>
+                                        <span class="name "><b>contenu</b>
+                                            <a href="#contenu">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>contenu:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="date"></a>
+                                        <span class="name "><b>date</b>
+                                            <a href="#date">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>date:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="expediteur"></a>
+                                        <span class="name "><b>expediteur</b>
+                                            <a href="#expediteur">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>expediteur:     <code>&quot;Client&quot; | &quot;Agent&quot;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>&quot;Client&quot; | &quot;Agent&quot;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, OnDestroy, inject, signal } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { FormsModule, ReactiveFormsModule, FormControl, Validators } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, Router, RouterModule } from &#x27;@angular/router&#x27;;
+import { Subject } from &#x27;rxjs&#x27;;
+import { takeUntil } from &#x27;rxjs/operators&#x27;;
+import { TicketService } from &#x27;../../../core/services/ticket.service&#x27;;
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
+import { LoadingService } from &#x27;../../../core/services/loading.service&#x27;;
+import { RealTimeService } from &#x27;../../../core/services/real-time.service&#x27;;
+import { NotificationService } from &#x27;../../../core/services/notification.service&#x27;;
+import { Ticket, Commentaire } from &#x27;../../../core/models/ticket.model&#x27;;
+import { QuillEditorDirective } from &#x27;../../../shared/directives/quill-editor.directive&#x27;;
+
+interface Message {
+  id: number;
+  expediteur: &#x27;Client&#x27; | &#x27;Agent&#x27;;
+  contenu: string;
+  date: Date;
+}
+
+@Component({
+  selector: &#x27;app-ticket-details&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterModule,
+    QuillEditorDirective
+  ],
+  template: &#x60;
+    &lt;div class&#x3D;&quot;ticket-details-container&quot;&gt;
+      &lt;div class&#x3D;&quot;header-container&quot;&gt;
+        &lt;div&gt;
+          &lt;h1 class&#x3D;&quot;page-title&quot;&gt;Détails du ticket&lt;/h1&gt;
+          &lt;div class&#x3D;&quot;title-underline&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;a routerLink&#x3D;&quot;/agent/tickets&quot; class&#x3D;&quot;action-btn action-btn-icon&quot;&gt;
+          &lt;mat-icon&gt;keyboard_backspace&lt;/mat-icon&gt;
+          Retour à la liste
+        &lt;/a&gt;
+      &lt;/div&gt;
+      
+      &lt;mat-card class&#x3D;&quot;ticket-form-card&quot;&gt;
+        &lt;mat-card-content&gt;
+          &lt;div class&#x3D;&quot;ticket-header&quot;&gt;
+            &lt;div class&#x3D;&quot;ticket-header-content&quot;&gt;
+              &lt;h2 class&#x3D;&quot;ticket-id&quot;&gt;#{{ ticketId }}&lt;/h2&gt;
+              &lt;button *ngIf&#x3D;&quot;!showReplyForm&quot; mat-stroked-button class&#x3D;&quot;reply-button-top&quot; (click)&#x3D;&quot;toggleReplyForm()&quot; style&#x3D;&quot;display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 36px; border-radius: 4px; border: 1px solid #ddd;&quot;&gt;
+                &lt;mat-icon&gt;reply&lt;/mat-icon&gt; Répondre
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        
+        &lt;div class&#x3D;&quot;reply-container&quot; *ngIf&#x3D;&quot;showReplyForm&quot;&gt;
+          &lt;div class&#x3D;&quot;reply-form&quot;&gt;
+            &lt;label class&#x3D;&quot;quill-label&quot;&gt;Réponse au ticket&lt;/label&gt;
+            &lt;div class&#x3D;&quot;quill-editor-container&quot;&gt;
+              &lt;div appQuillEditor 
+                   [formControl]&#x3D;&quot;replyControl&quot; 
+                   [placeholder]&#x3D;&quot;&#x27;Écrivez votre réponse au ticket...&#x27;&quot; 
+                   [modules]&#x3D;&quot;quillModules&quot;
+                   [theme]&#x3D;&quot;&#x27;snow&#x27;&quot;
+                   class&#x3D;&quot;quill-editor custom-quill&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;form-actions&quot;&gt;
+              &lt;button mat-button class&#x3D;&quot;cancel-button&quot; (click)&#x3D;&quot;toggleReplyForm()&quot;&gt;Annuler&lt;/button&gt;
+              &lt;button mat-raised-button color&#x3D;&quot;primary&quot; class&#x3D;&quot;submit-button&quot; (click)&#x3D;&quot;submitReply()&quot; [disabled]&#x3D;&quot;replyControl.invalid || submitting&quot;&gt;Envoyer&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class&#x3D;&quot;messages-container&quot; style&#x3D;&quot;margin-top: 20px;&quot;&gt;
+          &lt;div *ngFor&#x3D;&quot;let message of reversedMessages()&quot; class&#x3D;&quot;message-row&quot; style&#x3D;&quot;display: flex; margin-bottom: 20px;&quot;&gt;
+            &lt;div class&#x3D;&quot;avatar&quot; style&#x3D;&quot;width: 30px; height: 30px; border-radius: 50%; background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; margin-right: 12px;&quot;&gt;
+              {{ message.expediteur.charAt(0) }}
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;message-content&quot; style&#x3D;&quot;flex: 1;&quot;&gt;
+              &lt;div class&#x3D;&quot;message-header&quot; style&#x3D;&quot;display: flex; justify-content: space-between; margin-bottom: 5px;&quot;&gt;
+                &lt;span class&#x3D;&quot;expediteur&quot; style&#x3D;&quot;font-weight: 500;&quot;&gt;{{ message.expediteur }}&lt;/span&gt;
+                &lt;span class&#x3D;&quot;date&quot; style&#x3D;&quot;color: #666; font-size: 0.85em;&quot;&gt;{{ message.date | date:&#x27;dd/MM/yyyy&#x27; }} {{ message.date | date:&#x27;HH:mm&#x27; }}&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;message-text&quot; [ngClass]&#x3D;&quot;message.expediteur.toLowerCase()&quot; [innerHTML]&#x3D;&quot;message.contenu&quot; [style.border-left-color]&#x3D;&quot;message.expediteur &#x3D;&#x3D;&#x3D; &#x27;Client&#x27; ? &#x27;#f5b342&#x27; : &#x27;#25cdb0&#x27;&quot; style&#x3D;&quot;padding: 10px; border-radius: 4px; background-color: #f9f9f9; border-left: 3px solid;&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;/mat-card-content&gt;
+      &lt;/mat-card&gt;
+    &lt;/div&gt;
+  &#x60;,
+  styles: [&#x60;
+    .ticket-details-container {
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .page-title {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    
+    .title-underline {
+      height: 3px;
+      width: 40px;
+      background-color: #25cdb0;
+      margin-bottom: 20px;
+    }
+    
+    .back-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      height: 36px;
+      border-radius: 30px !important;
+      background-color: #25cdb0 !important;
+      color: white !important;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      border: none;
+    }
+    
+    .ticket-form-card {
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+    }
+    
+    .ticket-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .ticket-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .reply-button-top {
+      font-size: 12px;
+      padding: 0 12px;
+      height: 32px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #fff;
+      color: #333;
+      border: 1px solid #ddd;
+      font-weight: normal;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .ticket-id {
+      font-size: 18px;
+      color: #333;
+      font-weight: 500;
+      margin: 0;
+    }
+    
+    .messages-container {
+      padding: 20px;
+      background-color: #ffffff;
+      min-height: 300px;
+    }
+    
+    .message-row {
+      display: flex;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+    
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #e0e0e0;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 500;
+      color: #555;
+      font-size: 16px;
+    }
+    
+    .client .avatar {
+      background-color: #e0e0e0;
+      color: #555;
+    }
+    
+    .agent .avatar {
+      background-color: #e3f2fd;
+      color: #0288d1;
+    }
+    
+    .message-content {
+      flex-grow: 1;
+      max-width: calc(100% - 50px);
+    }
+    
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9em;
+    }
+    
+    .expediteur {
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .date {
+      color: #777;
+      font-size: 0.9em;
+    }
+    
+    .message-text {
+      padding: 12px 16px;
+      border-radius: 0;
+      color: #333;
+      word-wrap: break-word;
+      border-left: 3px solid transparent;
+    }
+    
+    .client {
+      border-left-color: #f3ca20;
+      background-color: #fff;
+    }
+    
+    .agent {
+      border-left-color: #61c8db;
+      background-color: #f1f8fa;
+    }
+    
+    .reply-container {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      background-color: #fff;
+      border-top: 1px solid #f0f0f0;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .reply-button {
+      background-color: #00bcd4;
+      color: #fff;
+      font-weight: 500;
+      padding: 0 24px;
+      height: 40px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .reply-form {
+      width: 100%;
+    }
+    
+    .quill-editor-container {
+      width: 100%;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      background-color: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    
+    .quill-editor {
+      min-height: 120px;
+      display: block;
+      width: 100%;
+    }
+    
+    ::ng-deep .ql-toolbar.ql-snow {
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      border: 1px solid #e0e0e0;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background-color: #fff;
+    }
+    
+    ::ng-deep .ql-container.ql-snow {
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      border: 1px solid #e0e0e0;
+      border-top: none;
+    }
+    
+    ::ng-deep .ql-editor {
+      padding: 12px 15px;
+      min-height: 80px;
+      font-size: 14px;
+      font-family: &#x27;Inter&#x27;, sans-serif;
+      color: #666;
+      font-style: italic;
+    }
+    
+    ::ng-deep .ql-formats {
+      margin-right: 8px;
+    }
+    
+    /* Styles pour les boutons en bas du formulaire */
+    .cancel-button {
+      background-color: white;
+      border: 1px solid #dadada;
+      color: #333;
+      font-weight: normal;
+      padding: 0 16px;
+      border-radius: 4px;
+      height: 36px;
+      min-width: 100px;
+      text-transform: none;
+      font-size: 14px;
+      box-shadow: none;
+      margin-right: 10px;
+    }
+    
+    .send-button {
+      background-color: #25cdb0 !important;
+      color: white !important;
+      font-weight: normal;
+      padding: 0 16px;
+      border-radius: 4px;
+      height: 36px;
+      min-width: 100px;
+      text-transform: none;
+      font-size: 14px;
+      box-shadow: none;
+      border: none !important;
+    }
+    
+    .reply-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .message-header {
+        flex-direction: column;
+      }
+      
+      .date {
+        font-size: 0.8em;
+      }
+      
+      .ticket-details-container {
+        padding: 10px;
+      }
+    }
+    
+    /* Styles pour l&#x27;éditeur Quill */
+    .quill-editor-container {
+      margin-bottom: 20px !important;
+      border-radius: 4px !important;
+      overflow: hidden !important;
+    }
+    
+    .quill-label {
+      font-size: 14px;
+      color: rgba(0, 0, 0, 0.6);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    ::ng-deep .custom-quill {
+      display: block !important;
+      overflow: hidden !important;
+    }
+    
+    /* Style de la barre d&#x27;outils */
+    ::ng-deep .ql-toolbar.ql-snow {
+      border: 1px solid #e0e0e0 !important;
+      border-bottom: none !important;
+      border-top-left-radius: 4px !important;
+      border-top-right-radius: 4px !important;
+      padding: 8px !important;
+    }
+    
+    /* Style du conteneur principal */
+    ::ng-deep .ql-container.ql-snow {
+      border: 1px solid #e0e0e0 !important;
+      border-top: none !important;
+      border-bottom-left-radius: 4px !important;
+      border-bottom-right-radius: 4px !important;
+      height: auto !important;
+    }
+    
+    /* Style de l&#x27;éditeur */
+    ::ng-deep .ql-editor {
+      padding: 12px 15px !important;
+      min-height: 120px !important;
+      max-height: 300px !important;
+    }
+    
+    /* Suppression de tous les éléments indésirables */
+    ::ng-deep .ql-container:after,
+    ::ng-deep .ql-container:before,
+    ::ng-deep .ql-editor:after,
+    ::ng-deep .ql-editor:before,
+    ::ng-deep .ql-tooltip,
+    ::ng-deep .ql-clipboard {
+      display: none !important;
+    }
+    
+    /* Styles pour le placeholder - sans le trait vertical */
+    ::ng-deep .ql-editor.ql-blank::before {
+      font-style: italic;
+      color: rgba(0, 0, 0, 0.6);
+      font-family: inherit;
+      pointer-events: none;
+      
+      /* Positionnement optimal */
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      
+      /* Suppression spécifique du trait vertical */
+      border: none !important; 
+      border-left: none !important;
+      padding-left: 0 !important;
+    }
+  &#x60;]
+})
+export class TicketDetailsComponent implements OnInit, OnDestroy {
+  private destroy$ &#x3D; new Subject&lt;void&gt;();
+  ticketId!: number;
+  messages &#x3D; signal&lt;Message[]&gt;([]);
+  showReplyForm &#x3D; false;
+  submitting &#x3D; false;
+  replyControl &#x3D; new FormControl(&#x27;&#x27;, [Validators.required]);
+  quillModules &#x3D; {
+    toolbar: [
+      [&#x27;bold&#x27;, &#x27;italic&#x27;, &#x27;underline&#x27;, &#x27;strike&#x27;],
+      [&#x27;blockquote&#x27;, &#x27;code-block&#x27;],
+      [{ &#x27;header&#x27;: 1 }, { &#x27;header&#x27;: 2 }],
+      [{ &#x27;list&#x27;: &#x27;ordered&#x27;}, { &#x27;list&#x27;: &#x27;bullet&#x27; }],
+      [{ &#x27;script&#x27;: &#x27;sub&#x27;}, { &#x27;script&#x27;: &#x27;super&#x27; }],
+      [{ &#x27;indent&#x27;: &#x27;-1&#x27;}, { &#x27;indent&#x27;: &#x27;+1&#x27; }],
+      [{ &#x27;direction&#x27;: &#x27;rtl&#x27; }],
+      [{ &#x27;size&#x27;: [&#x27;small&#x27;, false, &#x27;large&#x27;, &#x27;huge&#x27;] }],
+      [{ &#x27;header&#x27;: [1, 2, 3, 4, 5, 6, false] }],
+      [{ &#x27;color&#x27;: [] }, { &#x27;background&#x27;: [] }],
+      [{ &#x27;font&#x27;: [] }],
+      [{ &#x27;align&#x27;: [] }],
+      [&#x27;clean&#x27;],
+      [&#x27;link&#x27;, &#x27;image&#x27;]
+    ]
+  };
+  
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private ticketService: TicketService,
+    private loadingService: LoadingService,
+    private realTimeService: RealTimeService,
+    private notificationService: NotificationService
+  ) {}
+  
+  // Fonction pour obtenir les messages en ordre inverse (plus récent en haut)
+  reversedMessages(): Message[] {
+    return [...this.messages()].reverse();
+  }
+  
+  ngOnInit(): void {
+    this.route.params.pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(params &#x3D;&gt; {
+      if (params[&#x27;id&#x27;]) {
+        this.ticketId &#x3D; +params[&#x27;id&#x27;];
+        this.loadTicketDetails();
+      } else {
+        this.router.navigate([&#x27;/agent/tickets&#x27;]);
+      }
+    });
+    
+    this.setupRealTimeSync();
+  }
+  
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+  
+  loadTicketDetails(): void {
+    this.loadingService.startLoading();
+    
+    try {
+      // Pour cet exemple, nous allons directement créer des messages fictifs
+      // plutôt que d&#x27;attendre une réponse de l&#x27;API qui pourrait échouer
+      const mockMessages: Message[] &#x3D; [
+        {
+          id: 1,
+          expediteur: &#x27;Client&#x27;,
+          contenu: &#x27;Problème rencontré sur ma ligne Demande d\&#x27;assistance&#x27;,
+          date: new Date(&#x27;2025-04-28T08:00:00&#x27;)
+        },
+        {
+          id: 2,
+          expediteur: &#x27;Agent&#x27;,
+          contenu: &#x27;Bonjour [Nom du client], Merci pour votre message et les informations fournies&#x27;,
+          date: new Date(&#x27;2025-04-29T15:00:00&#x27;)
+        },
+        {
+          id: 3,
+          expediteur: &#x27;Client&#x27;,
+          contenu: &#x27;Merci pour votre retour rapide. J\&#x27;ai bien suivi les étapes que vous m\&#x27;avez indiquées&#x27;,
+          date: new Date(&#x27;2025-04-30T10:00:00&#x27;)
+        }
+      ];
+      
+      this.messages.set(mockMessages);
+      this.loadingService.stopLoading();
+      
+      // Commentons l&#x27;appel API qui échoue pour l&#x27;instant, nous utiliserons les données mock ci-dessus
+      // Nous garderons le code de l&#x27;appel API en commentaire pour référence future
+      /* 
+      this.ticketService.getTicketById(this.ticketId).pipe(
+        takeUntil(this.destroy$)
+      ).subscribe({
+        next: (ticket: Ticket) &#x3D;&gt; {
+          // Traitement des données du ticket...
+        },
+        error: (error) &#x3D;&gt; {
+          console.error(&#x27;Erreur lors du chargement des détails du ticket:&#x27;, error);
+          this.loadingService.stopLoading();
+          this.notificationService.error(&#x27;Erreur lors du chargement des détails du ticket&#x27;);
+          this.router.navigate([&#x27;/agent/tickets&#x27;]);
+        }
+      });
+      */
+    } catch (error) {
+      console.error(&#x27;Erreur lors du chargement des détails du ticket:&#x27;, error);
+      this.loadingService.stopLoading();
+      this.notificationService.error(&#x27;Erreur lors du chargement des détails du ticket&#x27;);
+    }
+  }
+  
+  setupRealTimeSync(): void {
+    // S&#x27;abonner aux événements de commentaires en temps réel
+    this.realTimeService.ticketEvents$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(event &#x3D;&gt; {
+        if (!event) return;
+        
+        // Ne traiter que les événements pour ce ticket spécifique
+        if (event.data.ticketId &#x3D;&#x3D;&#x3D; this.ticketId || event.data.id &#x3D;&#x3D;&#x3D; this.ticketId) {
+          if (event.action &#x3D;&#x3D;&#x3D; &#x27;update&#x27; || event.action &#x3D;&#x3D;&#x3D; &#x27;create&#x27;) {
+            this.loadTicketDetails();
+          }
+        }
+      });
+  }
+  
+
+  
+  submitReply(): void {
+    if (this.replyControl.invalid) return;
+    
+    // Activer l&#x27;indicateur de soumission
+    this.submitting &#x3D; true;
+    this.loadingService.startLoading();
+    
+    const newMessage: Message &#x3D; {
+      id: this.generateNewMessageId(),
+      expediteur: &#x27;Agent&#x27;,
+      contenu: this.replyControl.value || &#x27;&#x27;,
+      date: new Date()
+    };
+    
+    // Ajouter le message à la liste locale
+    const currentMessages &#x3D; this.messages();
+    
+    // Simulation d&#x27;une requête API avec un délai
+    setTimeout(() &#x3D;&gt; {
+      this.messages.set([...currentMessages, newMessage]);
+      
+      // Réinitialiser le formulaire et l&#x27;état
+      this.replyControl.reset();
+      this.showReplyForm &#x3D; false;
+      this.submitting &#x3D; false;
+      this.loadingService.stopLoading();
+      
+      // Notification de succès
+      this.notificationService.success(&#x27;Réponse envoyée avec succès&#x27;);
+    }, 800); // Simulation d&#x27;un délai réseau
+  }
+  
+  toggleReplyForm(): void {
+    this.showReplyForm &#x3D; !this.showReplyForm;
+    if (this.showReplyForm) {
+      setTimeout(() &#x3D;&gt; {
+        this.replyControl.setValue(&#x27;&#x27;);
+      });
+    }
+  }
+  
+  generateNewMessageId(): number {
+    return Math.floor(Math.random() * 1000);
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Message.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

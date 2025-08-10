@@ -1,0 +1,91 @@
+<mat-card class="statuts-card">
+  <mat-card-header>
+    <div class="header-container">
+      <div>
+        <mat-card-title>Workflow des tickets</mat-card-title>
+        <mat-card-subtitle>L'ordre des statuts définit le cycle de vie des tickets</mat-card-subtitle>
+      </div>
+      <button mat-raised-button color="primary" (click)="onAddStatut()">
+        <mat-icon>add</mat-icon> Ajouter un statut
+      </button>
+    </div>
+  </mat-card-header>
+  
+  <mat-card-content>
+    <!-- Prévisualisation du workflow -->
+    <div class="workflow-preview" [@workflowAnimation]="statuts.length">
+      <div *ngFor="let statut of getSortedStatuts(); let first = first; let last = last; let i = index" 
+           class="workflow-item"
+           [style.background-color]="statut.couleur"
+           [style.color]="getTextColor(statut.couleur)"
+           [style.--item-index]="i">
+        <span class="workflow-item-name">{{ statut.nom }}</span>
+        <span *ngIf="statut.final" class="final-badge">FINAL</span>
+        <span class="workflow-item-arrow" *ngIf="!last">→</span>
+      </div>
+    </div>
+    
+    <!-- Tableau des statuts -->
+    <div class="table-container">
+      <table mat-table [dataSource]="getSortedStatuts()" class="statuts-table">
+        <!-- La colonne Ordre a été supprimée -->
+        
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let statut">{{ statut.id }}</td>
+        </ng-container>
+        
+        <!-- Nom Column -->
+        <ng-container matColumnDef="nom">
+          <th mat-header-cell *matHeaderCellDef>Nom</th>
+          <td mat-cell *matCellDef="let statut">
+            <div class="statut-info">
+              <span class="statut-name">{{ statut.nom }}</span>
+              <span class="statut-description">{{ statut.description }}</span>
+              <span *ngIf="statut.final" class="final-tag">Statut final</span>
+            </div>
+          </td>
+        </ng-container>
+        
+        <!-- Couleur Column -->
+        <ng-container matColumnDef="couleur">
+          <th mat-header-cell *matHeaderCellDef>Couleur</th>
+          <td mat-cell *matCellDef="let statut">
+            <div class="color-preview" [style.background-color]="statut.couleur">
+              <span class="color-code" [style.color]="getTextColor(statut.couleur)">{{ statut.couleur }}</span>
+            </div>
+          </td>
+        </ng-container>
+        
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let statut">
+            <div class="action-buttons">
+              <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Actions">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="onEditStatut(statut)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Modifier</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item (click)="onDeleteStatut(statut)" class="delete-action">
+                  <mat-icon>delete</mat-icon>
+                  <span>Supprimer</span>
+                </button>
+              </mat-menu>
+            </div>
+          </td>
+        </ng-container>
+        
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns; let i = index"
+            [@tableRowAnimation]=""
+            [style.animation-delay]="i * 0.1 + 's'"></tr>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

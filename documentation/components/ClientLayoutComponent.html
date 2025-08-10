@@ -1,0 +1,1352 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>helpdesk-spoc documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">helpdesk-spoc documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ClientLayoutComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/client/layout/client-layout.component.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-client-layout</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                            <code>RouterModule</code>
+                            <code>MatSidenavModule</code>
+                            <code>MatToolbarModule</code>
+                            <code>MatListModule</code>
+                            <code>MatIconModule</code>
+                            <code>MatButtonModule</code>
+                            <code>MatMenuModule</code>
+                            <code>MatDividerModule</code>
+                                <code><a href="../components/LoaderComponent.html" target="_self" >LoaderComponent</a></code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+    .client-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background-color: #f5f7fa;
+      background-image: linear-gradient(135deg, rgba(26, 43, 71, 0.02) 0%, rgba(37, 205, 176, 0.02) 100%);
+    }
+    
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+    
+    .spoc-toolbar {
+      background: linear-gradient(to right, #1a2b47, #25cdb0);
+      color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .toolbar-title {
+      margin-left: 8px;
+    }
+    
+    .spacer {
+      flex: 1 1 auto;
+    }
+    
+    .sidenav-container {
+      flex: 1;
+      margin-top: 64px;
+    }
+    
+    mat-sidenav {
+      width: 250px;
+      background-color: #fff;
+      border-right: none;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    
+    .sidenav-logo {
+      max-width: 150px;
+    }
+    
+    .content-container {
+      padding: 20px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      background-color: #f5f7fa;
+      background-image: linear-gradient(135deg, rgba(26, 43, 71, 0.02) 0%, rgba(37, 205, 176, 0.02) 100%);
+    }
+    
+    .active-link {
+      background-color: rgba(26, 43, 71, 0.05);
+      border-left-width: 3px;
+      border-left-style: solid;
+    }
+    
+    .general-active {
+      border-left-color: #1a2b47;
+    }
+    
+    .general-active .general-icon {
+      color: #1a2b47;
+    }
+    
+    .menu-header {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 16px 16px 8px;
+    }
+    
+    .general-header {
+      color: #1a2b47;
+    }
+    
+    .general-icon {
+      color: rgba(26, 43, 71, 0.7);
+    }
+    
+    .icon-3d {
+      font-size: 22px;
+      transform: perspective(40px) rotateY(-10deg);
+      filter: drop-shadow(2px 2px 1px rgba(0,0,0,0.2));
+      transition: all 0.3s ease;
+    }
+    
+    a:hover .icon-3d {
+      transform: perspective(40px) rotateY(0deg) translateZ(5px);
+      filter: drop-shadow(3px 3px 2px rgba(0,0,0,0.15));
+    }
+    
+    .active-link .icon-3d {
+      transform: perspective(40px) rotateY(0deg) translateZ(8px);
+      filter: drop-shadow(3px 3px 3px rgba(0,0,0,0.25));
+    }
+    
+    .menu-section a:hover .general-icon {
+      color: #1a2b47;
+    }
+    
+    .user-header {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+    }
+    
+    .user-header mat-icon {
+      margin-right: 8px;
+    }
+    
+    /* Styles responsifs pour les petits écrans */
+    @media (max-width: 768px) {
+      .toolbar-title {
+        font-size: 1rem;
+      }
+      
+      .sidenav-container {
+        margin-top: 56px;
+      }
+      
+      .content-container {
+        padding: 12px;
+        height: calc(100vh - 56px);
+      }
+    }
+  </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;client-container&quot;&gt;
+  &lt;!-- Indicateur de chargement global --&gt;
+  &lt;app-loader&gt;&lt;/app-loader&gt;
+  &lt;!-- Barre de navigation supérieure --&gt;
+  &lt;mat-toolbar class&#x3D;&quot;toolbar spoc-toolbar&quot;&gt;
+    &lt;button
+      mat-icon-button
+      (click)&#x3D;&quot;toggleSidenav()&quot;
+      aria-label&#x3D;&quot;Bouton du menu&quot;
+    &gt;
+      &lt;mat-icon&gt;menu&lt;/mat-icon&gt;
+    &lt;/button&gt;
+
+    &lt;span class&#x3D;&quot;toolbar-title&quot;&gt; SPOC Technologies &amp; Services&lt;/span&gt;
+
+    &lt;span class&#x3D;&quot;spacer&quot;&gt;&lt;/span&gt;
+
+    &lt;!-- Menu utilisateur --&gt;
+    &lt;button mat-icon-button [matMenuTriggerFor]&#x3D;&quot;userMenu&quot; aria-label&#x3D;&quot;Menu utilisateur&quot;&gt;
+      &lt;mat-icon&gt;account_circle&lt;/mat-icon&gt;
+    &lt;/button&gt;
+    &lt;mat-menu #userMenu&#x3D;&quot;matMenu&quot;&gt;
+      &lt;div class&#x3D;&quot;user-header&quot; mat-menu-item disabled&gt;
+        &lt;mat-icon&gt;person&lt;/mat-icon&gt;
+        &lt;span&gt;{{ currentUser()?.prenom }} {{ currentUser()?.nom }}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;mat-divider&gt;&lt;/mat-divider&gt;
+      &lt;button mat-menu-item (click)&#x3D;&quot;logout()&quot;&gt;
+        &lt;mat-icon&gt;exit_to_app&lt;/mat-icon&gt;
+        &lt;span&gt;Déconnexion&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/mat-menu&gt;
+  &lt;/mat-toolbar&gt;
+
+  &lt;!-- Menu latéral et contenu principal --&gt;
+  &lt;mat-sidenav-container class&#x3D;&quot;sidenav-container&quot;&gt;
+    &lt;mat-sidenav
+      #sidenav
+      [mode]&#x3D;&quot;isHandset() ? &#x27;over&#x27; : &#x27;side&#x27;&quot;
+      [opened]&#x3D;&quot;isMenuOpen&quot;
+      [fixedInViewport]&#x3D;&quot;true&quot;
+      fixedTopGap&#x3D;&quot;64&quot;
+    &gt;
+      &lt;div class&#x3D;&quot;logo-container&quot; *ngIf&#x3D;&quot;isHandset()&quot;&gt;
+        &lt;img src&#x3D;&quot;assets/img/logo-spoc.png&quot; alt&#x3D;&quot;Logo SPOC&quot; class&#x3D;&quot;sidenav-logo&quot; onerror&#x3D;&quot;this.src&#x3D;&#x27;assets/img/logo-placeholder.png&#x27;&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Menu de navigation Client --&gt;
+      &lt;mat-nav-list&gt;
+        &lt;div class&#x3D;&quot;menu-section general-section&quot;&gt;
+          &lt;h3 matSubheader class&#x3D;&quot;menu-header general-header&quot;&gt;Client&lt;/h3&gt;
+          &lt;a mat-list-item routerLink&#x3D;&quot;/client/tickets&quot; routerLinkActive&#x3D;&quot;active-link general-active&quot; (click)&#x3D;&quot;closeMobileMenu()&quot;&gt;
+            &lt;mat-icon matListItemIcon class&#x3D;&quot;general-icon icon-3d&quot;&gt;assignment&lt;/mat-icon&gt;
+            &lt;span matListItemTitle&gt;Mes tickets&lt;/span&gt;
+          &lt;/a&gt;
+          &lt;a mat-list-item routerLink&#x3D;&quot;/client/account-settings&quot; routerLinkActive&#x3D;&quot;active-link general-active&quot; (click)&#x3D;&quot;closeMobileMenu()&quot;&gt;
+            &lt;mat-icon matListItemIcon class&#x3D;&quot;general-icon icon-3d&quot;&gt;settings&lt;/mat-icon&gt;
+            &lt;span matListItemTitle&gt;Paramètres du compte&lt;/span&gt;
+          &lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/mat-nav-list&gt;
+    &lt;/mat-sidenav&gt;
+
+    &lt;!-- Contenu principal --&gt;
+    &lt;mat-sidenav-content&gt;
+      &lt;div class&#x3D;&quot;content-container&quot;&gt;
+        &lt;router-outlet&gt;&lt;/router-outlet&gt;
+      &lt;/div&gt;
+    &lt;/mat-sidenav-content&gt;
+  &lt;/mat-sidenav-container&gt;
+&lt;/div&gt;
+</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#breakpointObserver" >breakpointObserver</a>
+                            </li>
+                            <li>
+                                <a href="#currentUser" >currentUser</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#initLoaderService" >initLoaderService</a>
+                            </li>
+                            <li>
+                                <a href="#isHandset" >isHandset</a>
+                            </li>
+                            <li>
+                                <a href="#isMenuOpen" >isMenuOpen</a>
+                            </li>
+                            <li>
+                                <a href="#isMobileView" >isMobileView</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#closeMobileMenu" >closeMobileMenu</a>
+                            </li>
+                            <li>
+                                <a href="#logout" >logout</a>
+                            </li>
+                            <li>
+                                <a href="#toggleSidenav" >toggleSidenav</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="257" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:257</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeMobileMenu"></a>
+                    <span class="name">
+                        <span ><b>closeMobileMenu</b></span>
+                        <a href="#closeMobileMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>closeMobileMenu()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="280"
+                                    class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:280</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logout"></a>
+                    <span class="name">
+                        <span ><b>logout</b></span>
+                        <a href="#logout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>logout()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="287"
+                                    class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:287</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleSidenav"></a>
+                    <span class="name">
+                        <span ><b>toggleSidenav</b></span>
+                        <a href="#toggleSidenav"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleSidenav()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="275"
+                                    class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:275</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="245" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:245</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="breakpointObserver"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>breakpointObserver</b></span>
+                        <a href="#breakpointObserver"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(BreakpointObserver)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="246" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:246</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUser"></a>
+                    <span class="name">
+                        <span ><b>currentUser</b></span>
+                        <a href="#currentUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.authService.currentUser</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="257" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:257</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initLoaderService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initLoaderService</b></span>
+                        <a href="#initLoaderService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(InitLoaderService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="247" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:247</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isHandset"></a>
+                    <span class="name">
+                        <span ><b>isHandset</b></span>
+                        <a href="#isHandset"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;boolean&gt;(false)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="250" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:250</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isMenuOpen"></a>
+                    <span class="name">
+                        <span ><b>isMenuOpen</b></span>
+                        <a href="#isMenuOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="253" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:253</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isMobileView"></a>
+                    <span class="name">
+                        <span ><b>isMobileView</b></span>
+                        <a href="#isMobileView"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="254" class="link-to-prism">src/app/features/client/layout/client-layout.component.ts:254</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, signal, inject } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { MatSidenavModule } from &#x27;@angular/material/sidenav&#x27;;
+import { LoaderComponent } from &#x27;../../../shared/components/loader/loader.component&#x27;;
+import { MatToolbarModule } from &#x27;@angular/material/toolbar&#x27;;
+import { MatListModule } from &#x27;@angular/material/list&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
+import { MatDividerModule } from &#x27;@angular/material/divider&#x27;;
+import { BreakpointObserver, Breakpoints } from &#x27;@angular/cdk/layout&#x27;;
+import { AuthService } from &#x27;../../../core/services/auth.service&#x27;;
+import { User } from &#x27;../../../core/models/user.model&#x27;;
+import { InitLoaderService } from &#x27;../../../core/services/init-loader.service&#x27;;
+
+@Component({
+  selector: &#x27;app-client-layout&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatSidenavModule,
+    MatToolbarModule,
+    MatListModule,
+    MatIconModule,
+    MatButtonModule,
+    MatMenuModule,
+    MatDividerModule,
+    LoaderComponent
+  ],
+  template: &#x60;
+    &lt;div class&#x3D;&quot;client-container&quot;&gt;
+      &lt;!-- Indicateur de chargement global --&gt;
+      &lt;app-loader&gt;&lt;/app-loader&gt;
+      &lt;!-- Barre de navigation supérieure --&gt;
+      &lt;mat-toolbar class&#x3D;&quot;toolbar spoc-toolbar&quot;&gt;
+        &lt;button
+          mat-icon-button
+          (click)&#x3D;&quot;toggleSidenav()&quot;
+          aria-label&#x3D;&quot;Bouton du menu&quot;
+        &gt;
+          &lt;mat-icon&gt;menu&lt;/mat-icon&gt;
+        &lt;/button&gt;
+        
+        &lt;span class&#x3D;&quot;toolbar-title&quot;&gt; SPOC Technologies &amp; Services&lt;/span&gt;
+        
+        &lt;span class&#x3D;&quot;spacer&quot;&gt;&lt;/span&gt;
+        
+        &lt;!-- Menu utilisateur --&gt;
+        &lt;button mat-icon-button [matMenuTriggerFor]&#x3D;&quot;userMenu&quot; aria-label&#x3D;&quot;Menu utilisateur&quot;&gt;
+          &lt;mat-icon&gt;account_circle&lt;/mat-icon&gt;
+        &lt;/button&gt;
+        &lt;mat-menu #userMenu&#x3D;&quot;matMenu&quot;&gt;
+          &lt;div class&#x3D;&quot;user-header&quot; mat-menu-item disabled&gt;
+            &lt;mat-icon&gt;person&lt;/mat-icon&gt;
+            &lt;span&gt;{{ currentUser()?.prenom }} {{ currentUser()?.nom }}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;mat-divider&gt;&lt;/mat-divider&gt;
+          &lt;button mat-menu-item (click)&#x3D;&quot;logout()&quot;&gt;
+            &lt;mat-icon&gt;exit_to_app&lt;/mat-icon&gt;
+            &lt;span&gt;Déconnexion&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/mat-menu&gt;
+      &lt;/mat-toolbar&gt;
+      
+      &lt;!-- Menu latéral et contenu principal --&gt;
+      &lt;mat-sidenav-container class&#x3D;&quot;sidenav-container&quot;&gt;
+        &lt;mat-sidenav
+          #sidenav
+          [mode]&#x3D;&quot;isHandset() ? &#x27;over&#x27; : &#x27;side&#x27;&quot;
+          [opened]&#x3D;&quot;isMenuOpen&quot;
+          [fixedInViewport]&#x3D;&quot;true&quot;
+          fixedTopGap&#x3D;&quot;64&quot;
+        &gt;
+          &lt;div class&#x3D;&quot;logo-container&quot; *ngIf&#x3D;&quot;isHandset()&quot;&gt;
+            &lt;img src&#x3D;&quot;assets/img/logo-spoc.png&quot; alt&#x3D;&quot;Logo SPOC&quot; class&#x3D;&quot;sidenav-logo&quot; onerror&#x3D;&quot;this.src&#x3D;&#x27;assets/img/logo-placeholder.png&#x27;&quot;&gt;
+          &lt;/div&gt;
+          
+          &lt;!-- Menu de navigation Client --&gt;
+          &lt;mat-nav-list&gt;
+            &lt;div class&#x3D;&quot;menu-section general-section&quot;&gt;
+              &lt;h3 matSubheader class&#x3D;&quot;menu-header general-header&quot;&gt;Client&lt;/h3&gt;
+              &lt;a mat-list-item routerLink&#x3D;&quot;/client/tickets&quot; routerLinkActive&#x3D;&quot;active-link general-active&quot; (click)&#x3D;&quot;closeMobileMenu()&quot;&gt;
+                &lt;mat-icon matListItemIcon class&#x3D;&quot;general-icon icon-3d&quot;&gt;assignment&lt;/mat-icon&gt;
+                &lt;span matListItemTitle&gt;Mes tickets&lt;/span&gt;
+              &lt;/a&gt;
+              &lt;a mat-list-item routerLink&#x3D;&quot;/client/account-settings&quot; routerLinkActive&#x3D;&quot;active-link general-active&quot; (click)&#x3D;&quot;closeMobileMenu()&quot;&gt;
+                &lt;mat-icon matListItemIcon class&#x3D;&quot;general-icon icon-3d&quot;&gt;settings&lt;/mat-icon&gt;
+                &lt;span matListItemTitle&gt;Paramètres du compte&lt;/span&gt;
+              &lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/mat-nav-list&gt;
+        &lt;/mat-sidenav&gt;
+        
+        &lt;!-- Contenu principal --&gt;
+        &lt;mat-sidenav-content&gt;
+          &lt;div class&#x3D;&quot;content-container&quot;&gt;
+            &lt;router-outlet&gt;&lt;/router-outlet&gt;
+          &lt;/div&gt;
+        &lt;/mat-sidenav-content&gt;
+      &lt;/mat-sidenav-container&gt;
+    &lt;/div&gt;
+  &#x60;,
+  styles: [&#x60;
+    .client-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background-color: #f5f7fa;
+      background-image: linear-gradient(135deg, rgba(26, 43, 71, 0.02) 0%, rgba(37, 205, 176, 0.02) 100%);
+    }
+    
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+    
+    .spoc-toolbar {
+      background: linear-gradient(to right, #1a2b47, #25cdb0);
+      color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .toolbar-title {
+      margin-left: 8px;
+    }
+    
+    .spacer {
+      flex: 1 1 auto;
+    }
+    
+    .sidenav-container {
+      flex: 1;
+      margin-top: 64px;
+    }
+    
+    mat-sidenav {
+      width: 250px;
+      background-color: #fff;
+      border-right: none;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    
+    .sidenav-logo {
+      max-width: 150px;
+    }
+    
+    .content-container {
+      padding: 20px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      background-color: #f5f7fa;
+      background-image: linear-gradient(135deg, rgba(26, 43, 71, 0.02) 0%, rgba(37, 205, 176, 0.02) 100%);
+    }
+    
+    .active-link {
+      background-color: rgba(26, 43, 71, 0.05);
+      border-left-width: 3px;
+      border-left-style: solid;
+    }
+    
+    .general-active {
+      border-left-color: #1a2b47;
+    }
+    
+    .general-active .general-icon {
+      color: #1a2b47;
+    }
+    
+    .menu-header {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 16px 16px 8px;
+    }
+    
+    .general-header {
+      color: #1a2b47;
+    }
+    
+    .general-icon {
+      color: rgba(26, 43, 71, 0.7);
+    }
+    
+    .icon-3d {
+      font-size: 22px;
+      transform: perspective(40px) rotateY(-10deg);
+      filter: drop-shadow(2px 2px 1px rgba(0,0,0,0.2));
+      transition: all 0.3s ease;
+    }
+    
+    a:hover .icon-3d {
+      transform: perspective(40px) rotateY(0deg) translateZ(5px);
+      filter: drop-shadow(3px 3px 2px rgba(0,0,0,0.15));
+    }
+    
+    .active-link .icon-3d {
+      transform: perspective(40px) rotateY(0deg) translateZ(8px);
+      filter: drop-shadow(3px 3px 3px rgba(0,0,0,0.25));
+    }
+    
+    .menu-section a:hover .general-icon {
+      color: #1a2b47;
+    }
+    
+    .user-header {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+    }
+    
+    .user-header mat-icon {
+      margin-right: 8px;
+    }
+    
+    /* Styles responsifs pour les petits écrans */
+    @media (max-width: 768px) {
+      .toolbar-title {
+        font-size: 1rem;
+      }
+      
+      .sidenav-container {
+        margin-top: 56px;
+      }
+      
+      .content-container {
+        padding: 12px;
+        height: calc(100vh - 56px);
+      }
+    }
+  &#x60;]
+})
+export class ClientLayoutComponent {
+  private authService &#x3D; inject(AuthService);
+  private breakpointObserver &#x3D; inject(BreakpointObserver);
+  private initLoaderService &#x3D; inject(InitLoaderService);
+  
+  // Signal pour vérifier si on est sur un écran mobile
+  isHandset &#x3D; signal&lt;boolean&gt;(false);
+  
+  // États pour le menu et la vue mobile
+  isMenuOpen &#x3D; true;
+  isMobileView &#x3D; false;
+  
+  // Récupération de l&#x27;utilisateur actuel
+  currentUser &#x3D; this.authService.currentUser;
+  
+  constructor() {
+    // Observer pour les changements de breakpoint (responsive)
+    this.breakpointObserver
+      .observe([Breakpoints.Small, Breakpoints.XSmall])
+      .subscribe(result &#x3D;&gt; {
+        this.isMobileView &#x3D; result.matches;
+        this.isHandset.set(result.matches);
+        if (this.isMobileView) {
+          this.isMenuOpen &#x3D; false;
+        } else {
+          this.isMenuOpen &#x3D; true;
+        }
+      });
+  }
+  
+  // Méthode pour afficher/masquer le menu latéral
+  toggleSidenav(): void {
+    this.isMenuOpen &#x3D; !this.isMenuOpen;
+  }
+  
+  // Ferme le menu en mode mobile
+  closeMobileMenu(): void {
+    if (this.isMobileView) {
+      this.isMenuOpen &#x3D; false;
+    }
+  }
+  
+  // Méthode pour se déconnecter
+  logout(): void {
+    this.authService.logout();
+  }
+}
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+    .client-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background-color: #f5f7fa;
+      background-image: linear-gradient(135deg, rgba(26, 43, 71, 0.02) 0%, rgba(37, 205, 176, 0.02) 100%);
+    }
+    
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+    }
+    
+    .spoc-toolbar {
+      background: linear-gradient(to right, #1a2b47, #25cdb0);
+      color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .toolbar-title {
+      margin-left: 8px;
+    }
+    
+    .spacer {
+      flex: 1 1 auto;
+    }
+    
+    .sidenav-container {
+      flex: 1;
+      margin-top: 64px;
+    }
+    
+    mat-sidenav {
+      width: 250px;
+      background-color: #fff;
+      border-right: none;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    
+    .sidenav-logo {
+      max-width: 150px;
+    }
+    
+    .content-container {
+      padding: 20px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      background-color: #f5f7fa;
+      background-image: linear-gradient(135deg, rgba(26, 43, 71, 0.02) 0%, rgba(37, 205, 176, 0.02) 100%);
+    }
+    
+    .active-link {
+      background-color: rgba(26, 43, 71, 0.05);
+      border-left-width: 3px;
+      border-left-style: solid;
+    }
+    
+    .general-active {
+      border-left-color: #1a2b47;
+    }
+    
+    .general-active .general-icon {
+      color: #1a2b47;
+    }
+    
+    .menu-header {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 16px 16px 8px;
+    }
+    
+    .general-header {
+      color: #1a2b47;
+    }
+    
+    .general-icon {
+      color: rgba(26, 43, 71, 0.7);
+    }
+    
+    .icon-3d {
+      font-size: 22px;
+      transform: perspective(40px) rotateY(-10deg);
+      filter: drop-shadow(2px 2px 1px rgba(0,0,0,0.2));
+      transition: all 0.3s ease;
+    }
+    
+    a:hover .icon-3d {
+      transform: perspective(40px) rotateY(0deg) translateZ(5px);
+      filter: drop-shadow(3px 3px 2px rgba(0,0,0,0.15));
+    }
+    
+    .active-link .icon-3d {
+      transform: perspective(40px) rotateY(0deg) translateZ(8px);
+      filter: drop-shadow(3px 3px 3px rgba(0,0,0,0.25));
+    }
+    
+    .menu-section a:hover .general-icon {
+      color: #1a2b47;
+    }
+    
+    .user-header {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+    }
+    
+    .user-header mat-icon {
+      margin-right: 8px;
+    }
+    
+    /* Styles responsifs pour les petits écrans */
+    @media (max-width: 768px) {
+      .toolbar-title {
+        font-size: 1rem;
+      }
+      
+      .sidenav-container {
+        margin-top: 56px;
+      }
+      
+      .content-container {
+        padding: 12px;
+        height: calc(100vh - 56px);
+      }
+    }
+  
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="client-container">  <!-- Indicateur de chargement global -->  <app-loader></app-loader>  <!-- Barre de navigation supérieure -->  <mat-toolbar class="toolbar spoc-toolbar">    <button      mat-icon-button      (click)="toggleSidenav()"      aria-label="Bouton du menu"    >      <mat-icon>menu</mat-icon>    </button>    <span class="toolbar-title"> SPOC Technologies & Services</span>    <span class="spacer"></span>    <!-- Menu utilisateur -->    <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Menu utilisateur">      <mat-icon>account_circle</mat-icon>    </button>    <mat-menu #userMenu="matMenu">      <div class="user-header" mat-menu-item disabled>        <mat-icon>person</mat-icon>        <span>{{ currentUser()?.prenom }} {{ currentUser()?.nom }}</span>      </div>      <mat-divider></mat-divider>      <button mat-menu-item (click)="logout()">        <mat-icon>exit_to_app</mat-icon>        <span>Déconnexion</span>      </button>    </mat-menu>  </mat-toolbar>  <!-- Menu latéral et contenu principal -->  <mat-sidenav-container class="sidenav-container">    <mat-sidenav      #sidenav      [mode]="isHandset() ? \'over\' : \'side\'"      [opened]="isMenuOpen"      [fixedInViewport]="true"      fixedTopGap="64"    >      <div class="logo-container" *ngIf="isHandset()">        <img src="assets/img/logo-spoc.png" alt="Logo SPOC" class="sidenav-logo" onerror="this.src=\'assets/img/logo-placeholder.png\'">      </div>      <!-- Menu de navigation Client -->      <mat-nav-list>        <div class="menu-section general-section">          <h3 matSubheader class="menu-header general-header">Client</h3>          <a mat-list-item routerLink="/client/tickets" routerLinkActive="active-link general-active" (click)="closeMobileMenu()">            <mat-icon matListItemIcon class="general-icon icon-3d">assignment</mat-icon>            <span matListItemTitle>Mes tickets</span>          </a>          <a mat-list-item routerLink="/client/account-settings" routerLinkActive="active-link general-active" (click)="closeMobileMenu()">            <mat-icon matListItemIcon class="general-icon icon-3d">settings</mat-icon>            <span matListItemTitle>Paramètres du compte</span>          </a>        </div>      </mat-nav-list>    </mat-sidenav>    <!-- Contenu principal -->    <mat-sidenav-content>      <div class="content-container">        <router-outlet></router-outlet>      </div>    </mat-sidenav-content>  </mat-sidenav-container></div></div>'
+    var COMPONENTS = [{'name': 'AdminLayoutComponent', 'selector': 'app-admin-layout'},{'name': 'AgentAccountSettingsComponent', 'selector': 'app-agent-account-settings'},{'name': 'AgentDashboardComponent', 'selector': 'app-agent-dashboard'},{'name': 'AgentLayoutComponent', 'selector': 'app-agent-layout'},{'name': 'AgentTicketsComponent', 'selector': 'app-agent-tickets'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'AutoHideSpinnerComponent', 'selector': 'app-auto-hide-spinner'},{'name': 'BaseLayoutComponent', 'selector': 'app-base-layout'},{'name': 'ClientAccountSettingsComponent', 'selector': 'app-client-account-settings'},{'name': 'ClientDashboardComponent', 'selector': 'app-client-dashboard'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientTicketsComponent', 'selector': 'app-client-tickets'},{'name': 'ConfirmationDialogComponent', 'selector': 'app-confirmation-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'CreateTicketComponent', 'selector': 'app-create-ticket'},{'name': 'CreateTicketDialogComponent', 'selector': 'app-create-ticket-dialog'},{'name': 'DashboardComponent', 'selector': 'app-dashboard'},{'name': 'DepartementFormComponent', 'selector': 'app-departement-form'},{'name': 'DepartementsComponent', 'selector': 'app-departements'},{'name': 'EditTicketComponent', 'selector': 'app-edit-ticket'},{'name': 'EtiquetteFormComponent', 'selector': 'app-etiquette-form'},{'name': 'EtiquettesComponent', 'selector': 'app-etiquettes'},{'name': 'LoaderComponent', 'selector': 'app-loader'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PrioriteEditComponent', 'selector': 'app-priorite-edit'},{'name': 'PrioritesComponent', 'selector': 'app-priorites'},{'name': 'PriorityBadgeComponent', 'selector': 'app-priority-badge'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ReglagesComponent', 'selector': 'app-reglages'},{'name': 'RoleEditComponent', 'selector': 'app-role-edit'},{'name': 'RolesComponent', 'selector': 'app-roles'},{'name': 'StatusBadgeComponent', 'selector': 'app-status-badge'},{'name': 'StatutFormComponent', 'selector': 'app-statut-form'},{'name': 'StatutListComponent', 'selector': 'app-statut-list'},{'name': 'StatutsComponent', 'selector': 'app-statuts'},{'name': 'SyncManagerComponent', 'selector': 'app-sync-manager'},{'name': 'TicketDetailComponent', 'selector': 'app-ticket-detail'},{'name': 'TicketDetailsComponent', 'selector': 'app-ticket-details'},{'name': 'TicketFormComponent', 'selector': 'app-ticket-form'},{'name': 'TicketsComponent', 'selector': 'app-tickets'},{'name': 'UtilisateurFormComponent', 'selector': 'app-utilisateur-form'},{'name': 'UtilisateursComponent', 'selector': 'app-utilisateurs'}];
+    var DIRECTIVES = [{'name': 'QuillEditorDirective', 'selector': '[appQuillEditor]'},{'name': 'TrackByPropertyDirective', 'selector': '[ngFor][trackByProperty]'}];
+    var ACTUAL_COMPONENT = {'name': 'ClientLayoutComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ClientLayoutComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

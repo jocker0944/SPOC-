@@ -1,0 +1,126 @@
+<div class="page-container">
+  <div class="header-container">
+    <h1 class="page-title">{{ isEditing() ? 'Modifier le ticket' : 'Créer un ticket' }}</h1>
+    <div class="actions">
+      <!-- Zone pour d'éventuelles actions supplémentaires -->
+    </div>
+  </div>
+
+  <mat-card class="ticket-form-card">
+    <mat-card-content>
+      <!-- Chargement -->
+      <div *ngIf="loading()" class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+      
+      <!-- Erreur -->
+      <div *ngIf="error()" class="error-message">
+        {{ error() }}
+      </div>
+      
+      <!-- Formulaire -->
+      <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()" *ngIf="!loading()">
+        <!-- Informations générales -->
+          
+          <!-- Agent Field (visible uniquement pour les admins et agents) -->
+          <mat-form-field *ngIf="!isClientContext()" appearance="outline" class="full-width">
+            <mat-label>Assigné à</mat-label>
+            <mat-select formControlName="agentId">
+              <mat-option *ngFor="let agent of agentsFiltered()" [value]="agent.id">
+                {{ agent.nom }} {{ agent.prenom }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>person</mat-icon>
+            <mat-error *ngIf="agentIdControl?.hasError('required')">
+              L'agent est requis
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Object Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Objet</mat-label>
+            <input matInput formControlName="sujet" placeholder="Entrez l'objet du ticket">
+            <mat-icon matSuffix>subject</mat-icon>
+            <mat-error *ngIf="sujetControl?.hasError('required')">
+              L'objet est requis
+            </mat-error>
+            <mat-error *ngIf="sujetControl?.hasError('minlength')">
+              L'objet doit contenir au moins 5 caractères
+            </mat-error>
+          </mat-form-field>
+          
+          <!-- Department Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Département</mat-label>
+            <mat-select formControlName="departementId">
+              <mat-option *ngFor="let departement of departements()" [value]="departement.id">
+                {{ departement.nom }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>business_center</mat-icon>
+            <mat-error *ngIf="departementIdControl?.hasError('required')">
+              Le département est requis
+            </mat-error>
+          </mat-form-field>
+          
+          <!-- Status Field (visible uniquement pour les admins et agents) -->
+          <mat-form-field *ngIf="!isClientContext()" appearance="outline" class="full-width">
+            <mat-label>Statut</mat-label>
+            <mat-select formControlName="statutId">
+              <mat-option *ngFor="let statut of statuts()" [value]="statut.id">
+                <div class="select-option">
+                  <span class="status-dot" [style.background-color]="statut.couleur"></span>
+                  {{ statut.nom }}
+                </div>
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>flag</mat-icon>
+          </mat-form-field>
+
+          <!-- Priority Field (visible uniquement pour les admins et agents) -->
+          <mat-form-field *ngIf="!isClientContext()" appearance="outline" class="full-width">
+            <mat-label>Priorité</mat-label>
+            <mat-select formControlName="prioriteId">
+              <mat-option *ngFor="let priorite of priorites()" [value]="priorite.id">
+                <div class="select-option">
+                  <span class="priority-dot" [style.background-color]="priorite.couleur"></span>
+                  {{ priorite.nom }}
+                </div>
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>priority_high</mat-icon>
+          </mat-form-field>
+        
+        <!-- Section Corps du ticket -->
+        <h3 class="section-label">Corps du ticket</h3>
+        <div class="rich-text-container">
+          <div appQuillEditor 
+              formControlName="corps" 
+              [modules]="quillModules" 
+              class="rich-editor"
+              [class.is-invalid]="corpsControl?.invalid && corpsControl?.touched">
+            <!-- La barre d'outils sera automatiquement rendue par Quill -->
+          </div>
+          
+          <mat-error *ngIf="corpsControl?.hasError('required') && corpsControl?.touched">
+            La description du ticket est requise
+          </mat-error>
+          <mat-error *ngIf="corpsControl?.hasError('minlength') && corpsControl?.touched">
+            La description doit contenir au moins 10 caractères
+          </mat-error>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="button" mat-stroked-button routerLink="/admin/tickets">
+            Annuler
+          </button>
+          <button type="submit" mat-flat-button color="primary" [disabled]="ticketForm.invalid || loading()">
+            <mat-icon>{{ isEditing() ? 'save' : 'add' }}</mat-icon>
+            {{ isEditing() ? 'Mettre à jour' : 'Créer' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

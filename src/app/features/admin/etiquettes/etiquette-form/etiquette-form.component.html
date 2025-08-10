@@ -1,0 +1,153 @@
+<div class="page-container">
+  <div class="header-container">
+    <h1 class="page-title">{{ isEditMode() ? 'Modifier une étiquette' : 'Nouvelle étiquette' }}</h1>
+    <div class="actions">
+      
+    </div>
+  </div>
+
+  <mat-card class="etiquette-form-card">
+    <mat-card-content>
+      <div *ngIf="loading()" class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div *ngIf="error()" class="error-message">
+        {{ error() }}
+      </div>
+
+      <form [formGroup]="etiquetteForm" (ngSubmit)="onSubmit()" *ngIf="!loading()">
+        <!-- Nom de l'étiquette -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nom de l'étiquette</mat-label>
+          <input matInput formControlName="nom" placeholder="Ex: Urgent, Important, etc." required>
+          <mat-icon matSuffix>label</mat-icon>
+          <mat-error *ngIf="nomControl?.hasError('required')">
+            Le nom de l'étiquette est requis
+          </mat-error>
+          <mat-error *ngIf="nomControl?.hasError('minlength')">
+            Le nom doit contenir au moins 2 caractères
+          </mat-error>
+          <mat-error *ngIf="nomControl?.hasError('maxlength')">
+            Le nom ne doit pas dépasser 30 caractères
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Couleur de l'étiquette -->
+        <div class="color-field-container">
+          <label class="color-label">Couleur :</label>
+          <div class="color-input-container">
+            <div class="color-preview" [style.background-color]="etiquetteForm.get('couleur')?.value"
+              (click)="toggleColorPicker()">
+            </div>
+            <input matInput formControlName="couleur" type="text" class="color-value" readonly>
+            <button type="button" mat-icon-button (click)="toggleColorPicker()">
+              <mat-icon>palette</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sélecteur de couleur -->
+        <div *ngIf="showColorPicker()" class="color-picker">
+          <!-- Couleurs de base -->
+          <div class="color-section">
+            <span class="section-label">Couleurs SPOC</span>
+            <div class="color-row">
+              <div *ngFor="let color of availableColors.slice(0, 3)" 
+                   class="color-option" 
+                   [style.background-color]="color"
+                   [class.selected]="etiquetteForm.get('couleur')?.value === color"
+                   (click)="selectColor(color)">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Rouges / Roses -->
+          <div class="color-section">
+            <span class="section-label">Rouges & Roses</span>
+            <div class="color-row">
+              <div *ngFor="let color of availableColors.slice(3, 11)" 
+                   class="color-option" 
+                   [style.background-color]="color"
+                   [class.selected]="etiquetteForm.get('couleur')?.value === color"
+                   (click)="selectColor(color)">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Bleus -->
+          <div class="color-section">
+            <span class="section-label">Bleus</span>
+            <div class="color-row">
+              <div *ngFor="let color of availableColors.slice(11, 18)" 
+                   class="color-option" 
+                   [style.background-color]="color"
+                   [class.selected]="etiquetteForm.get('couleur')?.value === color"
+                   (click)="selectColor(color)">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Verts -->
+          <div class="color-section">
+            <span class="section-label">Verts</span>
+            <div class="color-row">
+              <div *ngFor="let color of availableColors.slice(18, 25)" 
+                   class="color-option" 
+                   [style.background-color]="color"
+                   [class.selected]="etiquetteForm.get('couleur')?.value === color"
+                   (click)="selectColor(color)">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Jaunes / Oranges / Marrons -->
+          <div class="color-section">
+            <span class="section-label">Jaunes & Oranges</span>
+            <div class="color-row">
+              <div *ngFor="let color of availableColors.slice(25, 32)" 
+                   class="color-option" 
+                   [style.background-color]="color"
+                   [class.selected]="etiquetteForm.get('couleur')?.value === color"
+                   (click)="selectColor(color)">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Gris / Neutres -->
+          <div class="color-section">
+            <span class="section-label">Gris & Neutres</span>
+            <div class="color-row">
+              <div *ngFor="let color of availableColors.slice(32)" 
+                   class="color-option" 
+                   [style.background-color]="color"
+                   [class.selected]="etiquetteForm.get('couleur')?.value === color"
+                   (click)="selectColor(color)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aperçu de l'étiquette -->
+        <div class="preview-container">
+          <label class="preview-label">Aperçu :</label>
+          <div class="etiquette-preview" [style.background-color]="etiquetteForm.get('couleur')?.value">
+            {{ etiquetteForm.get('nom')?.value || 'Nom de l\'étiquette' }}
+          </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="form-actions">
+          <button type="button" mat-stroked-button routerLink="/admin/etiquettes">
+            Annuler
+          </button>
+          <button type="submit" mat-flat-button [color]="'primary'" 
+            [disabled]="etiquetteForm.invalid || loading()">
+            <mat-icon>{{ isEditMode() ? 'save' : 'add' }}</mat-icon>
+            {{ isEditMode() ? 'Mettre à jour' : 'Créer' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,456 @@
+// Variables
+$primary-color: #3f51b5;
+$accent-color: #ff4081;
+$error-color: #f44336;
+$success-color: #4caf50;
+$text-dark: #333333;
+$text-light: #757575;
+$bg-light: #f5f5f5;
+$border-color: #e0e0e0;
+$border-radius: 4px;
+$shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.12);
+$transition-fast: all 0.2s ease;
+
+.priorite-edit-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+
+  // Header styles
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    .header-title {
+      h1 {
+        margin: 0;
+        margin-bottom: 4px;
+        font-size: 1.85rem;
+        font-weight: 600;
+        color: #1a2b47;
+      }
+
+      .sub-title {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .title-underline {
+        width: 68px;
+        height: 4px;
+        background: linear-gradient(to right, #1a2b47 0%, #25cdb0 100%);
+        border-radius: 0;
+        margin-bottom: 10px;
+        display: block;
+      }
+    }
+    
+    .header-actions {
+      .back-button {
+        display: flex;
+        align-items: center;
+        background-color: #f5f7fa !important;
+        color: #495057 !important;
+        border-radius: 4px !important;
+        padding: 0 16px !important;
+        text-decoration: none;
+        font-weight: 500;
+        border: 1px solid #dce1e8 !important;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        line-height: normal !important;
+        
+        mat-icon {
+          margin-right: 8px;
+        }
+        
+        &:hover {
+          background-color: #e9ecef !important;
+        }
+      }
+    }
+  }
+
+  // Loading state
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 0;
+
+    .spinner {
+      margin-bottom: 20px;
+      width: 70px;
+      text-align: center;
+
+      & > div {
+        width: 12px;
+        height: 12px;
+        background-color: $primary-color;
+        border-radius: 100%;
+        display: inline-block;
+        animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+        margin: 0 3px;
+      }
+
+      .bounce1 {
+        animation-delay: -0.32s;
+      }
+
+      .bounce2 {
+        animation-delay: -0.16s;
+      }
+    }
+
+    p {
+      color: $text-light;
+      font-size: 16px;
+    }
+  }
+
+  // Error message
+  .error-message {
+    display: flex;
+    align-items: center;
+    background-color: rgba($error-color, 0.08);
+    padding: 16px;
+    border-radius: $border-radius;
+    margin-bottom: 24px;
+    border-left: 4px solid $error-color;
+
+    mat-icon {
+      color: $error-color;
+      margin-right: 12px;
+    }
+
+    span {
+      flex: 1;
+      color: $text-dark;
+    }
+
+    .btn-retry {
+      background-color: transparent;
+      color: $primary-color;
+      border: 1px solid $primary-color;
+      padding: 6px 12px;
+      border-radius: $border-radius;
+      font-weight: 500;
+      cursor: pointer;
+      transition: $transition-fast;
+
+      &:hover {
+        background-color: rgba($primary-color, 0.08);
+      }
+    }
+  }
+
+  // Form container
+  .form-container {
+    display: flex;
+    gap: 24px;
+
+    .form-column {
+      flex: 1;
+      min-width: 0;
+
+      .form-card {
+        border-radius: $border-radius;
+        overflow: hidden;
+      }
+    }
+
+    .preview-column {
+      width: 340px;
+      flex-shrink: 0;
+
+      .preview-card {
+        border-radius: $border-radius;
+        overflow: hidden;
+        position: sticky;
+        top: 24px;
+
+        mat-card-header {
+          padding: 16px 20px;
+          background-color: #fafafa;
+          border-bottom: 1px solid $border-color;
+
+          mat-card-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: $text-dark;
+          }
+        }
+      }
+    }
+  }
+
+  // Form fields
+  .form-field {
+    margin-bottom: 20px;
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.6);
+      margin-bottom: 8px;
+    }
+  }
+
+  // Color selector
+  .color-selector {
+    margin-bottom: 16px;
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+
+      .color-option {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: $transition-fast;
+        border: 2px solid transparent;
+        box-shadow: $shadow-light;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+
+        &.active {
+          border-color: $primary-color;
+          transform: scale(1.15);
+          box-shadow: $shadow-medium;
+        }
+      }
+    }
+
+    .color-input {
+      width: 180px;
+
+      .color-preview {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        margin-right: 8px;
+        border: 1px solid $border-color;
+      }
+    }
+  }
+
+  // Icon selector
+  .icon-selector {
+    .icon-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+
+      .icon-option {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: $transition-fast;
+        background-color: #f5f5f5;
+
+        &:hover {
+          background-color: #e0e0e0;
+        }
+
+        &.active {
+          background-color: rgba($primary-color, 0.1);
+          box-shadow: $shadow-light;
+          
+          mat-icon {
+            transform: scale(1.2);
+          }
+        }
+
+        mat-icon {
+          transition: $transition-fast;
+        }
+      }
+    }
+  }
+
+  // Form actions
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+
+    button {
+      min-width: 120px;
+    }
+  }
+
+  // Priorités preview
+  .priorite-preview {
+    padding: 16px;
+
+    .priorite-card {
+      background-color: white;
+      border-radius: $border-radius;
+      overflow: hidden;
+      box-shadow: $shadow-light;
+      display: flex;
+      border: 1px solid $border-color;
+
+      .priorite-indicator {
+        width: 8px;
+      }
+
+      .priorite-content {
+        flex: 1;
+        padding: 16px;
+
+        .priorite-header {
+          display: flex;
+          align-items: center;
+          margin-bottom: 12px;
+
+          mat-icon {
+            font-size: 24px;
+            height: 24px;
+            width: 24px;
+            margin-right: 12px;
+          }
+
+          h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: $text-dark;
+          }
+        }
+
+        .priorite-details {
+          .priorite-niveau {
+            display: inline-block;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+          }
+
+          .priorite-description {
+            margin: 8px 0 0 0;
+            color: $text-light;
+            font-size: 14px;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+  }
+
+  .preview-divider {
+    margin: 16px 0;
+  }
+
+  .preview-table {
+    padding: 0 16px 16px;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th {
+        text-align: left;
+        color: $text-light;
+        font-size: 14px;
+        font-weight: normal;
+        padding: 8px 0;
+        border-bottom: 1px solid $border-color;
+      }
+
+      td {
+        padding: 16px 0;
+      }
+
+      .table-preview {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        mat-icon {
+          font-size: 20px;
+          height: 20px;
+          width: 20px;
+        }
+
+        span {
+          flex: 1;
+          font-weight: 500;
+          color: $text-dark;
+        }
+
+        .niveau-badge {
+          display: inline-block;
+          color: white;
+          padding: 4px 8px;
+          border-radius: 12px;
+          font-size: 12px;
+          font-weight: 500;
+          text-align: center;
+          min-width: 24px;
+        }
+      }
+    }
+  }
+}
+
+// Animation pour le spinner
+@keyframes sk-bouncedelay {
+  0%, 80%, 100% { 
+    transform: scale(0);
+  } 40% { 
+    transform: scale(1.0);
+  }
+}
+
+// Styles pour le responsive
+@media (max-width: 992px) {
+  .priorite-edit-container {
+    .form-container {
+      flex-direction: column;
+
+      .preview-column {
+        width: 100%;
+
+        .preview-card {
+          position: static;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .priorite-edit-container {
+    padding: 16px;
+  }
+}

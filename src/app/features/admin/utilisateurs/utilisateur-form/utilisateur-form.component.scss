@@ -1,0 +1,161 @@
+// Les styles de l'indicateur de chargement sont maintenant dans le fichier global styles.scss
+
+.utilisateur-form-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-title {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  
+  .title-wrapper {
+    flex: 1;
+    padding-bottom: 8px;
+    
+    h1 {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #1a2b47;
+      margin-bottom: 8px;
+    }
+    
+    &::after {
+      content: '';
+      display: block;
+      width: 68px;
+      height: 4px;
+      background: linear-gradient(to right, #1a2b47 0%, #25cdb0 100%);
+      border-radius: 0;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+.cancel-button {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  color: #555;
+  border-radius: 4px;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  
+  mat-icon {
+    margin-right: 8px;
+  }
+  
+  &:hover {
+    background-color: darken(#f5f5f5, 8%);
+  }
+}
+
+.create-button {
+  display: flex;
+  align-items: center;
+  background-color: #25cdb0;
+  color: white;
+  border-radius: 4px;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  
+  mat-icon {
+    margin-left: 8px;
+  }
+  
+  &:hover {
+    background-color: darken(#25cdb0, 8%);
+  }
+  
+  &:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+}
+
+mat-card {
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(26, 43, 71, 0.08);
+  border-radius: 8px;
+}
+
+.user-form {
+  padding: 16px 0;
+  
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    
+    mat-form-field {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .status-toggle {
+      flex: 1;
+      min-width: 250px;
+      padding: 8px;
+      margin-top: 8px;
+      
+      .status-help {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 4px;
+      }
+    }
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 32px;
+  }
+}
+
+// Import du style global d'indicateur de chargement
+@import '../../../../shared/styles/loading-indicator.scss';
+
+/* Media queries pour la responsivité */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    .header-title {
+      margin-bottom: 12px;
+    }
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+    
+    mat-form-field, .status-toggle {
+      min-width: 100%;
+    }
+  }
+}
