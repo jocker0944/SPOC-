@@ -57,11 +57,6 @@ src/
 
 ## ⚡ Optimisations Effectuées
 
-### 🧹 Nettoyage du Code
-- Suppression de 8 fichiers/composants inutilisés
-- Élimination des dépendances de test non utilisées
-- Nettoyage des configurations obsolètes
-
 ### 🔧 Services Ajoutés
 - **LoggerService** - Logging professionnel avec gestion d'environnement
 - **UtilsService** - Fonctions utilitaires communes
